@@ -36,8 +36,7 @@ const About = () => (
         <header className="about-introduction">
           <h2 id="about-heading" className="section-title">About</h2>
           <p className="about-summary">
-            Focused on Security Engineering, SOC/DFIR, and Detection Engineering,
-            supported by hands-on full-stack development and systems programming
+            I study cybersecurity at FAST NUCES Islamabad and work across secure software, detection engineering, and incident investigation.
           </p>
         </header>
         <div className="about-layout">
@@ -58,14 +57,10 @@ const About = () => (
               </figcaption>
             </figure>
             <div className="about-bio">
-<p>I'm currently pursuing my BS in Cyber Security at FAST NUCES Islamabad. <strong className="about-focus primary-fact">My focus is Security Engineering, SOC/DFIR, and Detection Engineering.</strong> Most recently, I've been heavily focused on hardening production platforms, like a POS Inventory System, against SQL injection, XSS, and privilege escalation using layered RBAC and strict input validation.</p>
-<p>My hands-on experience includes working as a <a className="editorial-link" href="#experience">Security Engineering Intern at NetraLink Solutions</a>, where I led the analytics and security testing for an enterprise DNS firewall, actively finding and patching authentication gaps and CORS misconfigurations. As a <a className="editorial-link" href="#experience">SOC Team Intern at ITSOLERA</a>, I worked on Wazuh/ELK deployment, detection rules, IOC enrichment, and alert automation. Before that, as a <a className="editorial-link" href="#experience">SOC Analyst Intern at Tech Hierarchy</a>, I spent my days triaging security alerts in Splunk and Wazuh, mapping IOCs back to the MITRE ATT&CK framework to weed out false positives.</p>
-<p>I am also deeply involved in the security community — designing hard-level memory forensics challenges for national CTFs and bringing experience driving B2B sales cycles for enterprise AI solutions at Intellema. I focus on the intersection of detection engineering and secure software development, building the tools SOC teams rely on while staying sharp on the analyst side.</p>
+              <p>In <a className="editorial-link" href="#rootsentinel">RootSentinel DLP</a>, I led development of the transfer gateway, staging agent, and verifiable audit trail. My work on <a className="editorial-link" href="#scms">SCMS</a> applied the same attention to authorization and integrity to database transactions and financial reconciliation.</p>
+              <p>At <a className="editorial-link" href="#experience">NetraLink Solutions</a>, I worked on analytics, auditing, and reporting for a DNS firewall. At ITSOLERA, I worked on Wazuh and Elastic deployments, endpoint detections, indicator enrichment, and alert automation.</p>
+              <p>I serve as Head of Operations at Cyber Space Legion and have authored memory forensics challenges for national CTFs.</p>
             </div>
-            <p className="about-evidence">
-              Hands-on experience across <strong>30+ alerts/day</strong>, <strong>8 projects</strong>,
-              and <strong>5+ lab scenarios</strong>.
-            </p>
           </div>
           <aside className="about-support" aria-label="Profile and current focus">
             <section className="about-status panel-static" aria-labelledby="about-status-heading">
@@ -87,7 +82,7 @@ const About = () => (
         <section className="about-manifest" aria-labelledby="about-competencies-heading">
           <header>
             <h3 id="about-competencies-heading">Core Competencies</h3>
-            <span className="font-mono text-xs text-muted-foreground">~/competencies / 5 entries</span>
+
           </header>
           <dl>
             {focusAreas.map((area) => (

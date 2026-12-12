@@ -14,7 +14,7 @@ const Resume = () => {
           >
             <h2 className="section-title">Resume</h2>
             <p className="section-subtitle mt-4">
-              Download my full professional resume for a complete academic and career history
+              A one-page cybersecurity resume with experience, recent projects, and credentials.
             </p>
           </div>
 
@@ -27,7 +27,7 @@ const Resume = () => {
                 <FileText className="w-6 h-6 text-foreground" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-foreground">Full Resume</h3>
+                <h3 className="text-base font-semibold text-foreground">Cybersecurity Resume</h3>
                 <p className="text-[13px] text-muted-foreground mt-0.5">
                   Security Engineering | SOC/DFIR | Detection Engineering
                 </p>

@@ -3,11 +3,12 @@ import { Menu, Pause, Play, Shield, X } from "lucide-react";
 import { toggleMotion, useMotionPreference } from "@/hooks/useMotionPreference";
 
 const links = [
+  ["projects", "Work"],
+  ["experience", "Experience"],
   ["about", "About"],
   ["skills", "Skills"],
-  ["experience", "Experience"],
+  ["lab", "Lab"],
   ["certifications", "Certifications"],
-  ["projects", "Projects"],
   ["resume", "Resume"],
   ["contact", "Contact"],
 ];

@@ -1,23 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Maximize2 } from "lucide-react";
+import { additionalProjects, recentProjects, type ProjectImage } from "@/data/caseStudies";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 
 interface Project {
-  domain: "Secure applications" | "Networks" | "Systems";
+  domain: string;
   title: string;
   result: string;
   category: string;
   description: string;
-  highlights: string[];
-  tools: string[];
+  highlights: readonly string[];
+  tools: readonly string[];
   year: string;
   githubUrl?: string;
   liveUrl?: string;
-  featured?: boolean;
+  featured?: "pims" | "residency";
+  links?: readonly { label: string; url: string }[];
+  flow?: readonly string[];
 }
 
 const projects: Project[] = [
+  ...additionalProjects,
   {
-    domain: "Secure applications",
+    domain: "Applications",
     title: "Cybersecurity Portfolio",
     result: "Prerendered content with an interactive security lab",
     category: "Frontend Portfolio",
@@ -33,7 +38,7 @@ const projects: Project[] = [
     githubUrl: "https://github.com/UsmanPrime/Portfolio",
   },
   {
-    domain: "Secure applications",
+    domain: "Applications",
     title: "PIMS — POS Inventory Management System",
     result: "Layered access control. Tenant-isolated data",
     category: "Full-Stack Security Architecture",
@@ -41,16 +46,16 @@ const projects: Project[] = [
     highlights: [
       "Engineered a granular RBAC system enforced across client UI, edge middleware, and server APIs to prevent privilege escalation",
       "Implemented PostgreSQL Row Level Security (RLS) policies for strict tenant data isolation",
-      "Eliminated SQLi and XSS vectors via Zod schema validation, parameterized queries, and global error-sanitization",
+      "Reduced injection risk with Zod validation, parameterized queries and sanitized errors",
       "Hardened sessions with strict JWTs, CSP, HSTS, X-Frame-Options, and protected cron jobs against DoS/SSRF",
     ],
     tools: ["Next.js", "Supabase", "PostgreSQL", "TypeScript", "Vercel", "Zod", "RBAC", "RLS"],
     year: "2026",
-    liveUrl: "https://pos-inventory-management-system-pims.vercel.app/",
-    featured: true,
+    liveUrl: "https://pos-inventory-management-system-rosy.vercel.app/",
+    featured: "pims",
   },
   {
-    domain: "Secure applications",
+    domain: "Applications",
     title: "NextGen Residency — Smart Housing Society",
     result: "Three portals, one hardened backend",
     category: "Full-Stack MERN Application",
@@ -62,7 +67,7 @@ const projects: Project[] = [
     year: "2025",
     githubUrl: "https://github.com/UsmanPrime/Smart-Housing-Society-Website",
     liveUrl: "https://nextgen-residency.vercel.app/",
-    featured: true,
+    featured: "residency",
   },
   {
     domain: "Systems",
@@ -71,7 +76,7 @@ const projects: Project[] = [
     category: "Multiplayer Arcade Game",
     description: "Engineered a multiplayer arcade game in C++11 utilizing SFML for graphics, audio, and physics, supporting single-player AI and local competitive gameplay.",
     highlights: [
-      "Designed and integrated 10+ custom data structures including Hash Tables for O(1) authentication, AVL Trees for leaderboards, and Min-Heaps for rankings",
+      "Designed and integrated 10+ custom data structures including Hash Tables for average-case constant-time account lookup, AVL Trees for leaderboards, and Min-Heaps for rankings",
       "Single-player AI and local competitive gameplay modes",
     ],
     tools: ["C++11", "SFML", "CMake", "OOP", "Data Structures"],
@@ -110,7 +115,7 @@ const projects: Project[] = [
     title: "OSIM — Organizational Simulation System",
     result: "1,000+ records persisted across 12+ class hierarchies.",
     category: "Enterprise Simulation",
-    description: "Architected an enterprise-style simulation with 12+ class hierarchies following SOLID principles; persisted 1,000+ records with zero data loss.",
+    description: "Architected an enterprise-style simulation with 12+ class hierarchies following SOLID principles; implemented file-based persistence for 1,000+ records.",
     highlights: [
       "Modeled 5 distinct business entity types with complex inter-class relationships",
       "File-based persistence with modular architecture",
@@ -120,7 +125,7 @@ const projects: Project[] = [
     githubUrl: "https://github.com/UsmanPrime/OSIM---Organizational-Simulation",
   },
   {
-    domain: "Secure applications",
+    domain: "Applications",
     title: "SecureShop",
     result: "Multi-factor authentication and injection-resistant input handling.",
     category: "Secure Shopping Platform",
@@ -136,14 +141,52 @@ const projects: Project[] = [
 ];
 
 
-const domains = ["Secure applications", "Networks", "Systems"] as const;
+const domains = ["Security engineering", "Applications", "Networks", "Systems"] as const;
 
-const ProjectLinks = ({ project }: { project: Project }) => (
-  <div className="project-links">
-    {project.liveUrl && <a className="panel-interactive" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Live demo: ${project.title}`}>Live</a>}
-    {project.githubUrl && <a className="panel-interactive" href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source: ${project.title}`}>Source</a>}
-  </div>
+const ProjectLinks = ({ project }: { project: Project }) => {
+  const links = [
+    ...(project.liveUrl ? [{ label: "Live demo", url: project.liveUrl }] : []),
+    ...(project.githubUrl ? [{ label: "Source", url: project.githubUrl }] : []),
+    ...(project.links ?? []),
+  ];
+  if (!links.length) return null;
+  return (
+    <div className="project-links">
+      {links.map(({ label, url }) => (
+        <a key={url} className="panel-interactive" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${project.title}`}>
+          {label} <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
+};
+
+const ProjectFlow = ({ steps }: { steps: readonly string[] }) => (
+  <ol className="project-flow" aria-label="System workflow">
+    {steps.map(step => <li key={step}>{step}</li>)}
+  </ol>
 );
+
+const ProjectGallery = ({ images }: { images: readonly ProjectImage[] }) => {
+  const [selected, setSelected] = useState(0);
+  const image = images[selected];
+  return (
+    <figure className="case-gallery">
+      <a href={image.src} target="_blank" rel="noopener noreferrer" className="case-screenshot" aria-label={`Open full screenshot: ${image.label}`}>
+        <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+        <Maximize2 size={16} aria-hidden="true" />
+      </a>
+      <figcaption aria-live="polite">{image.label}</figcaption>
+      {images.length > 1 && (
+        <div className="case-gallery-controls" role="group" aria-label="Choose screenshot">
+          {images.map((item, index) => (
+            <button key={item.src} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>{item.label}</button>
+          ))}
+        </div>
+      )}
+    </figure>
+  );
+};
 
 const ProjectMeta = ({ project }: { project: Project }) => (
   <p className="project-meta">{project.category} / {project.year}</p>
@@ -151,6 +194,27 @@ const ProjectMeta = ({ project }: { project: Project }) => (
 
 const ProjectTools = ({ project }: { project: Project }) => (
   <p className="project-tools"><span className="sr-only">Tools: </span>{project.tools.join(", ")}</p>
+);
+
+const RecentCaseStudy = ({ project }: { project: (typeof recentProjects)[number] }) => (
+  <article id={project.id} className="recent-case" aria-labelledby={`${project.id}-title`}>
+    <div className="recent-case-layout">
+      <ProjectGallery images={project.images} />
+      <div className="recent-case-copy">
+        <ProjectMeta project={project} />
+        <h3 id={`${project.id}-title`}>{project.title}</h3>
+        <p className="recent-case-result">{project.result}</p>
+        <p>{project.description}</p>
+        <ProjectLinks project={project} />
+        <details className="project-row-details">
+          <summary>Engineering decisions</summary>
+          <div><ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul></div>
+        </details>
+        <ProjectTools project={project} />
+      </div>
+    </div>
+    <ProjectFlow steps={project.flow} />
+  </article>
 );
 
 const PimsCaseStudy = ({ project }: { project: Project }) => (
@@ -236,6 +300,7 @@ const SupportingRow = ({ project }: { project: Project }) => (
       <div>
         <p>{project.description}</p>
         <ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+        {project.flow && <ProjectFlow steps={project.flow} />}
         <ProjectTools project={project} />
       </div>
     </details>
@@ -244,7 +309,28 @@ const SupportingRow = ({ project }: { project: Project }) => (
 
 const Projects = () => {
   const [filter, setFilter] = useState("All work");
-  const visible = projects.filter(project => filter === "All work" || project.domain === filter);
+  useEffect(() => {
+    const revealLinkedCaseStudy = () => {
+      const project = recentProjects.find(item => location.hash === `#${item.id}`);
+      if (project && filter !== "All work" && filter !== project.domain) {
+        setFilter("All work");
+        requestAnimationFrame(() => document.getElementById(project.id)?.scrollIntoView());
+      }
+    };
+    window.addEventListener("hashchange", revealLinkedCaseStudy);
+    return () => window.removeEventListener("hashchange", revealLinkedCaseStudy);
+  }, [filter]);
+  const selectFilter = (value: string) => {
+    const linkedProject = recentProjects.find(item => location.hash === `#${item.id}`);
+    if (linkedProject && value !== "All work" && value !== linkedProject.domain) {
+      history.replaceState(history.state, "", "#projects");
+    }
+    setFilter(value);
+  };
+  const matchesFilter = (project: Project) => filter === "All work" || project.domain === filter;
+  const recent = recentProjects.filter(matchesFilter);
+  const visible = projects.filter(matchesFilter);
+  const total = visible.length + recent.length;
   const featured = visible.filter(project => project.featured);
   const supporting = visible.filter(project => !project.featured);
 
@@ -253,25 +339,30 @@ const Projects = () => {
       <div className="layout-container">
         <div className="content-standard">
           <header className="projects-introduction">
-            <h2 id="projects-heading" className="section-title">Projects</h2>
-            <p className="section-subtitle">Full-stack web apps, cybersecurity tools, enterprise network design, systems programming, and game development</p>
+            <h2 id="projects-heading" className="section-title">Selected work</h2>
+            <p className="section-subtitle">Security tools, full-stack applications, and the systems behind them.</p>
           </header>
           <div className="project-filters" role="group" aria-label="Filter projects">
             {["All work", ...domains].map(item => (
-              <button className="panel-interactive" key={item} onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</button>
+              <button className="panel-interactive" key={item} onClick={() => selectFilter(item)} aria-pressed={filter === item}>{item}</button>
             ))}
-            <span role="status">{visible.length} {visible.length === 1 ? "project" : "projects"}</span>
+            <span role="status">{total} {total === 1 ? "project" : "projects"}</span>
           </div>
+          {recent.length > 0 && (
+            <div className="recent-case-studies">
+              {recent.map(project => <RecentCaseStudy key={project.id} project={project} />)}
+            </div>
+          )}
           {featured.length > 0 && (
             <div className="project-case-studies">
-              {featured.map(project => project.title.startsWith("PIMS")
+              {featured.map(project => project.featured === "pims"
                 ? <PimsCaseStudy key={project.title} project={project} />
                 : <ResidencyCaseStudy key={project.title} project={project} />)}
             </div>
           )}
           {supporting.length > 0 && (
             <section className="project-supporting" aria-labelledby="supporting-heading">
-              <h2 id="supporting-heading">Supporting Work</h2>
+              <h3 id="supporting-heading">More projects and labs</h3>
               <div className="project-supporting-grid">
                 {domains.flatMap(domain => supporting.filter(project => project.domain === domain))
                   .map(project => <SupportingRow key={project.title} project={project} />)}

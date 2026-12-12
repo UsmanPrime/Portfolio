@@ -17,7 +17,7 @@ for (const path of files) {
     if (pattern.test(text)) failures.push(`${path}: ${problem}`);
   }
   for (const match of text.matchAll(/border-radius:\s*([^;]+);/g)) {
-    if (!/^var\(--radius-(sm|md)\)$/.test(match[1].trim())) failures.push(`${path}: out-of-scale CSS radius`);
+    if (!/^(?:var\(--radius-(?:sm|md)\)|50%)$/.test(match[1].trim())) failures.push(`${path}: out-of-scale CSS radius`);
   }
 }
 const tokens = readFileSync('src/index.css', 'utf8');

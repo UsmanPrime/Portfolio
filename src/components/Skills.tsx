@@ -26,6 +26,8 @@ const skillGroups = [
     domain: "security" as const,
     skills: [
       { name: "RBAC" },
+      { name: "Data Loss Prevention" },
+      { name: "Cryptographic Audit Trails" },
       { name: "Row Level Security (RLS)" },
       { name: "Input Validation (Zod)" },
       { name: "SQLi/XSS Prevention" },
@@ -40,7 +42,11 @@ const skillGroups = [
     title: "Full-Stack Development",
     domain: "dev" as const,
     skills: [
-      { name: "React 18" },
+      { name: "React" },
+      { name: "FastAPI" },
+      { name: "Django" },
+      { name: "PostgreSQL" },
+      { name: "SQL Server" },
       { name: "Node.js" },
       { name: "Express.js" },
       { name: "MongoDB" },
@@ -103,7 +109,7 @@ const primaryExpertise = [
   { name: "Splunk", evidence: "Triaged 30+ daily security alerts using Splunk and Wazuh at Tech Hierarchy." },
   { name: "Wazuh", evidence: "Used alongside Splunk to classify indicators and escalate confirmed incidents under Tech Hierarchy's SOC runbooks." },
   { name: "MITRE ATT&CK", evidence: "Correlated IOCs against ATT&CK TTPs during daily alert triage at Tech Hierarchy." },
-  { name: "React", evidence: "Architected and launched this responsive portfolio with React, TypeScript, Tailwind CSS, and Vite." },
+  { name: "Data Loss Prevention", evidence: "Built RootSentinel's transfer gateway around content fingerprints, policy-bound releases, and verifiable audit records." },
   { name: "RBAC", evidence: "Engineered access controls across the PIMS client UI, edge middleware, and server APIs to prevent privilege escalation." },
   { name: "Volatility 3", evidence: "Authored a hard-category memory forensics challenge requiring Volatility 3 analysis of MITRE T1003.001." },
 ];

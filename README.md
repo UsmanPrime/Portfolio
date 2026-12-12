@@ -10,12 +10,12 @@ The portfolio is organized around operational security and the engineering that 
 
 | Section | What it covers |
 | --- | --- |
-| Hero | Security focus and an interactive network defense demonstration |
+| Hero | Security focus, resume, and the RootSentinel project preview |
 | About | Background, current focus, system status, and a portfolio-aware terminal |
 | Skills | Security operations, application security, development, systems, and infrastructure |
 | Experience | Security internships, technical work, and competition achievements |
 | Certifications | Completed credentials and linked evidence |
-| Projects | PIMS and NextGen Residency case studies, architecture decisions, and supporting work |
+| Projects | RootSentinel DLP, SCMS and Routecast case studies, PIMS and NextGen Residency walkthroughs, and supporting projects |
 | Resume | Current downloadable and browser-viewable CV |
 | Contact | Validated contact form and direct contact links |
 
@@ -27,7 +27,7 @@ The site preserves native anchor navigation, visible keyboard focus, responsive 
 
 ### Project presentation
 
-The featured PIMS and NextGen Residency entries explain the problem, contribution, architecture, and technology choices alongside frontend screenshots and expandable diagrams. Supporting Work groups additional applications, network engineering, systems, and game projects by domain.
+The project section leads with RootSentinel DLP, SCMS Dealership MIS and Routecast. Case studies pair recorded product screenshots with engineering decisions, workflow diagrams and source links. The PIMS and NextGen Residency case studies retain their interactive architecture diagrams. The project filters also cover monitoring labs, applications, networking and systems work.
 
 ## About
 

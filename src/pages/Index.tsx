@@ -1,3 +1,4 @@
+import DefenseScene from "@/components/DefenseScene";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -21,16 +22,25 @@ const Index = () => {
   return (
     <main ref={entranceRef} className="agency-page min-h-screen bg-background" data-mesh-motion={reduced ? "static" : "live"}>
       <SectionMesh reduced={reduced} />
-      <a href="#about" className="skip-link">Skip to portfolio content</a>
+      <a href="#projects" className="skip-link">Skip to portfolio content</a>
       <Navbar />
       <Hero />
-      <SectionDivider label="about" />
+      <Projects />
+      <Experience />
       <About />
       <Skills />
-      <Experience />
+      <section id="lab" className="section-standard" aria-labelledby="lab-heading">
+        <div className="layout-container">
+          <div className="content-standard lab-layout">
+            <header>
+              <h2 id="lab-heading" className="section-title">Incident investigation lab</h2>
+              <p className="section-subtitle">Follow a simulated alert from the first signal through evidence review and containment.</p>
+            </header>
+            <DefenseScene />
+          </div>
+        </div>
+      </section>
       <Certifications />
-      <SectionDivider label="projects" />
-      <Projects />
       <Resume />
       <SectionDivider label="contact" />
       <Contact />

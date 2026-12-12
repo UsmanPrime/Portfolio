@@ -27,8 +27,8 @@ const experiences: ExperienceItem[] = [
     certificateLabel: "Completion letter",
     highlights: [
       "Owned Analytics, Audit, and Reporting for DeWall, a self-hosted DNS Firewall platform (Go microservices, PostgreSQL, ClickHouse, React/TypeScript), combining security research with hands-on testing and development.",
-      "Conducted comprehensive security and functional testing on the analytics pipeline, finding and fixing production-blocking issues including silent data loss in event handling and a hidden mock-data flag that was masking a real CORS misconfiguration.",
-      "Identified and flagged an authentication gap in the API gateway allowing header-based user impersonation.",
+      "Tested the analytics pipeline and fixed event-handling data loss and a CORS configuration issue.",
+      "Reported an API gateway authentication gap and documented the findings for the engineering team.",
       "Produced technical documentation including API documentation and internal security testing reports.",
     ],
   },
@@ -74,7 +74,7 @@ const experiences: ExperienceItem[] = [
     organization: "FAST NUCES Islamabad",
     period: "Jun 2025 — Aug 2026",
     highlights: [
-      "Authored Silent Harvest, a hard-category memory forensics challenge (MITRE T1003.001) requiring Volatility 3 analysis and NTLM hash extraction, and 6 additional challenges for RDX National CTF (100+ participants combined).",
+      "Authored Silent Harvest, an advanced Volatility 3 memory forensics challenge, and six additional challenges for RDX National CTF. The events reached 100+ participants combined.",
     ],
   },
   {
@@ -86,7 +86,7 @@ const experiences: ExperienceItem[] = [
     isActive: true,
     highlights: [
       "Head of Operations (Sep 2026 – Present).",
-      "Technical Team Member: Help run cybersecurity workshops and CTFs that focus on threat detection, incident response, and forensics.",
+      "Technical Team Member (Sep 2024 – Oct 2026): Helped run workshops and CTFs focused on threat detection, incident response, and forensics.",
       "Head of Finance (Sep 2025 – Aug 2026): Manage the finance team, handle budgeting, and plan finances for our society's operations and major events.",
     ],
   },
@@ -221,7 +221,7 @@ const Experience = () => {
                 <div
                   key={a.title}
                   className="panel-static p-5"
-                  style={{ borderTop: '2px solid hsl(35 78% 68% / 0.7)' }}
+                  style={{ borderTop: '2px solid hsl(var(--color-warning) / 0.7)' }}
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <a.icon className="w-6 h-6 text-warning" />

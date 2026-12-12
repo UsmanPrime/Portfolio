@@ -15,7 +15,7 @@ const commands: Record<string, string | (() => string)> = {
   socials: () => Array.from(document.querySelectorAll<HTMLAnchorElement>('.portfolio-footer a[aria-label]'), link => `${link.getAttribute('aria-label')}: ${link.href}`).join('\n'),
   education: "BS Cyber Security · FAST NUCES Islamabad · Aug 2024 — Jun 2028",
   projects:
-    "Opening my projects: PIMS, NextGen Residency, enterprise networking, systems programming, and more.",
+    "Opening my projects: RootSentinel DLP, SCMS, Routecast, and the rest of my portfolio.",
   contact:
     "Email: i242038@isb.nu.edu.pk · GitHub: github.com/UsmanPrime. Opening the contact section.",
   resume: "Opening the resume section. View or download the PDF there.",
