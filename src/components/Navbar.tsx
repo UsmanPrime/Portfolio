@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, Pause, Play, ShieldCheck, X } from "lucide-react";
+import { Menu, Pause, Play, X } from "lucide-react";
 import { toggleMotion, useMotionPreference } from "@/hooks/useMotionPreference";
 
 const links = [
@@ -28,8 +28,9 @@ export default function Navbar() {
       if (!parent || !line) return;
       // Read geometry before writing styles; the underline scales instead of
       // animating width (which caused layout on active-section changes).
-      const width = link?.offsetWidth ?? 0;
-      const left = link?.offsetLeft ?? 0;
+      const inset = 10;
+      const width = link ? link.offsetWidth - inset * 2 : 0;
+      const left = link ? link.offsetLeft + inset : 0;
       line.style.opacity = link ? "1" : "0";
       if (link) {
         line.style.transform = `translateX(${left}px) scaleX(${width})`;
@@ -107,21 +108,21 @@ export default function Navbar() {
             className="nav-brand panel-interactive flex items-center gap-2.5 shrink-0"
             aria-label="Usman Ibrahim home"
           >
-            <ShieldCheck size={21} aria-hidden="true" />
+            <img src="/brand/portfolio-tab.svg" width={34} height={34} alt="" />
             <span className="font-semibold text-sm">
               usman<span className="text-primary">.ibrahim</span>
             </span>
           </a>
-          <div ref={desktopLinks} className="desktop-nav-links hidden lg:flex gap-5">
+          <div ref={desktopLinks} className="desktop-nav-links hidden lg:flex">
             <span ref={underline} className="active-section-underline" aria-hidden="true" />
             {links.map(([id, label]) => (
               <a
                 key={id}
                 href={`#${id}`}
                 aria-current={active === id ? "location" : undefined}
-                className={`text-[11px] transition-colors hover:text-primary ${active === id ? "text-primary" : "text-muted-foreground"}`}
+                className="nav-section-link"
               >
-                {label}
+                <span>{label}</span>
               </a>
             ))}
           </div>
@@ -164,9 +165,9 @@ export default function Navbar() {
                 href={`#${id}`}
                 onClick={() => setOpen(false)}
                 aria-current={active === id ? "location" : undefined}
-                className="p-3 text-sm text-muted-foreground hover:text-primary"
+                className="nav-section-link"
               >
-                {label}
+                <span>{label}</span>
               </a>
             ))}
           </div>

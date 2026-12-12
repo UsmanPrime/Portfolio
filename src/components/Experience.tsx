@@ -19,8 +19,8 @@ const experiences: ExperienceItem[] = [
     certificateLabel: "Completion letter",
     highlights: [
       "Owned Analytics, Audit, and Reporting for DeWall, a self-hosted DNS Firewall platform (Go microservices, PostgreSQL, ClickHouse, React/TypeScript), combining security research with hands-on testing and development.",
-      "Tested the analytics pipeline and fixed event-handling data loss and a CORS configuration issue.",
-      "Reported an API gateway authentication gap and documented the findings for the engineering team.",
+      "Found, fixed, and re-verified 15 backend, pipeline, and frontend issues, including event loss and a CORS configuration issue.",
+      "Investigated an API gateway authentication gap and helped harden JWT validation.",
       "Produced technical documentation including API documentation and internal security testing reports.",
     ],
   },
@@ -29,7 +29,7 @@ const experiences: ExperienceItem[] = [
     organization: "ITSOLERA",
     certificateUrl: "/Itsolera%20Internship%20Completion.pdf",
     certificateLabel: "Completion letter",
-    period: "Jul to Aug 2026",
+    period: "Jun to Aug 2026",
     highlights: [
       "Deployed Wazuh/ELK SIEM across Windows and Linux endpoints.",
       "Ingested Sysmon, Windows Defender, and file integrity monitoring (FIM) telemetry.",
@@ -51,6 +51,15 @@ const experiences: ExperienceItem[] = [
     ],
     certificateUrl: "/Tech%20Hierarchy%20Internship%20Certificate.pdf",
     certificateLabel: "Certificate of Completion",
+  },
+  {
+    title: "Web Developer Intern",
+    organization: "skillIT (skillSYNC)",
+    period: "Jun to Aug 2026",
+    highlights: [
+      "Built MOCKUP, a Next.js and Supabase e-commerce MVP with real-time inventory and validated checkout.",
+      "Redesigned responsive retail and skillSYNC interfaces and supported deployment of client-facing web projects.",
+    ],
   },
   {
     title: "NASCON 2026 Forensics Arena & RDX National CTF",
@@ -77,7 +86,7 @@ const experiences: ExperienceItem[] = [
     certificateLabel: "Completion letter",
     period: "May to Aug 2026",
     highlights: [
-      "Researched B2B clients and prepared technical proposals and architecture diagrams for enterprise AI projects.",
+      "Researched B2B clients, wrote technical proposals for enterprise AI projects, and built a 14-architecture playbook.",
     ],
   },
 ];
