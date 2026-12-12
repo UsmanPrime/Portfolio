@@ -8,8 +8,8 @@ import Experience from "@/components/Experience";
 import Certifications from "@/components/Certifications";
 import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
+import LiveTerminal from "@/components/LiveTerminal";
 import Footer from "@/components/Footer";
-import SectionDivider from "@/components/SectionDivider";
 import SectionMesh from "@/components/SectionMesh";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 import { useSectionEntrances } from "@/hooks/useSectionEntrances";
@@ -25,10 +25,11 @@ const Index = () => {
       <a href="#projects" className="skip-link">Skip to portfolio content</a>
       <Navbar />
       <Hero />
+      <About />
       <Projects />
       <Experience />
-      <About />
       <Skills />
+      <Certifications />
       <section id="lab" className="section-standard" aria-labelledby="lab-heading">
         <div className="layout-container">
           <div className="content-standard lab-layout">
@@ -37,12 +38,11 @@ const Index = () => {
               <p className="section-subtitle">Follow a simulated alert from the first signal through evidence review and containment.</p>
             </header>
             <DefenseScene />
+            <div className="lab-terminal"><LiveTerminal /></div>
           </div>
         </div>
       </section>
-      <Certifications />
       <Resume />
-      <SectionDivider label="contact" />
       <Contact />
       <Footer />
     </main>

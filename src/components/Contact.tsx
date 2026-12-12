@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Mail, Github, Linkedin, Send, Shield, Phone, Globe } from "lucide-react";
+import { Mail, Github, Linkedin, Send, Shield, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -104,7 +104,6 @@ const Contact = () => {
   };
 
   const socialLinks = [
-    { icon: Phone, label: "Phone", href: "tel:+923342226620", value: "0334 2226620" },
     { icon: Mail, label: "Email", href: "mailto:i242038@isb.nu.edu.pk", value: "i242038@isb.nu.edu.pk" },
     { icon: Github, label: "GitHub", href: "https://github.com/UsmanPrime", value: "github.com/UsmanPrime" },
     { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/usman-ibrahim-992253276", value: "linkedin.com/in/usman-ibrahim-992253276" },

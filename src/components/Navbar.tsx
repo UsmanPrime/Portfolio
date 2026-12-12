@@ -3,12 +3,12 @@ import { Menu, Pause, Play, Shield, X } from "lucide-react";
 import { toggleMotion, useMotionPreference } from "@/hooks/useMotionPreference";
 
 const links = [
+  ["about", "About"],
   ["projects", "Work"],
   ["experience", "Experience"],
-  ["about", "About"],
   ["skills", "Skills"],
-  ["lab", "Lab"],
   ["certifications", "Certifications"],
+  ["lab", "Lab"],
   ["resume", "Resume"],
   ["contact", "Contact"],
 ];
@@ -131,8 +131,8 @@ export default function Navbar() {
               aria-pressed={reduced}
               aria-label={
                 reduced
-                  ? "Resume animations (respects system preference)"
-                  : "Pause animations"
+                  ? "Motion off. Resume animations"
+                  : "Motion on. Pause animations"
               }
             >
               {reduced ? <Play size={12} /> : <Pause size={12} />}

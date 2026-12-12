@@ -6,7 +6,6 @@ interface Certification {
   issuer: string;
   status: "completed" | "in-progress";
   date?: string;
-  certificateId?: string;
   verifyUrl?: string;
   pdfPath?: string;
 }
@@ -25,7 +24,6 @@ const certDomains: CertDomain[] = [
         issuer: "Belkasoft",
         status: "completed",
         date: "2025-01-31",
-        certificateId: "ouj5wej8a5",
         pdfPath: "/Advanced%20Digital%20Forensics%20Techniques.pdf",
       },
       {
@@ -33,7 +31,6 @@ const certDomains: CertDomain[] = [
         issuer: "Belkasoft",
         status: "completed",
         date: "2025-02-15",
-        certificateId: "zj4polqhxb",
         pdfPath: "/Windows%20Forensics.pdf",
       },
       {
@@ -41,7 +38,6 @@ const certDomains: CertDomain[] = [
         issuer: "Belkasoft",
         status: "completed",
         date: "2026-06-27",
-        certificateId: "zpnbi76ql4",
         verifyUrl: "https://belkasoft.thinkific.com/certificates/zpnbi76ql4",
       },
     ],
@@ -54,7 +50,6 @@ const certDomains: CertDomain[] = [
         issuer: "Cisco Networking Academy",
         status: "completed",
         date: "2025-07-14",
-        certificateId: "91E5K3WV26JN",
         verifyUrl: "https://www.coursera.org/account/accomplishments/verify/91E5K3WV26JN",
       },
       {
@@ -72,7 +67,6 @@ const certDomains: CertDomain[] = [
         issuer: "Cisco Networking Academy",
         status: "completed",
         date: "2025-10-04",
-        certificateId: "8DAHTAJ77LDD",
         verifyUrl: "https://www.coursera.org/account/accomplishments/verify/8DAHTAJ77LDD",
       },
       {
@@ -80,7 +74,6 @@ const certDomains: CertDomain[] = [
         issuer: "IBM",
         status: "completed",
         date: "2025-08-14",
-        certificateId: "99LSL4EZGGW8",
         verifyUrl: "https://www.coursera.org/account/accomplishments/verify/99LSL4EZGGW8",
       },
     ],
@@ -93,21 +86,7 @@ const certDomains: CertDomain[] = [
         issuer: "SkillFront",
         status: "completed",
         date: "2025-12-14",
-        certificateId: "86998107514629",
         verifyUrl: "https://www.skillfront.com/Badges/86998107514629",
-      },
-    ],
-  },
-  {
-    domain: "Professional Development",
-    certs: [
-      {
-        name: "Foundations of Business & Entrepreneurship",
-        issuer: "SkillFront",
-        status: "completed",
-        date: "2025-12-14",
-        certificateId: "67086019155943",
-        verifyUrl: "https://www.skillfront.com/Badges/67086019155943",
       },
     ],
   },
@@ -137,106 +116,35 @@ const Certifications = () => {
           </div>
 
           <p ref={countRef} className="credential-proof"><strong className="primary-fact" aria-hidden="true">{count}</strong><span className="sr-only">{evidencedCredentials}</span> completed credentials with linked evidence.</p>
-          {/* Credential ledger */}
-          <div
-            className="credential-ledger panel-static relative"
-          >
-            {/* Table column headers */}
-            <div className="cert-column-header hidden sm:grid px-2 pb-3 border-b border-border/50 mb-2 relative z-10">
-              <span className="data-label">Credential</span>
-              <span className="data-label text-right">Issuer</span>
-              <span className="data-label text-right">Date</span>
-              <span className="data-label text-right">Verify</span>
-            </div>
-
-            {certDomains.map((group) => (
-              <div key={group.domain} className="cert-group panel-static" role="group" aria-label={group.domain}>
-                <div className="cert-domain-header">{group.domain}</div>
-                {group.certs.map((cert) => {
-                  const linkUrl = cert.verifyUrl || cert.pdfPath;
-                  const isPdf = !!cert.pdfPath;
-                  const isInProgress = cert.status === "in-progress";
-                  
-                  let monogram = cert.issuer.substring(0, 2).toUpperCase();
-                  if (cert.issuer.includes(" ")) {
-                    const parts = cert.issuer.split(" ");
-                    monogram = (parts[0][0] + parts[1][0]).toUpperCase();
-                  }
-
+          <div className="credential-ledger panel-static relative">
+            {certDomains.map(group => (
+              <section key={group.domain} className="cert-group panel-static" aria-label={group.domain}>
+                <h3 className="cert-domain-header">{group.domain}</h3>
+                {group.certs.map(cert => {
+                  const url = cert.verifyUrl ?? cert.pdfPath;
+                  const inProgress = cert.status === "in-progress";
                   return (
-                    <div key={cert.name} className="cert-row">
-                      {/* Only externally verifiable credentials receive a linked Verified status. */}
-                      <div className="shrink-0 mt-0.5 w-24">
-                        {isInProgress ? (
-                          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-sm bg-warning/10 text-warning/90 border border-warning/20">
-                            <Clock className="w-3 h-3" /> In Progress
-                          </span>
-                        ) : cert.verifyUrl ? (
-                          <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer"
-                            aria-label={`Verify ${cert.name}`}
-                            className="panel-interactive inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-sm border border-success/40 bg-success/15 text-success shadow-[0_0_8px_hsl(var(--success)/0.2)] hover:shadow-[0_0_12px_hsl(var(--success)/0.35)] transition">
-                            <CheckCircle className="w-3 h-3" /> VERIFIED
-                          </a>
-                        ) : (
-                          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-sm bg-primary/10 text-primary/90 border border-primary/20">
-                            <CheckCircle className="w-3 h-3" /> Completed
-                          </span>
-                        )}
+                    <div key={cert.name} className="cert-row" data-status={cert.status}>
+                      <div>
+                        <p className="cert-name">{cert.name}</p>
+                        <p className="cert-meta">{cert.issuer}{cert.date && ` · ${fmtDate(cert.date)}`}</p>
                       </div>
-
-                      {/* Issuer Monogram */}
-                      <div className="hidden sm:flex w-8 h-8 rounded bg-secondary/40 border border-primary/20 items-center justify-center shrink-0 text-[11px] font-bold text-primary/80 font-mono shadow-[inset_0_0_8px_hsl(var(--primary)/0.1)]">
-                        {monogram}
-                      </div>
-
-                      {/* Name + issuer */}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <p className="text-[13px] font-medium leading-snug text-foreground">
-                            {cert.name}
-                          </p>
-                        </div>
-                        <p className="text-[11px] text-muted-foreground sm:hidden mt-1">{cert.issuer}{cert.date && ` · ${fmtDate(cert.date)}`}</p>
-                      </div>
-
-                      {/* Issuer Text (Desktop) */}
-                      <span className="hidden sm:block text-[11px] font-mono text-muted-foreground text-right shrink-0 whitespace-nowrap w-32 truncate">{cert.issuer}</span>
-
-                      {/* Date */}
-                      <span className="hidden sm:block text-[11px] font-mono text-muted-foreground text-right shrink-0 whitespace-nowrap w-20">
-                        {isInProgress ? (
-                          <span className="text-warning">in progress</span>
-                        ) : cert.date ? fmtDate(cert.date) : "—"}
+                      <span className="cert-status" data-in-progress={inProgress}>
+                        {inProgress ? <Clock aria-hidden="true" /> : <CheckCircle aria-hidden="true" />}
+                        {inProgress ? "In progress" : "Completed"}
                       </span>
-
-                      {/* Link */}
-                      <div className="shrink-0 w-6 flex justify-end">
-                        {linkUrl ? (
-                          <a
-                            href={linkUrl}
-                            aria-label={`${isPdf ? "Open certificate" : "Verify"}: ${cert.name}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="panel-interactive inline-flex items-center justify-center w-6 h-6 rounded-sm hover:bg-secondary text-primary/60 hover:text-primary transition-colors duration-200"
-                          >
-                            {isPdf ? <FileText className="w-3.5 h-3.5" /> : <ExternalLink className="w-3.5 h-3.5" />}
-                          </a>
-                        ) : (
-                          <span className="w-6 inline-block" />
-                        )}
-                      </div>
+                      {url && (
+                        <a className="cert-evidence" href={url} target="_blank" rel="noopener noreferrer" aria-label={`View certificate: ${cert.name}`}>
+                          View certificate
+                          {cert.pdfPath ? <FileText aria-hidden="true" /> : <ExternalLink aria-hidden="true" />}
+                        </a>
+                      )}
                     </div>
                   );
                 })}
-              </div>
+              </section>
             ))}
           </div>
-
-          {/* Footer */}
-          <p className="mt-6 text-xs font-mono text-muted-foreground flex items-center gap-2">
-            <span className="text-muted-foreground">❯</span>
-            Continuous learning through hands-on labs, HTB, and CTF competitions
-          </p>
         </div>
       </div>
     </section>

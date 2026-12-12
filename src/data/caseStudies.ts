@@ -14,9 +14,35 @@ export const rootSentinelOverview: ProjectImage = {
   height: 1564,
 };
 
-export const recentProjects = [
+export interface Project {
+  domain: string;
+  title: string;
+  result: string;
+  category: string;
+  description: string;
+  highlights: readonly string[];
+  tools: readonly string[];
+  year: string;
+  githubUrl?: string;
+  liveUrl?: string;
+  links?: readonly { label: string; url: string }[];
+  flow?: readonly string[];
+}
+
+export interface CaseStudy extends Project {
+  id: string;
+  images: readonly [ProjectImage, ...ProjectImage[]];
+  flow: readonly string[];
+  architecture?: "pims" | "residency";
+  note?: string;
+  lead?: boolean;
+}
+
+export const caseStudies: readonly CaseStudy[] = [
   {
     id: "rootsentinel",
+    lead: true,
+    note: "After the demo starts, choose Explore as visitor. The host can take about a minute to wake up.",
     domain: "Security engineering",
     title: "RootSentinel DLP",
     result: "Protect source code at the file transfer gateway.",
@@ -37,6 +63,84 @@ export const recentProjects = [
       { src: "/projects/rootsentinel-verdict.webp", label: "Transfer verdict", alt: "Blocked transfer with the matched asset, byte coverage, and policy evidence", width: 1280, height: 1831 },
     ],
     flow: ["Freeze the upload", "Match protected bytes", "Apply policy", "Quarantine or verify release"],
+  },
+  {
+    id: "pims",
+    lead: true,
+    domain: "Security engineering",
+    title: "PIMS: POS Inventory Management System",
+    result: "Tenant isolation across the UI, server, and database.",
+    category: "Application security",
+    description: "Designed application security for a team-built POS and inventory platform. I implemented layered authorization, tenant data isolation, and hardened sessions.",
+    highlights: [
+      "Enforced role-based access in the client, edge middleware, and server APIs.",
+      "Scoped tenant data with PostgreSQL Row Level Security and reduced injection risk with Zod validation and parameterized queries.",
+      "Hardened sessions and responses with JWT checks, CSP, HSTS, and framing controls.",
+    ],
+    tools: ["Next.js", "Supabase", "PostgreSQL", "TypeScript", "Zod", "RBAC", "RLS"],
+    year: "2026",
+    liveUrl: "https://pos-inventory-management-system-pims.vercel.app/login",
+    note: "Private repository. The live application requires an account.",
+    images: [
+      { src: "/projects/pims-frontend.jpg", label: "Administrator dashboard", alt: "PIMS dashboard showing inventory navigation, sales, and stock summaries", width: 1910, height: 916 },
+    ],
+    flow: ["Sign in", "Validate session", "Authorize role", "Enforce tenant scope in SQL"],
+    architecture: "pims",
+  },
+  {
+    id: "wazuh",
+    lead: true,
+    images: [
+      { src: "/projects/wazuh-alerts.webp", label: "Wazuh Discover", alt: "Wazuh Discover showing a histogram and Windows endpoint events", width: 1280, height: 580 },
+    ],
+    title: "Wazuh SOC Home Lab",
+    domain: "Security engineering",
+    category: "SIEM & detection",
+    description: "Deployed the Wazuh virtual appliance on limited hardware and enrolled Windows and Linux endpoints. Documented practical TLS, networking and agent troubleshooting.",
+    result: "Windows and Linux telemetry with custom detections.",
+    highlights: ["Integrated Sysmon, Defender and file integrity monitoring. Wrote and verified custom rules in the lab."],
+    flow: ["Enroll agents", "Ingest events", "Evaluate detection rules", "Review dashboard alerts"],
+    tools: ["Wazuh", "Sysmon", "Windows Defender", "Linux"],
+    year: "2026",
+    githubUrl: "https://github.com/UsmanPrime/Wazuh-Setup",
+    links: [{ label: "Alert evidence", url: "https://github.com/UsmanPrime/Wazuh-Setup/blob/HEAD/screenshots/custom_alert_dashboard.png" }],
+  },
+  {
+    id: "elastic",
+    images: [
+      { src: "/projects/elastic-sysmon.webp", label: "Sysmon events in Kibana", alt: "Kibana Discover showing indexed Sysmon events", width: 1280, height: 480 },
+    ],
+    title: "Elastic Security Monitoring Lab",
+    domain: "Security engineering",
+    category: "Endpoint monitoring",
+    description: "Built a local Elasticsearch and Kibana environment, enrolled Elastic agents through Fleet and verified endpoint telemetry in Kibana.",
+    result: "Centralized Defender, Sysmon and YARA events.",
+    highlights: ["Documented the ingestion pipeline and validated that events surfaced in the security workspace."],
+    flow: ["Collect endpoint events", "Enroll via Fleet", "Index in Elasticsearch", "Inspect in Kibana"],
+    tools: ["Elasticsearch", "Kibana", "Fleet", "YARA"],
+    year: "2026",
+    githubUrl: "https://github.com/UsmanPrime/ELK-Security-Monitoring-Setup",
+  },
+  {
+    id: "residency",
+    domain: "Security engineering",
+    title: "NextGen Residency: Smart Housing Society",
+    result: "Three role-based portals on one MERN backend.",
+    category: "Secure full-stack application",
+    description: "Led backend architecture, API security, and deployment for the team-built resident, administrator, and vendor portals.",
+    highlights: [
+      "Implemented TOTP two-factor authentication, JWT refresh tokens, and role-based portal access.",
+      "Added CSRF protection, Helmet security headers, input validation, rate limits, and audit logging.",
+    ],
+    tools: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Helmet.js"],
+    year: "2025",
+    githubUrl: "https://github.com/UsmanPrime/Smart-Housing-Society-Website",
+    liveUrl: "https://nextgen-residency.vercel.app/",
+    images: [
+      { src: "/projects/nextgen-residency-frontend.jpg", label: "Residency homepage", alt: "NextGen Residency homepage introducing resident services and facilities", width: 1240, height: 696 },
+    ],
+    flow: ["Authenticate", "Validate portal role", "Authorize API operation", "Record audit event"],
+    architecture: "residency",
   },
   {
     id: "scms",
@@ -82,7 +186,7 @@ export const recentProjects = [
     ],
     flow: ["Get truck routes", "Calculate checkpoint ETAs", "Join hourly forecasts", "Rank by exposure"],
   },
-] as const;
+];
 
 export const additionalProjects = [
   {
@@ -97,31 +201,6 @@ export const additionalProjects = [
     year: "2026",
   },
   {
-    title: "Wazuh SOC Home Lab",
-    domain: "Security engineering",
-    category: "SIEM & detection",
-    description: "Deployed the Wazuh virtual appliance on limited hardware and enrolled Windows and Linux endpoints. Documented practical TLS, networking and agent troubleshooting.",
-    result: "Windows and Linux telemetry with custom detections.",
-    highlights: ["Integrated Sysmon, Defender and file integrity monitoring. Linked screenshots show deployment and alert verification."],
-    flow: ["Enroll agents", "Ingest events", "Evaluate detection rules", "Review dashboard alerts"],
-    tools: ["Wazuh", "Sysmon", "Windows Defender", "Linux"],
-    year: "2026",
-    githubUrl: "https://github.com/UsmanPrime/Wazuh-Setup",
-    links: [{ label: "Detection screenshots", url: "https://github.com/UsmanPrime/Wazuh-Setup#-phase-11-custom-detection-rules" }],
-  },
-  {
-    title: "Elastic Security Monitoring Lab",
-    domain: "Security engineering",
-    category: "Endpoint monitoring",
-    description: "Built a local Elasticsearch and Kibana environment, enrolled Elastic agents through Fleet and verified endpoint telemetry in Kibana.",
-    result: "Centralized Defender, Sysmon and YARA events.",
-    highlights: ["Documented the ingestion pipeline and validated that events surfaced in the security workspace."],
-    flow: ["Collect endpoint events", "Enroll via Fleet", "Index in Elasticsearch", "Inspect in Kibana"],
-    tools: ["Elasticsearch", "Kibana", "Fleet", "YARA"],
-    year: "2026",
-    githubUrl: "https://github.com/UsmanPrime/ELK-Security-Monitoring-Setup",
-  },
-  {
     title: "SkillSYNC × SkillIT",
     domain: "Applications",
     category: "Community and agency website",
@@ -131,7 +210,7 @@ export const additionalProjects = [
     flow: ["Choose a training or agency path", "Browse workshops or projects", "Apply or get in touch"],
     tools: ["React", "TypeScript", "TanStack Router", "Framer Motion"],
     year: "2026",
-    liveUrl: "https://skillsync-liart.vercel.app/",
+    liveUrl: "https://skillsync-test.vercel.app/",
   },
   {
     title: "CalX",

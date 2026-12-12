@@ -28,17 +28,17 @@ export default function Hero() {
               <a href="#projects" className="panel-interactive hero-primary">
                 View selected work <ArrowUpRight aria-hidden="true" />
               </a>
-              <a href="/Usman_Ibrahim.pdf" download className="panel-interactive hero-secondary">
+              <a href="#resume" className="panel-interactive hero-secondary">
                 <FileText aria-hidden="true" /> Resume
               </a>
             </div>
           </div>
-          <a href="#rootsentinel" className="hero-feature" aria-label="Read the RootSentinel DLP case study">
+          <a href="#rootsentinel" className="hero-feature">
             <div className="hero-feature-top">
               <span>Featured project</span>
               <span>2026 · Data loss prevention</span>
             </div>
-            <img src={rootSentinelOverview.src} alt={rootSentinelOverview.alt} width={rootSentinelOverview.width} height={rootSentinelOverview.height} />
+            <img src={rootSentinelOverview.src} alt="" width={rootSentinelOverview.width} height={rootSentinelOverview.height} />
             <div className="hero-feature-bottom">
               <div><strong>RootSentinel DLP</strong><span>File transfer controls and verifiable audit trails</span></div>
               <ArrowUpRight aria-hidden="true" />
@@ -47,7 +47,7 @@ export default function Hero() {
         </div>
         <div className="hero-status-row">
           <span>Islamabad, Pakistan · Class of 2028</span>
-          <span>Open to security engineering and SOC roles</span>
+          <span>Open to cybersecurity and software development roles</span>
           <a href="https://github.com/UsmanPrime" target="_blank" rel="noopener noreferrer" className="panel-interactive">
             <Github aria-hidden="true" /> GitHub
           </a>

@@ -1,23 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Maximize2 } from "lucide-react";
-import { additionalProjects, recentProjects, type ProjectImage } from "@/data/caseStudies";
+import { additionalProjects, caseStudies, type CaseStudy, type Project, type ProjectImage } from "@/data/caseStudies";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
-
-interface Project {
-  domain: string;
-  title: string;
-  result: string;
-  category: string;
-  description: string;
-  highlights: readonly string[];
-  tools: readonly string[];
-  year: string;
-  githubUrl?: string;
-  liveUrl?: string;
-  featured?: "pims" | "residency";
-  links?: readonly { label: string; url: string }[];
-  flow?: readonly string[];
-}
 
 const projects: Project[] = [
   ...additionalProjects,
@@ -38,40 +22,8 @@ const projects: Project[] = [
     githubUrl: "https://github.com/UsmanPrime/Portfolio",
   },
   {
-    domain: "Applications",
-    title: "PIMS — POS Inventory Management System",
-    result: "Layered access control. Tenant-isolated data",
-    category: "Full-Stack Security Architecture",
-    description: "Collaborated on a full-stack POS Inventory system as the security architect, owning the multi-layer access controls, strict data isolation, and hardened session security across the full stack.",
-    highlights: [
-      "Engineered a granular RBAC system enforced across client UI, edge middleware, and server APIs to prevent privilege escalation",
-      "Implemented PostgreSQL Row Level Security (RLS) policies for strict tenant data isolation",
-      "Reduced injection risk with Zod validation, parameterized queries and sanitized errors",
-      "Hardened sessions with strict JWTs, CSP, HSTS, X-Frame-Options, and protected cron jobs against DoS/SSRF",
-    ],
-    tools: ["Next.js", "Supabase", "PostgreSQL", "TypeScript", "Vercel", "Zod", "RBAC", "RLS"],
-    year: "2026",
-    liveUrl: "https://pos-inventory-management-system-rosy.vercel.app/",
-    featured: "pims",
-  },
-  {
-    domain: "Applications",
-    title: "NextGen Residency — Smart Housing Society",
-    result: "Three portals, one hardened backend",
-    category: "Full-Stack MERN Application",
-    description: "Led backend architecture and security design for a full-stack MERN application with triple-portal access (Resident, Admin, Vendor), owning JWT authentication, RBAC enforcement, rate limiting, audit logging, and the full deployment pipeline. Built alongside a frontend developer and a UI/UX & QA lead.",
-    highlights: [
-      "Hardened backend API with Helmet.js security headers, CSRF protection, and NoSQL injection prevention; integrated TOTP-based two-factor authentication and JWT with refresh tokens across a triple-portal RBAC architecture.",
-    ],
-    tools: ["React 18", "Node.js", "Express.js", "MongoDB", "JWT", "Helmet.js"],
-    year: "2025",
-    githubUrl: "https://github.com/UsmanPrime/Smart-Housing-Society-Website",
-    liveUrl: "https://nextgen-residency.vercel.app/",
-    featured: "residency",
-  },
-  {
     domain: "Systems",
-    title: "Xonix Game — Professional Edition",
+    title: "Xonix Game: Professional Edition",
     result: "10+ custom data structures powering multiplayer gameplay.",
     category: "Multiplayer Arcade Game",
     description: "Engineered a multiplayer arcade game in C++11 utilizing SFML for graphics, audio, and physics, supporting single-player AI and local competitive gameplay.",
@@ -98,7 +50,7 @@ const projects: Project[] = [
   },
   {
     domain: "Systems",
-    title: "Dizzy Walk — Maze Adventure Game",
+    title: "Dizzy Walk: Maze Adventure Game",
     result: "A graphical maze game in 2,700+ lines of assembly.",
     category: "x86 Assembly Application",
     description: "Developed a real-time graphical maze-adventure game entirely in x86 Assembly Language (2,700+ lines of MASM32), featuring a 20×30 obstacle grid rendered through the Windows GDI.",
@@ -112,7 +64,7 @@ const projects: Project[] = [
   },
   {
     domain: "Systems",
-    title: "OSIM — Organizational Simulation System",
+    title: "OSIM: Organizational Simulation System",
     result: "1,000+ records persisted across 12+ class hierarchies.",
     category: "Enterprise Simulation",
     description: "Architected an enterprise-style simulation with 12+ class hierarchies following SOLID principles; implemented file-based persistence for 1,000+ records.",
@@ -172,7 +124,7 @@ const ProjectGallery = ({ images }: { images: readonly ProjectImage[] }) => {
   const image = images[selected];
   return (
     <figure className="case-gallery">
-      <a href={image.src} target="_blank" rel="noopener noreferrer" className="case-screenshot" aria-label={`Open full screenshot: ${image.label}`}>
+      <a href={image.src} target="_blank" rel="noopener noreferrer" className="case-screenshot" data-tall={image.height > image.width} aria-label={`Open full screenshot: ${image.label}`}>
         <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
         <Maximize2 size={16} aria-hidden="true" />
       </a>
@@ -196,7 +148,7 @@ const ProjectTools = ({ project }: { project: Project }) => (
   <p className="project-tools"><span className="sr-only">Tools: </span>{project.tools.join(", ")}</p>
 );
 
-const RecentCaseStudy = ({ project }: { project: (typeof recentProjects)[number] }) => (
+const ProjectCaseStudy = ({ project }: { project: CaseStudy }) => (
   <article id={project.id} className="recent-case" aria-labelledby={`${project.id}-title`}>
     <div className="recent-case-layout">
       <ProjectGallery images={project.images} />
@@ -206,6 +158,7 @@ const RecentCaseStudy = ({ project }: { project: (typeof recentProjects)[number]
         <p className="recent-case-result">{project.result}</p>
         <p>{project.description}</p>
         <ProjectLinks project={project} />
+        {project.note && <p className="project-note">{project.note}</p>}
         <details className="project-row-details">
           <summary>Engineering decisions</summary>
           <div><ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul></div>
@@ -214,77 +167,12 @@ const RecentCaseStudy = ({ project }: { project: (typeof recentProjects)[number]
       </div>
     </div>
     <ProjectFlow steps={project.flow} />
-  </article>
-);
-
-const PimsCaseStudy = ({ project }: { project: Project }) => (
-  <article className="project-case project-case-pims panel-interactive" aria-labelledby="pims-title">
-    <header>
-      <ProjectMeta project={project} />
-      <h3 id="pims-title">{project.title}</h3>
-      <p className="project-result">{project.result}</p>
-    </header>
-    <div className="project-case-body">
-      <div className="project-story">
-    <figure className="project-homepage-preview panel-static">
-      <a className="project-homepage-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open live demo: ${project.title}`}>
-        <img src="/projects/pims-frontend.jpg" width={1910} height={916} loading="lazy" decoding="async" alt="PIMS administrator dashboard showing inventory navigation, revenue, sales, and stock summaries" />
-      </a>
-      <figcaption className="text-xs text-muted-foreground">PIMS · administrator dashboard</figcaption>
-    </figure>
-      <div className="case-narrative">
-        <h4>The problem</h4>
-        <p>A shared POS inventory platform needs to keep tenant data isolated and prevent privilege escalation across the full request path.</p>
-        <h4>My contribution</h4>
-        <p>{project.description}</p>
-        <h4>Architecture decisions</h4>
-        <ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>
-      </div>
-      </div>
-      <ArchitectureDiagram system="pims" />
-    </div>
-    <footer><ProjectTools project={project} /><ProjectLinks project={project} /></footer>
-  </article>
-);
-
-const ResidencyCaseStudy = ({ project }: { project: Project }) => (
-  <article className="project-case project-case-residency panel-interactive" aria-labelledby="residency-title">
-    <header>
-      <ProjectMeta project={project} />
-      <h3 id="residency-title">{project.title}</h3>
-      <p className="project-result">{project.result}</p>
-    </header>
-    <div className="project-case-body">
-      <div className="project-story">
-    <figure className="project-homepage-preview panel-static">
-      <a className="project-homepage-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open live demo: ${project.title}`}>
-        <img src="/projects/nextgen-residency-frontend.jpg" width={1240} height={696} loading="lazy" decoding="async" alt="NextGen Residency homepage introducing its smart housing society management platform" />
-      </a>
-      <figcaption className="text-xs text-muted-foreground">NextGen Residency · homepage</figcaption>
-    </figure>
-    <div className="residency-brief case-narrative">
-      <div><h4>The problem</h4><p>Resident, Admin, and Vendor portals need shared services without sharing unrestricted access. Authentication, authorization, and API protection must work across all three.</p></div>
-      <div><h4>My contribution</h4><p>{project.description}</p></div>
-    </div>
-      </div>
-      <ArchitectureDiagram system="residency" />
-    </div>
-    <div className="residency-architecture">
-    <section className="residency-ledger panel-static" aria-labelledby="residency-decisions">
-      <h4 id="residency-decisions">Backend architecture decisions</h4>
-      <dl>
-        <div><dt>Identity &amp; sessions</dt><dd>TOTP-based two-factor authentication; JWT authentication with refresh tokens.</dd></div>
-        <div><dt>Portal authorization</dt><dd>RBAC across Resident, Admin, and Vendor access.</dd></div>
-        <div><dt>API hardening</dt><dd>Helmet.js security headers, CSRF protection, NoSQL injection prevention, and rate limiting.</dd></div>
-        <div><dt>Operations</dt><dd>Audit logging and ownership of the deployment pipeline.</dd></div>
-      </dl>
-    </section>
-    </div>
-    <div className="case-narrative residency-outcome">
-      <h4>Delivered</h4>
-      {project.highlights.map(item => <p key={item}>{item}</p>)}
-    </div>
-    <footer><ProjectTools project={project} /><ProjectLinks project={project} /></footer>
+    {project.architecture && (
+      <details className="project-row-details case-architecture">
+        <summary>Interactive architecture</summary>
+        <ArchitectureDiagram system={project.architecture} />
+      </details>
+    )}
   </article>
 );
 
@@ -311,7 +199,7 @@ const Projects = () => {
   const [filter, setFilter] = useState("All work");
   useEffect(() => {
     const revealLinkedCaseStudy = () => {
-      const project = recentProjects.find(item => location.hash === `#${item.id}`);
+      const project = caseStudies.find(item => location.hash === `#${item.id}`);
       if (project && filter !== "All work" && filter !== project.domain) {
         setFilter("All work");
         requestAnimationFrame(() => document.getElementById(project.id)?.scrollIntoView());
@@ -321,18 +209,18 @@ const Projects = () => {
     return () => window.removeEventListener("hashchange", revealLinkedCaseStudy);
   }, [filter]);
   const selectFilter = (value: string) => {
-    const linkedProject = recentProjects.find(item => location.hash === `#${item.id}`);
+    const linkedProject = caseStudies.find(item => location.hash === `#${item.id}`);
     if (linkedProject && value !== "All work" && value !== linkedProject.domain) {
       history.replaceState(history.state, "", "#projects");
     }
     setFilter(value);
   };
   const matchesFilter = (project: Project) => filter === "All work" || project.domain === filter;
-  const recent = recentProjects.filter(matchesFilter);
-  const visible = projects.filter(matchesFilter);
-  const total = visible.length + recent.length;
-  const featured = visible.filter(project => project.featured);
-  const supporting = visible.filter(project => !project.featured);
+  const visibleCases = caseStudies.filter(matchesFilter);
+  const supporting = projects.filter(matchesFilter);
+  const leadCases = visibleCases.filter(project => project.lead);
+  const otherCases = visibleCases.filter(project => !project.lead);
+  const total = visibleCases.length + supporting.length;
 
   return (
     <section id="projects" aria-labelledby="projects-heading" className="section-standard">
@@ -348,16 +236,14 @@ const Projects = () => {
             ))}
             <span role="status">{total} {total === 1 ? "project" : "projects"}</span>
           </div>
-          {recent.length > 0 && (
+          {leadCases.length > 0 && (
             <div className="recent-case-studies">
-              {recent.map(project => <RecentCaseStudy key={project.id} project={project} />)}
+              {leadCases.map(project => <ProjectCaseStudy key={project.id} project={project} />)}
             </div>
           )}
-          {featured.length > 0 && (
-            <div className="project-case-studies">
-              {featured.map(project => project.featured === "pims"
-                ? <PimsCaseStudy key={project.title} project={project} />
-                : <ResidencyCaseStudy key={project.title} project={project} />)}
+          {otherCases.length > 0 && (
+            <div className="secondary-case-studies">
+              {otherCases.map(project => <ProjectCaseStudy key={project.id} project={project} />)}
             </div>
           )}
           {supporting.length > 0 && (

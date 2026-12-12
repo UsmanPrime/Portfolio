@@ -4,18 +4,18 @@ import { CornerDownLeft, Terminal } from "lucide-react";
 const commands: Record<string, string | (() => string)> = {
   help: () => `Available commands: ${Object.keys(commands).join(", ")}, clear. Use ↑ and ↓ for command history.`,
   whoami:
-    "Usman Ibrahim — BS Cyber Security, FAST NUCES Islamabad ’28. Focus: Security Engineering, SOC/DFIR, and Detection Engineering.",
+    "Usman Ibrahim. BS Cyber Security, FAST NUCES Islamabad ’28. Focus: Security Engineering, SOC/DFIR, and Detection Engineering.",
   skills: () => Array.from(document.querySelectorAll('#skills .skills-tag'), item => item.textContent).join(', '),
   certifications: () => Array.from(document.querySelectorAll('#certifications .cert-row'), row => {
-    const name = row.querySelector('.flex-1 p')?.textContent?.trim();
-    const status = row.textContent?.includes('In Progress') ? 'in progress' : 'completed';
-    return `${name} — ${status}`;
+    const name = row.querySelector('.cert-name')?.textContent?.trim();
+    const status = row.getAttribute('data-status') === 'in-progress' ? 'in progress' : 'completed';
+    return `${name} (${status})`;
   }).join('\n'),
   email: "i242038@isb.nu.edu.pk",
   socials: () => Array.from(document.querySelectorAll<HTMLAnchorElement>('.portfolio-footer a[aria-label]'), link => `${link.getAttribute('aria-label')}: ${link.href}`).join('\n'),
-  education: "BS Cyber Security · FAST NUCES Islamabad · Aug 2024 — Jun 2028",
+  education: "BS Cyber Security · FAST NUCES Islamabad · Aug 2024 to Jun 2028",
   projects:
-    "Opening my projects: RootSentinel DLP, SCMS, Routecast, and the rest of my portfolio.",
+    "Opening my projects: RootSentinel DLP, PIMS, Wazuh, and the rest of my portfolio.",
   contact:
     "Email: i242038@isb.nu.edu.pk · GitHub: github.com/UsmanPrime. Opening the contact section.",
   resume: "Opening the resume section. View or download the PDF there.",

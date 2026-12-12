@@ -1,4 +1,4 @@
-# Usman Ibrahim — Cybersecurity Portfolio
+# Usman Ibrahim | Technical Portfolio
 
 Personal portfolio focused on Security Engineering, SOC/DFIR, and Detection Engineering, alongside the full-stack and systems projects that support that work.
 
@@ -10,13 +10,14 @@ The portfolio is organized around operational security and the engineering that 
 
 | Section | What it covers |
 | --- | --- |
-| Hero | Security focus, resume, and the RootSentinel project preview |
-| About | Background, current focus, system status, and a portfolio-aware terminal |
+| Hero | Security and development focus, resume access, and the RootSentinel preview |
+| About | Education and a short technical introduction |
+| Projects | RootSentinel DLP, PIMS, Wazuh, and additional application and systems case studies |
+| Experience | Internships, leadership, and competition achievements |
 | Skills | Security operations, application security, development, systems, and infrastructure |
-| Experience | Security internships, technical work, and competition achievements |
-| Certifications | Completed credentials and linked evidence |
-| Projects | RootSentinel DLP, SCMS and Routecast case studies, PIMS and NextGen Residency walkthroughs, and supporting projects |
-| Resume | Current downloadable and browser-viewable CV |
+| Certifications | Security credentials with links to evidence |
+| Lab | Incident investigation simulation and portfolio terminal |
+| Resume | Cybersecurity and software development PDFs |
 | Contact | Validated contact form and direct contact links |
 
 ### Interaction and accessibility
@@ -27,11 +28,11 @@ The site preserves native anchor navigation, visible keyboard focus, responsive 
 
 ### Project presentation
 
-The project section leads with RootSentinel DLP, SCMS Dealership MIS and Routecast. Case studies pair recorded product screenshots with engineering decisions, workflow diagrams and source links. The PIMS and NextGen Residency case studies retain their interactive architecture diagrams. The project filters also cover monitoring labs, applications, networking and systems work.
+The project section leads with RootSentinel DLP, PIMS and the Wazuh SOC Home Lab. Case studies pair recorded product screenshots with engineering decisions, workflow diagrams and source links. The PIMS and NextGen Residency case studies retain their interactive architecture diagrams. The project filters also cover monitoring labs, applications, networking and systems work.
 
 ## About
 
-The site presents hands-on security work, experience, certifications, and software projects. Its interactive incident investigation keeps a static SVG fallback; the Three.js scene is lazy-loaded, pauses while offscreen, and respects reduced-motion and Motion-off preferences. The About section includes a terminal with commands based on portfolio content.
+The site presents hands-on security work, experience, certifications, and software projects. Its interactive incident investigation keeps a static SVG fallback; the Three.js scene is lazy-loaded, pauses while offscreen, and respects reduced-motion and Motion-off preferences. The lab section includes a terminal with commands based on portfolio content.
 
 ## Built with
 
@@ -61,6 +62,10 @@ npm run preview
 ```
 
 The production build prerenders the homepage from the same React components used in the browser, then hydrates it for interactive behavior. Build output is written to `dist/` and ignored by Git.
+
+## Regenerate the resumes
+
+Install ReportLab in your Python environment, then run `python scripts/build-resumes.py` from the repo. The script writes both one-page PDFs into `public/`.
 
 ## Contact form configuration
 

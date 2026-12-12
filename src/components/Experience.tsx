@@ -1,6 +1,6 @@
 import { Award, ExternalLink, Trophy, BookOpen, Monitor, Target, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { netraLinkPeriod } from "@/data/profile";
+import { netraLinkPeriod, netraLinkTitle } from "@/data/profile";
 
 interface ExperienceItem {
   icon: typeof BookOpen;
@@ -19,7 +19,7 @@ const experiences: ExperienceItem[] = [
   {
     icon: Monitor,
     type: "Internship",
-    title: "Security Engineering Intern",
+    title: netraLinkTitle,
     relevance: 4,
     organization: "NetraLink Solutions",
     period: netraLinkPeriod,
@@ -39,7 +39,7 @@ const experiences: ExperienceItem[] = [
     organization: "ITSOLERA",
     certificateUrl: "/Itsolera%20Internship%20Completion.pdf",
     certificateLabel: "Completion letter",
-    period: "Jul — Aug 2026",
+    period: "Jul to Aug 2026",
     relevance: 3,
     highlights: [
       "Deployed Wazuh/ELK SIEM across Windows and Linux endpoints.",
@@ -55,7 +55,7 @@ const experiences: ExperienceItem[] = [
   {
     icon: Target,
     type: "Internship",
-    title: "SOC Analyst",
+    title: "SOC Analyst Intern",
     relevance: 2,
     organization: "Tech Hierarchy",
     period: "Mar 2026",
@@ -72,7 +72,7 @@ const experiences: ExperienceItem[] = [
     relevance: 1,
     title: "NASCON 2026 Forensics Arena & RDX National CTF",
     organization: "FAST NUCES Islamabad",
-    period: "Jun 2025 — Aug 2026",
+    period: "Jun 2025 to Aug 2026",
     highlights: [
       "Authored Silent Harvest, an advanced Volatility 3 memory forensics challenge, and six additional challenges for RDX National CTF. The events reached 100+ participants combined.",
     ],
@@ -82,12 +82,12 @@ const experiences: ExperienceItem[] = [
     type: "Head of Operations",
     title: "Cyber Space Legion (CSL)",
     organization: "FAST NUCES",
-    period: "Sep 2024 — Present",
+    period: "Sep 2024 to present",
     isActive: true,
     highlights: [
-      "Head of Operations (Sep 2026 – Present).",
-      "Technical Team Member (Sep 2024 – Oct 2026): Helped run workshops and CTFs focused on threat detection, incident response, and forensics.",
-      "Head of Finance (Sep 2025 – Aug 2026): Manage the finance team, handle budgeting, and plan finances for our society's operations and major events.",
+      "Head of Operations (Sep 2026 to present).",
+      "Technical Team Member (Sep 2024 to Oct 2026). Helped run workshops and CTFs on detection, incident response, and forensics. This role overlapped with Head of Operations in Sep and Oct 2026.",
+      "Head of Finance (Sep 2025 to Aug 2026). Led budgeting, sponsorship, and financial reporting for society events, including NASCON.",
     ],
   },
   {
@@ -97,10 +97,9 @@ const experiences: ExperienceItem[] = [
     organization: "Intellema",
     certificateUrl: "/Intellema%20Internship%20Completion.pdf",
     certificateLabel: "Completion letter",
-    period: "May 2026 — Aug 2026",
+    period: "May to Aug 2026",
     highlights: [
-      "Managed the full B2B sales cycle for enterprise AI solutions (RAG, LLM, Voice AI, computer vision) at an AI consultancy, from client research to technical proposal writing and system architecture diagram design.",
-      "Managed the company's Upwork profile, which holds Top Rated Plus status with 100% Job Success.",
+      "Researched B2B clients and prepared technical proposals and architecture diagrams for enterprise AI projects.",
     ],
   },
 ];
@@ -108,14 +107,14 @@ const experiences: ExperienceItem[] = [
 const achievements = [
   {
     icon: Trophy,
-    title: "3rd Place — SudoFuzzers CTF",
+    title: "3rd Place at SudoFuzzers CTF",
     detail: "Forensics & OSINT | 2025",
     description: "Ranked 3rd out of 50+ teams solving digital forensics and OSINT challenges under a 4-hour time constraint, placing in the top 6%.",
     certificateUrl: "/SudoFuzzers%20CTF%20certificate.pdf",
   },
   {
     icon: Trophy,
-    title: "7th Place — CyberFest 2025",
+    title: "7th Place at CyberFest 2025",
     detail: "National CTF | 2025",
     description: "Secured 7th place in a highly competitive national CTF with 100+ teams, finishing in the top 7% across forensics, OSINT, and network analysis.",
   },
@@ -147,13 +146,11 @@ const Experience = () => {
           {/* Timeline rail */}
           <div className="timeline-rail">
             {[...experiences].sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0)).map((exp) => {
-              const isCSL = exp.title === "Cyber Space Legion (CSL)";
               return (
                 <div
                   key={exp.title}
                   className="timeline-entry"
                 >
-                  {/* Node — glowing dot instead of ASCII character */}
                   <span className={`timeline-node ${exp.isActive ? "timeline-node-active" : ""}`} aria-hidden="true">
                     <span className="timeline-node-dot" />
                   </span>
@@ -183,25 +180,12 @@ const Experience = () => {
 
                   {/* Highlights */}
                   <div className="experience-highlights space-y-1.5">
-                    {exp.highlights.map((item) => {
-                      const isFinanceBullet = isCSL && item.includes("Head of Finance");
-                      return (
-                        <div
-                          key={item}
-                          className={`flex items-start gap-2 text-[13px] ${isFinanceBullet ? "text-foreground" : "text-muted-foreground"}`}
-                        >
-                          <span className="font-mono text-foreground/40 select-none mt-px text-xs shrink-0">▸</span>
-                          <span className="leading-relaxed">
-                            {isFinanceBullet ? (
-                              <>
-                                <span className="font-semibold text-foreground">Head of Finance (Sep 2025 – Aug 2026):</span>
-                                {" "}Directed a cross-functional finance team for flagship events including NASCON and internal competitions. Managed end-to-end sponsorship acquisition and partner relations, securing funding for society operations. Oversaw team duty allocation, budgeting workflows, and financial reporting to society leadership.
-                              </>
-                            ) : item}
-                          </span>
-                        </div>
-                      );
-                    })}
+                    {exp.highlights.map(item => (
+                      <div key={item} className="flex items-start gap-2 text-[13px] text-muted-foreground">
+                        <span aria-hidden="true" className="font-mono text-foreground/40 mt-px text-xs shrink-0">▸</span>
+                        <span className="leading-relaxed">{item}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               );
@@ -213,7 +197,6 @@ const Experience = () => {
             className="experience-achievements"
           >
             <h3 className="text-lg font-semibold mb-6 text-foreground">
-              <span className="text-foreground font-mono text-sm mr-2">▎</span>
               Competition Achievements
             </h3>
             <div className="grid md:grid-cols-3 gap-3">

@@ -4,29 +4,22 @@ import { useMotionPreference } from "./useMotionPreference";
 // Leaf-level units only: never reveal a unit and its descendants together.
 const units = [
   '.hero-copy > *', '.defense-console', '.hero-status-row',
-  '.about-introduction > *', '.about-bio > p', '.about-evidence', '.about-profile',
-  '.about-status', '#about .interactive-terminal', '.about-credentials', '.about-manifest > header', '.about-manifest-row',
+  '.about-brief h2', '#lab .interactive-terminal',
   '.skills-introduction > *', '.skills-category', '.skill-graph', '.skills-evidence > h3',
   '.skills-evidence > dl > div', '.evidence-sources', '.skills-note',
-  '.projects-introduction > *', '.project-filters', '.project-case > header',
-  '.project-homepage-preview', '.project-story > .case-narrative > h4', '.project-story > .case-narrative > p',
-  '.project-story > .case-narrative > ul > li', '.residency-brief > div',
-  '.architecture-diagram > figcaption', '.architecture-diagram > p', '.architecture-layer-frame', '.residency-ledger', '.residency-outcome',
-  '.project-case > footer', '.project-supporting > h2', '.project-domain > h3', '.project-row',
+  '.projects-introduction > *', '.project-filters', '.project-supporting > h3', '.project-row',
   '.section-heading > *', '.timeline-entry', '.experience-achievements > h3',
   '.experience-achievements > .grid > *', '.credential-proof', '.cert-group',
-  '#certifications .content-reading > p', '.resume-download', '#resume .space-y-6 > *',
+  '#resume article',
   '.contact-form-panel', '.contact-info-panel', '#contact .terminal-panel',
   '.portfolio-footer .content-standard > *',
 ].join(',');
 
 function entranceKind(element: HTMLElement) {
   if (element.matches('h1,h2,h3,h4')) return 'heading';
-  if (element.matches('.about-profile')) return 'image';
-  if (element.matches('.panel-static,.panel-interactive,.skills-category,.timeline-entry,.architecture-layer-frame,.project-case > header')) {
-    const card = element.matches('.project-case > header') ? element.parentElement! : element;
-    const siblings = [...(card.parentElement?.children ?? [])].filter(sibling => sibling.tagName === card.tagName);
-    return siblings.indexOf(card) % 2 === 0 ? 'card-right' : 'card-left';
+  if (element.matches('.panel-static,.panel-interactive,.skills-category,.timeline-entry')) {
+    const siblings = [...(element.parentElement?.children ?? [])].filter(sibling => sibling.tagName === element.tagName);
+    return siblings.indexOf(element) % 2 === 0 ? 'card-right' : 'card-left';
   }
   return 'text';
 }
