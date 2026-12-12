@@ -7,7 +7,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
-import { useSurfaceTilt } from "@/hooks/useSurfaceTilt";
 import type { DefenseRenderer } from "@/lib/defenseRenderer";
 
 const stages = [
@@ -50,7 +49,6 @@ const stages = [
 ];
 
 export default function DefenseScene() {
-  const surface = useSurfaceTilt(2.5);
   const fallbackGradient = useId();
   const host = useRef<HTMLDivElement>(null);
   const renderer = useRef<DefenseRenderer | null>(null);
@@ -136,7 +134,7 @@ export default function DefenseScene() {
   }, [stage, ready]);
 
   return (
-    <div ref={surface} className={`defense-console panel-interactive defense-stage-${stage}`} role="region" aria-label="Interactive incident simulation">
+    <div className={`defense-console panel-interactive defense-stage-${stage}`} role="region" aria-label="Interactive incident simulation">
       <div className="scene-heading">
         <span>Network defense lab</span>
         <span className="demo-tag">Interactive demo</span>

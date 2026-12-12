@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -8,8 +9,30 @@ import {
 import { rootSentinelOverview } from "@/data/caseStudies";
 import { useSurfaceTilt } from "@/hooks/useSurfaceTilt";
 
+const PORTRAIT_POSITION = "50% 92%";
+const PORTRAIT_SCALE = 1.33;
+const PORTRAIT_BRIGHTNESS = 1.11;
+const PORTRAIT_TINT = "151 29% 24%";
+const PORTRAIT_OVERLAY_OPACITY = 0.55;
+const PORTRAIT_EDGE_SHADE = 0.42;
+const PORTRAIT_SHADOW_LIFT = 0.60;
+const PORTRAIT_GLOW_STRENGTH = 0.22;
+// Size the source for the enlarged CSS crop. Keep the preload in index.html in sync.
+const PORTRAIT_SIZES = "(max-width: 451px) 113vw, (max-width: 639px) 511px, (max-width: 849px) 625px, (max-width: 1180px) 56vw, 625px";
+
+const portraitStyle = {
+  "--portrait-position": PORTRAIT_POSITION,
+  "--portrait-scale": PORTRAIT_SCALE,
+  "--portrait-brightness": PORTRAIT_BRIGHTNESS,
+  "--portrait-tint": PORTRAIT_TINT,
+  "--portrait-overlay-opacity": PORTRAIT_OVERLAY_OPACITY,
+  "--portrait-edge-shade": PORTRAIT_EDGE_SHADE,
+  "--portrait-shadow-lift": PORTRAIT_SHADOW_LIFT,
+  "--portrait-glow-strength": PORTRAIT_GLOW_STRENGTH,
+} as CSSProperties;
+
 export default function Hero() {
-  const portrait = useSurfaceTilt(8);
+  const portraitFrame = useSurfaceTilt();
   return (
     <section id="home" className="hero-section theme-dark">
       <div className="hero-shell layout-container">
@@ -32,16 +55,18 @@ export default function Hero() {
               </a>
             </div>
           </div>
-          <div className="hero-media">
-            <div ref={portrait} className="hero-portrait">
-              <img
-                src="/portrait/usman-hero-960.webp"
-                srcSet="/portrait/usman-hero-480.webp 480w, /portrait/usman-hero-960.webp 960w"
-                sizes="(max-width: 849px) 80vw, 470px"
-                width={960}
-                height={1106}
-                alt="Portrait of Usman Ibrahim"
-              />
+          <div className="hero-media" style={portraitStyle}>
+            <div className="hero-portrait-frame" ref={portraitFrame}>
+              <div className="hero-portrait">
+                <img
+                  src="/portrait/usman-hero-960.webp"
+                  srcSet="/portrait/usman-hero-480.webp 480w, /portrait/usman-hero-960.webp 960w"
+                  sizes={PORTRAIT_SIZES}
+                  width={960}
+                  height={1106}
+                  alt="Portrait of Usman Ibrahim"
+                />
+              </div>
             </div>
             <a href="#rootsentinel" className="hero-feature">
               <img src={rootSentinelOverview.src} alt="" width={rootSentinelOverview.width} height={rootSentinelOverview.height} loading="lazy" />

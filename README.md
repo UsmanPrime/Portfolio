@@ -4,7 +4,7 @@ I build tools for security teams and applications that enforce security at the A
 
 [Explore the portfolio](https://usmanprime-portfolio.vercel.app/) · [GitHub](https://github.com/UsmanPrime) · [LinkedIn](https://www.linkedin.com/in/usman-ibrahim-992253276/) · [Email](mailto:i242038@isb.nu.edu.pk)
 
-![Usman Ibrahim's portfolio preview with a portrait and security engineering introduction](public/share/portfolio.jpg)
+[![Portfolio homepage with the dark green navigation, Usman Ibrahim's portrait, and the featured RootSentinel case study](docs/portfolio-ui.webp)](https://usmanprime-portfolio.vercel.app/)
 
 ## Résumés
 
@@ -32,5 +32,12 @@ The [project index](https://usmanprime-portfolio.vercel.app/#projects) pairs scr
 - **Rendering.** React and TypeScript power the interface. A Vite build produces prerendered homepage HTML, then React hydrates it for filtering, navigation, and interactive demos. [Prerender script](scripts/prerender.mjs)
 - **Project evidence.** Case studies have stable URL fragments and browser-history support. The screenshot viewer uses a native dialog with keyboard controls and returns focus to the originating link when closed. [Case study data](src/data/caseStudies.ts) · [Project interface](src/components/Projects.tsx)
 - **Investigation lab.** The Three.js renderer loads when the lab approaches the viewport. Supported browsers can render through an OffscreenCanvas worker. A static SVG keeps the exercise usable with reduced motion or without WebGL. [Lab component](src/components/DefenseScene.tsx) · [Renderer](src/lib/defenseRenderer.ts)
-- **Interface and accessibility.** Tailwind and CSS design tokens define the layout, typography, and color palette. Navigation exposes the active section, and motion follows the system preference and the on-page control. [Design tokens](src/index.css) · [Motion preference](src/hooks/useMotionPreference.ts)
-- **Contact.** A Vercel function validates form submissions, applies a per-instance rate limit, and delivers email through Resend. [Contact handler](api/contact.ts)
+- **Navigation and portrait.** The navbar uses dark glass over the hero and switches to cream below it. Section jumps share an offset based on the navbar height. The original portrait uses responsive WebP sources and a matching image preload. [Navigation](src/components/Navbar.tsx) · [Hero](src/components/Hero.tsx)
+- **Contact.** The form pairs inline validation with a live delivery status and keeps drafts when requests fail. A Vercel function validates submissions, applies per-instance rate limiting, and sends mail through Resend. [Contact interface](src/components/Contact.tsx) · [Contact handler](api/contact.ts)
+- **Sharing.** Open Graph and Twitter metadata use a 1200 × 630 image with the portfolio headline and portrait. [Share image](public/share/portfolio.jpg) · [Metadata](index.html)
+
+## Interaction and accessibility
+
+The portfolio uses the same feedback for pointer hover and visible keyboard focus. Touch devices get a brief press state. Section content fades in once as it enters the viewport, and both the Motion toggle and the system reduced-motion preference suppress movement while preserving visual feedback. [Interaction styles](src/cyber.css) · [Section reveals](src/hooks/useSectionEntrances.ts) · [Touch feedback](src/hooks/useTouchPress.ts)
+
+The shared `--motion-*` tokens set the timing, easing, lift, zoom, tilt, and glow. Feedback defaults to 220 ms, slower effects to 280 ms, and presses to 180 ms. [Motion tokens](src/index.css)

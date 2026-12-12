@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import { Menu, Pause, Play, X } from "lucide-react";
 import { toggleMotion, useMotionPreference } from "@/hooks/useMotionPreference";
 
@@ -15,7 +16,9 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [overHero, setOverHero] = useState(true);
   const reduced = useMotionPreference();
+  const bar = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const desktopLinks = useRef<HTMLDivElement>(null);
@@ -46,6 +49,8 @@ export default function Navbar() {
     let dirty = true;
     let started = false;
     let height = 0;
+    let barHeight = 0;
+    let previousHero = true;
     let tops: number[] = [];
     let previous = "";
     const update = () => {
@@ -54,13 +59,17 @@ export default function Navbar() {
       if (dirty) {
         height = document.documentElement.scrollHeight - window.innerHeight;
         tops = links.map(([id]) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) + scrollY);
+        barHeight = bar.current?.offsetHeight ?? 0;
         dirty = false;
       }
       if (progress.current)
         progress.current.style.transform = `scaleX(${height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0})`;
+      const anchorLine = scrollY + barHeight;
+      const inHero = anchorLine < tops[0] - 1;
+      if (inHero !== previousHero) { previousHero = inHero; setOverHero(inHero); }
       let current = "";
       links.forEach(([id], index) => {
-        if (tops[index] - scrollY <= 140)
+        if (tops[index] <= anchorLine + 2)
           current = id;
       });
       if (height > 0 && scrollY >= height - 8) current = "contact";
@@ -75,6 +84,7 @@ export default function Navbar() {
     const invalidate = () => { dirty = true; scroll(); };
     const resize = new ResizeObserver(invalidate);
     document.querySelectorAll('main > section[id]').forEach(section => resize.observe(section));
+    if (bar.current) resize.observe(bar.current);
     window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", invalidate);
     return () => {
@@ -96,13 +106,24 @@ export default function Navbar() {
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
   }, [open]);
+  const activateSectionLink = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (open) setOpen(false);
+    const heading = document.getElementById(id)?.querySelector("h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      // Let the browser complete the fragment jump before moving keyboard focus.
+      requestAnimationFrame(() => heading.focus({ preventScroll: true }));
+    }
+  };
   return (
     <nav
       className="portfolio-nav fixed top-0 inset-x-0 z-50"
       aria-label="Main navigation"
+      data-at-hero={overHero}
     >
       <div className="layout-container">
-        <div className="flex items-center justify-between h-[72px] gap-4">
+        <div ref={bar} className="nav-bar flex items-center justify-between gap-4">
           <a
             href="#home"
             className="nav-brand panel-interactive flex items-center gap-2.5 shrink-0"
@@ -119,6 +140,7 @@ export default function Navbar() {
               <a
                 key={id}
                 href={`#${id}`}
+                onClick={event => { if (event.detail === 0) activateSectionLink(event, id); }}
                 aria-current={active === id ? "location" : undefined}
                 className="nav-section-link"
               >
@@ -154,24 +176,23 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-        {open && (
-          <div
-            id="mobile-navigation"
-            className="lg:hidden grid grid-cols-2 gap-1 pb-5 border-t border-border pt-3"
-          >
-            {links.map(([id, label]) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={() => setOpen(false)}
-                aria-current={active === id ? "location" : undefined}
-                className="nav-section-link"
-              >
-                <span>{label}</span>
-              </a>
-            ))}
-          </div>
-        )}
+        <div
+          id="mobile-navigation"
+          hidden={!open}
+          className={open ? "lg:hidden grid grid-cols-2 gap-1 pb-5 border-t border-border pt-3" : "hidden"}
+        >
+          {links.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={event => activateSectionLink(event, id)}
+              aria-current={active === id ? "location" : undefined}
+              className="nav-section-link"
+            >
+              <span>{label}</span>
+            </a>
+          ))}
+        </div>
       </div>
       <div ref={progress} className="nav-progress" aria-hidden="true" />
     </nav>

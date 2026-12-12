@@ -1,3 +1,4 @@
+import { useId, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { netraLinkPeriod, netraLinkTitle } from "@/data/profile";
 
@@ -18,8 +19,8 @@ const experiences: ExperienceItem[] = [
     certificateUrl: "/Netralink%20Internship%20Completion.pdf",
     certificateLabel: "Completion letter",
     highlights: [
-      "Owned Analytics, Audit, and Reporting for DeWall, a self-hosted DNS Firewall platform (Go microservices, PostgreSQL, ClickHouse, React/TypeScript), combining security research with hands-on testing and development.",
       "Found, fixed, and re-verified 15 backend, pipeline, and frontend issues, including event loss and a CORS configuration issue.",
+      "Owned Analytics, Audit, and Reporting for DeWall, a self-hosted DNS Firewall platform (Go microservices, PostgreSQL, ClickHouse, React/TypeScript), combining security research with hands-on testing and development.",
       "Investigated an API gateway authentication gap and helped harden JWT validation.",
       "Produced technical documentation including API documentation and internal security testing reports.",
     ],
@@ -74,8 +75,8 @@ const experiences: ExperienceItem[] = [
     organization: "FAST NUCES",
     period: "Sep 2024 to present",
     highlights: [
-      "Head of Operations (Sep 2026 to present).",
       "Technical Team Member (Sep 2024 to Oct 2026). Helped run workshops and CTFs on detection, incident response, and forensics. This role overlapped with Head of Operations in Sep and Oct 2026.",
+      "Head of Operations (Sep 2026 to present).",
       "Head of Finance (Sep 2025 to Aug 2026). Led budgeting, sponsorship, and financial reporting for society events, including NASCON.",
     ],
   },
@@ -113,6 +114,17 @@ const achievements = [
   },
 ];
 
+function Contributions({ highlights }: { highlights: string[] }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="disclosure experience-evidence" onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary aria-controls={id} aria-expanded={open}>Contributions</summary>
+      <ul id={id}>{highlights.map(item => <li key={item}>{item}</li>)}</ul>
+    </details>
+  );
+}
+
 export default function Experience() {
   return (
     <section id="experience" className="section-standard experience-section" aria-labelledby="experience-heading">
@@ -132,13 +144,8 @@ export default function Experience() {
                 </div>
                 <div className="experience-work">
                   <h3>{exp.title}</h3>
-                  <p>{exp.highlights[0]}</p>
-                  {exp.highlights.length > 1 && (
-                    <details className="disclosure experience-evidence">
-                      <summary>Contributions</summary>
-                      <ul>{exp.highlights.slice(1).map(item => <li key={item}>{item}</li>)}</ul>
-                    </details>
-                  )}
+                  <p className="experience-highlight">{exp.highlights[0]}</p>
+                  {exp.highlights.length > 1 && <Contributions highlights={exp.highlights.slice(1)} />}
                   {exp.certificateUrl && (
                     <a className="record-link" href={exp.certificateUrl} target="_blank" rel="noopener noreferrer" aria-label={`${exp.certificateLabel}: ${exp.organization}`}>
                       {exp.certificateLabel} <ArrowUpRight aria-hidden="true" />

@@ -11,9 +11,11 @@ import Contact from "@/components/Contact";
 import LiveTerminal from "@/components/LiveTerminal";
 import Footer from "@/components/Footer";
 import { useSectionEntrances } from "@/hooks/useSectionEntrances";
+import { useTouchPress } from "@/hooks/useTouchPress";
 
 const Index = () => {
   const entranceRef = useSectionEntrances();
+  useTouchPress(entranceRef);
   return (
     <main ref={entranceRef} className="agency-page min-h-screen bg-background">
       <a href="#projects" className="skip-link">Skip to portfolio content</a>

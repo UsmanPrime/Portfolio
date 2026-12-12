@@ -1,23 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
-import { useSurfaceTilt } from "@/hooks/useSurfaceTilt";
 
 function Layer({ title, summary, detail, kind }: { title: string; summary: string; detail: string; kind: string }) {
-  const [pinned, setPinned] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const reduced = useMotionPreference();
+  const [expanded, setExpanded] = useState(false);
   const id = useId();
-  const tiltRef = useSurfaceTilt();
-  const expanded = reduced || pinned || hovered || focused;
   return (
     <div className="architecture-layer-frame">
-    <div ref={tiltRef} data-expanded={expanded} className={`architecture-layer layer-${kind} panel-interactive`}>
-      <button type="button" aria-expanded={expanded} aria-controls={id}
-        onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
-        onPointerLeave={() => setHovered(false)}
-        onFocus={event => setFocused(event.currentTarget.matches(":focus-visible"))}
-        onBlur={() => setFocused(false)} onClick={() => setPinned(value => !value)}>
+    <div data-expanded={expanded} className={`architecture-layer layer-${kind} panel-interactive`}>
+      <button type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(value => !value)}>
         <strong>{title}</strong><span>{summary}</span>
         <span className="layer-affordance" aria-hidden="true">{expanded ? "− Detail" : "+ Detail"}</span>
       </button>
@@ -79,7 +69,7 @@ export default function ArchitectureDiagram({ system }: { system: "pims" | "resi
   return (
     <figure ref={ref} className={`architecture-diagram ${system === "pims" ? "pims-path" : "residency-map"} panel-static`}>
       <figcaption>{system === "pims" ? "Authorization across the request path" : "Three portals, shared security services"}</figcaption>
-      <p className="architecture-instructions">Hover, focus, or tap a layer to inspect its controls.</p>
+      <p className="architecture-instructions">Select a layer to inspect its controls.</p>
       {system === "pims" ? <>
         <Layer kind="client" title="Client UI" summary="Role-aware access controls" detail="UI restrictions are backed by authorization in middleware and server APIs." />
         <FlowConnector />

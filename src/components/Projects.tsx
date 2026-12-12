@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Maximize2, Pause, Play, RotateCcw, X } from "lucide-react";
 import { additionalProjects, caseStudies, type CaseStudy, type Project } from "@/data/caseStudies";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
-import { useSurfaceTilt } from "@/hooks/useSurfaceTilt";
 
 const projects: Project[] = [
   ...additionalProjects,
@@ -167,7 +166,6 @@ const ProjectGallery = ({ images }: { images: CaseStudy["images"] }) => {
   const [selected, setSelected] = useState(0);
   const [preview, setPreview] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const surface = useSurfaceTilt(3.5);
   const image = images[selected];
 
   const move = (offset: number) => setSelected(index => (index + offset + images.length) % images.length);
@@ -181,7 +179,7 @@ const ProjectGallery = ({ images }: { images: CaseStudy["images"] }) => {
   return (
     <figure className="study-gallery">
       <div className="study-media">
-        <div ref={surface} className="study-media-surface">
+        <div className="study-media-surface">
           <a href={image.src} target="_blank" rel="noopener noreferrer" onClick={openPreview} className="study-screenshot" aria-label={`Enlarge screenshot: ${image.label}`}>
             <img key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
             <span className="study-expand"><Maximize2 size={17} aria-hidden="true" /></span>

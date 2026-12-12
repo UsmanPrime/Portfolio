@@ -43,17 +43,31 @@
     --width-standard: 75rem;
     --width-reading: 45rem;
     --gutter: clamp(1rem, 4vw, 3rem);
+    --nav-height: 4.5rem;
     --space-dense: clamp(2.5rem, 5vw, 4rem);
     --space-standard: clamp(3.5rem, 7vw, 6.5rem);
     --space-narrative: clamp(4.5rem, 8vw, 7rem);
     --measure-copy: 64ch;
-    --ease-out: cubic-bezier(.22, .7, .24, 1);
-    --control-transition: 200ms ease;
-    --depth-transition: 320ms var(--ease-out);
+    /* Shared interaction and reveal settings. */
+    --motion-duration: 220ms;
+    --motion-duration-slow: 280ms;
+    --motion-press-duration: 180ms;
+    --motion-stagger: 36ms;
+    --motion-ease: cubic-bezier(.22, .7, .24, 1);
+    --motion-lift: -2px;
+    --motion-press: 1px;
+    --motion-nudge: 3px;
+    --motion-rise: 8px;
+    --motion-zoom: .02;
+    --motion-tilt: 3.5deg;
+    --motion-glow: .16;
+    --motion-enabled: 1;
+    --control-transition: var(--motion-duration) var(--motion-ease);
+    --depth-transition: var(--motion-duration-slow) var(--motion-ease);
   }
 
   * { @apply border-border; }
-  html { scroll-padding-top: 6rem; scroll-behavior: smooth; }
+  html { scroll-padding-top: var(--nav-height); scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "DM Sans", "DM Fallback", system-ui, sans-serif;

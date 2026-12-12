@@ -14,11 +14,11 @@ export default function Footer() {
           <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Usman Ibrahim</p>
           <div className="flex items-center gap-1">
             {profiles.map(({ icon: Icon, label, href }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="panel-interactive p-3 hover:bg-primary/10">
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="panel-interactive p-3">
                 <Icon className="size-4" aria-hidden="true" />
               </a>
             ))}
-            <a href="#home" aria-label="Back to top" className="panel-interactive p-3 hover:bg-primary/10">
+            <a href="#home" aria-label="Back to top" className="panel-interactive p-3">
               <ArrowUp className="size-4" aria-hidden="true" />
             </a>
           </div>

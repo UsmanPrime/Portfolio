@@ -124,7 +124,7 @@ export default function Skills() {
               {skillGroups.map(group => {
                 const id = `skills-${group.title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
                 return (
-                  <section key={group.title} aria-labelledby={id} className="skills-row">
+                  <section key={group.title} aria-labelledby={id} className="skills-row" tabIndex={-1}>
                     <h3 id={id}>{group.title}</h3>
                     <ul aria-label={`${group.title} skills`}>
                       {group.skills.map((skill, index) => <li key={skill.name} className="skills-tag">{skill.name}{index < group.skills.length - 1 && <span aria-hidden="true">,</span>}</li>)}

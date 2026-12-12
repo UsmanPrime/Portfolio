@@ -3,8 +3,8 @@ import { useMotionPreference } from "./useMotionPreference";
 
 const revealTargets = [
   ".about-copy", ".projects-introduction", ".record-intro",
-  ".experience-entry", ".skills-section .section-heading", ".skills-proof",
-  ".about-facts", ".cert-group", ".lab-layout > header", ".defense-console",
+  ".experience-entry", ".skills-section .section-heading", ".skills-row", ".skills-proof",
+  ".about-facts", ".cert-row", ".lab-layout > header", ".defense-console",
   ".resume-file", ".contact-details", ".contact-form-panel",
 ].join(",");
 
@@ -17,6 +17,15 @@ export function useSectionEntrances() {
     const root = ref.current;
     const completed = seen.current;
     if (!root || reduced || !("IntersectionObserver" in window)) return;
+    const settings = getComputedStyle(root);
+    const readTime = (token: string) => {
+      const value = settings.getPropertyValue(token).trim();
+      return parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
+    };
+    const duration = readTime("--motion-duration-slow");
+    const stagger = readTime("--motion-stagger");
+    const easing = settings.getPropertyValue("--motion-ease").trim();
+    const rise = settings.getPropertyValue("--motion-rise").trim();
     const pending = new Set<Element>();
     const animations = new Map<Element, Animation>();
     const observer = new IntersectionObserver(entries => {
@@ -29,9 +38,9 @@ export function useSectionEntrances() {
         const count = groups.get(target.parentElement) ?? 0;
         groups.set(target.parentElement, count + 1);
         const animation = target.animate([
-          { opacity: .32, translate: "0 24px" },
+          { opacity: .84, translate: "0 " + rise },
           { opacity: 1, translate: "0 0" },
-        ], { duration: 540, delay: Math.min(count, 2) * 65, easing: "cubic-bezier(.22,.7,.24,1)" });
+        ], { duration, delay: Math.min(count, 3) * stagger, easing });
         animations.set(target, animation);
         animation.onfinish = () => animations.delete(target);
       });
