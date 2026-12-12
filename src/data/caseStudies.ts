@@ -35,13 +35,11 @@ export interface CaseStudy extends Project {
   flow: readonly string[];
   architecture?: "pims" | "residency";
   note?: string;
-  lead?: boolean;
 }
 
 export const caseStudies: readonly CaseStudy[] = [
   {
     id: "rootsentinel",
-    lead: true,
     note: "After the demo starts, choose Explore as visitor. The host can take about a minute to wake up.",
     domain: "Security engineering",
     title: "RootSentinel DLP",
@@ -66,7 +64,6 @@ export const caseStudies: readonly CaseStudy[] = [
   },
   {
     id: "pims",
-    lead: true,
     domain: "Security engineering",
     title: "PIMS: POS Inventory Management System",
     result: "Tenant isolation across the UI, server, and database.",
@@ -89,7 +86,6 @@ export const caseStudies: readonly CaseStudy[] = [
   },
   {
     id: "wazuh",
-    lead: true,
     images: [
       { src: "/projects/wazuh-alerts.webp", label: "Wazuh Discover", alt: "Wazuh Discover showing a histogram and Windows endpoint events", width: 1280, height: 580 },
     ],

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, Pause, Play, Shield, X } from "lucide-react";
+import { Menu, Pause, Play, ShieldCheck, X } from "lucide-react";
 import { toggleMotion, useMotionPreference } from "@/hooks/useMotionPreference";
 
 const links = [
@@ -56,12 +56,13 @@ export default function Navbar() {
         dirty = false;
       }
       if (progress.current)
-        progress.current.style.transform = `scaleX(${height > 0 ? scrollY / height : 0})`;
+        progress.current.style.transform = `scaleX(${height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0})`;
       let current = "";
       links.forEach(([id], index) => {
         if (tops[index] - scrollY <= 140)
           current = id;
       });
+      if (height > 0 && scrollY >= height - 8) current = "contact";
       if (current !== previous) { previous = current; setActive(current); }
     };
     const scroll = () => {
@@ -103,10 +104,10 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-[72px] gap-4">
           <a
             href="#home"
-            className="panel-interactive flex items-center gap-2.5 shrink-0"
+            className="nav-brand panel-interactive flex items-center gap-2.5 shrink-0"
             aria-label="Usman Ibrahim home"
           >
-            <Shield size={21} className="text-primary" />
+            <ShieldCheck size={21} aria-hidden="true" />
             <span className="font-semibold text-sm">
               usman<span className="text-primary">.ibrahim</span>
             </span>
@@ -142,7 +143,7 @@ export default function Navbar() {
             </button>
             <button
               ref={menuButton}
-              className="panel-interactive lg:hidden p-2 text-muted-foreground"
+              className="nav-menu-toggle panel-interactive lg:hidden p-2.5 text-muted-foreground"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-controls="mobile-navigation"

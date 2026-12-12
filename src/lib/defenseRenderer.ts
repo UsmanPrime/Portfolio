@@ -4,10 +4,10 @@ export type { DefenseRenderer } from './defenseTypes';
 
 /** UI-thread bridge only. Three.js is evaluated inside a dedicated worker when supported. */
 export async function createDefenseRenderer(host: HTMLElement, onContextLost: () => void): Promise<DefenseRenderer> {
-  const css = getComputedStyle(document.documentElement);
+  const css = getComputedStyle(host);
   const palette: PaletteValues = {
-    accent: css.getPropertyValue('--color-accent'), neutral: css.getPropertyValue('--color-text-muted'),
-    surface: css.getPropertyValue('--color-surface'), text: css.getPropertyValue('--color-text'),
+    accent: css.getPropertyValue('--primary'), neutral: css.getPropertyValue('--muted-foreground'),
+    surface: css.getPropertyValue('--card'), text: css.getPropertyValue('--foreground'),
     warning: css.getPropertyValue('--color-warning'), success: css.getPropertyValue('--color-success'),
   };
   const canvas = document.createElement('canvas');

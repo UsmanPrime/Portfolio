@@ -13,7 +13,7 @@ import type { DefenseRenderer } from "@/lib/defenseRenderer";
 const stages = [
   {
     label: "Monitoring",
-    heading: "A network worth defending.",
+    heading: "Monitoring sign-in activity",
     detail:
       "Explore a simulated incident: detect an unusual login, investigate the evidence, then contain the source.",
     event: "Simulated telemetry connected · baseline established",
@@ -22,7 +22,7 @@ const stages = [
   },
   {
     label: "Alert detected",
-    heading: "An unusual pattern emerges.",
+    heading: "Repeated sign-in failures detected",
     detail:
       "The demo endpoint recorded 24 failed sign-ins followed by a successful login from the same source. Time to correlate the events.",
     event: "auth.log · repeated failures → successful login",
@@ -31,7 +31,7 @@ const stages = [
   },
   {
     label: "Investigating",
-    heading: "Turn signals into evidence.",
+    heading: "Correlate the account and source",
     detail:
       "The same account and source appear across the failed and successful sign-ins. In this scenario, the correlation warrants session revocation and source isolation.",
     event: "Correlation · account + source + event timeline",
@@ -40,7 +40,7 @@ const stages = [
   },
   {
     label: "Contained",
-    heading: "Contain. Document. Improve.",
+    heading: "Incident contained",
     detail:
       "Demo source isolated and session revoked. Preserve the evidence, review account access, and tune the detection before closing the incident.",
     event: "Response complete · evidence preserved",
@@ -188,7 +188,7 @@ export default function DefenseScene() {
           </span>
           <span className="font-mono" aria-label={`Simulation step ${stage + 1} of ${stages.length}`}>{stage + 1} / {stages.length}</span>
           </div>
-          <h2 key={stage} className="incident-heading">{current.heading}</h2>
+          <h3 key={stage} className="incident-heading">{current.heading}</h3>
           <p>{current.detail}</p>
           <code className="incident-event">
             <svg key={stage} className="incident-event-dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3" /></svg>

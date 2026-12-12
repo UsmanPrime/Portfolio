@@ -1,82 +1,53 @@
 import { useEffect, useRef } from "react";
 import { useMotionPreference } from "./useMotionPreference";
 
-// Leaf-level units only: never reveal a unit and its descendants together.
-const units = [
-  '.hero-copy > *', '.defense-console', '.hero-status-row',
-  '.about-brief h2', '#lab .interactive-terminal',
-  '.skills-introduction > *', '.skills-category', '.skill-graph', '.skills-evidence > h3',
-  '.skills-evidence > dl > div', '.evidence-sources', '.skills-note',
-  '.projects-introduction > *', '.project-filters', '.project-supporting > h3', '.project-row',
-  '.section-heading > *', '.timeline-entry', '.experience-achievements > h3',
-  '.experience-achievements > .grid > *', '.credential-proof', '.cert-group',
-  '#resume article',
-  '.contact-form-panel', '.contact-info-panel', '#contact .terminal-panel',
-  '.portfolio-footer .content-standard > *',
-].join(',');
+const revealTargets = [
+  ".about-copy", ".projects-introduction", ".record-intro",
+  ".experience-entry", ".skills-section .section-heading", ".skills-proof",
+  ".about-facts", ".cert-group", ".lab-layout > header", ".defense-console",
+  ".resume-file", ".contact-details", ".contact-form-panel",
+].join(",");
 
-function entranceKind(element: HTMLElement) {
-  if (element.matches('h1,h2,h3,h4')) return 'heading';
-  if (element.matches('.panel-static,.panel-interactive,.skills-category,.timeline-entry')) {
-    const siblings = [...(element.parentElement?.children ?? [])].filter(sibling => sibling.tagName === element.tagName);
-    return siblings.indexOf(element) % 2 === 0 ? 'card-right' : 'card-left';
-  }
-  return 'text';
-}
-
-/** One observer/animation recipe; unenhanced markup remains fully visible. */
 export function useSectionEntrances() {
   const ref = useRef<HTMLElement>(null);
   const seen = useRef(new WeakSet<Element>());
   const reduced = useMotionPreference();
+
   useEffect(() => {
     const root = ref.current;
-    if (!root) return;
-    const registered = new Set<HTMLElement>();
-    const animations = new Map<HTMLElement, Animation>();
-    const finish = (element: HTMLElement) => {
-      seen.current.add(element);
-      element.dataset.reveal = 'complete';
-      animations.get(element)?.cancel();
-      animations.delete(element);
-      observer?.unobserve(element);
-    };
-    const observer = !reduced && 'IntersectionObserver' in window
-      ? new IntersectionObserver(entries => {
-        const siblings = new Map<Element | null, number>();
-        // An intersection trigger also works for units taller than the viewport.
-        entries.filter(entry => entry.isIntersecting)
-          .sort((a, b) => a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
-          .forEach(entry => {
-            const element = entry.target as HTMLElement;
-            observer?.unobserve(element);
-            if (seen.current.has(element)) return;
-            seen.current.add(element);
-            const index = siblings.get(element.parentElement) ?? 0;
-            siblings.set(element.parentElement, index + 1);
-            element.dataset.reveal = 'complete';
-            const animation = element.animate([
-              { opacity: 0, translate: 'var(--entrance-offset)', scale: 'var(--entrance-scale)' },
-              { opacity: 1, translate: '0 0', scale: '1' },
-            ], { duration: 440, delay: Math.min(index, 3) * 60, easing: 'cubic-bezier(0.16, 0.7, 0.3, 1)', fill: 'backwards' });
-            animations.set(element, animation);
-            animation.onfinish = () => finish(element);
-          });
-      }, { threshold: 0, rootMargin: '0px 0px -32px 0px' }) : null;
-    const register = () => {
-      root.querySelectorAll<HTMLElement>(units).forEach(element => {
-        if (registered.has(element)) return;
-        registered.add(element);
-        element.dataset.revealKind = entranceKind(element);
-        // Above-the-fold content is never hidden waiting for an observer/animation.
-        // The server motion snapshot is conservative. Do not consume offscreen
-        // entrances before hydration supplies the real motion preference.
-        if (!observer) element.dataset.reveal = 'complete';
-        else if (element.closest('#home') || seen.current.has(element) || element.contains(document.activeElement)) finish(element);
-        else { element.dataset.reveal = 'pending'; observer.observe(element); }
+    const completed = seen.current;
+    if (!root || reduced || !("IntersectionObserver" in window)) return;
+    const pending = new Set<Element>();
+    const animations = new Map<Element, Animation>();
+    const observer = new IntersectionObserver(entries => {
+      const groups = new Map<Element | null, number>();
+      entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
+        observer.unobserve(target);
+        pending.delete(target);
+        completed.add(target);
+        if (target.contains(document.activeElement)) return;
+        const count = groups.get(target.parentElement) ?? 0;
+        groups.set(target.parentElement, count + 1);
+        const animation = target.animate([
+          { opacity: .32, translate: "0 24px" },
+          { opacity: 1, translate: "0 0" },
+        ], { duration: 540, delay: Math.min(count, 2) * 65, easing: "cubic-bezier(.22,.7,.24,1)" });
+        animations.set(target, animation);
+        animation.onfinish = () => animations.delete(target);
       });
-      registered.forEach(element => {
-        if (!root.contains(element)) { finish(element); registered.delete(element); }
+    }, { rootMargin: "0px 0px -36px" });
+
+    const register = () => {
+      pending.forEach(element => {
+        if (!root.contains(element)) {
+          observer.unobserve(element);
+          pending.delete(element);
+        }
+      });
+      root.querySelectorAll(revealTargets).forEach(element => {
+        if (completed.has(element) || pending.has(element)) return;
+        pending.add(element);
+        observer.observe(element);
       });
     };
     register();
@@ -85,18 +56,19 @@ export function useSectionEntrances() {
     });
     mutations.observe(root, { childList: true, subtree: true });
     const onFocus = (event: FocusEvent) => {
-      if (!(event.target instanceof Element)) return;
-      const unit = event.target.closest<HTMLElement>('[data-reveal]');
-      if (unit) finish(unit);
+      if (event.target instanceof Element) {
+        const item = event.target.closest(revealTargets);
+        if (item) animations.get(item)?.cancel();
+      }
     };
-    root.addEventListener('focusin', onFocus);
+    root.addEventListener("focusin", onFocus);
     return () => {
-      observer?.disconnect();
+      observer.disconnect();
       mutations.disconnect();
-      root.removeEventListener('focusin', onFocus);
       animations.forEach(animation => animation.cancel());
-      registered.forEach(element => { delete element.dataset.reveal; });
+      root.removeEventListener("focusin", onFocus);
     };
   }, [reduced]);
+
   return ref;
 }

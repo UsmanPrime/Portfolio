@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Mail, Github, Linkedin, Send, Shield, Globe } from "lucide-react";
+import { Github, Linkedin, Send, ArrowUpRight, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,6 +25,17 @@ const Contact = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const emailAddress = "i242038@isb.nu.edu.pk";
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+  };
   const revision = useRef(0);
   const activeRequest = useRef<AbortController | null>(null);
   useEffect(() => () => {
@@ -104,45 +115,42 @@ const Contact = () => {
   };
 
   const socialLinks = [
-    { icon: Mail, label: "Email", href: "mailto:i242038@isb.nu.edu.pk", value: "i242038@isb.nu.edu.pk" },
-    { icon: Github, label: "GitHub", href: "https://github.com/UsmanPrime", value: "github.com/UsmanPrime" },
-    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/usman-ibrahim-992253276", value: "linkedin.com/in/usman-ibrahim-992253276" },
-    { icon: Globe, label: "Portfolio", href: "https://usmanprime-portfolio.vercel.app/", value: "usmanprime-portfolio.vercel.app" },
+    { icon: Github, label: "GitHub", href: "https://github.com/UsmanPrime" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/usman-ibrahim-992253276" },
   ];
 
   return (
-    <section id="contact" className="section-standard relative overflow-hidden">
+    <section id="contact" className="section-standard contact-section theme-dark" aria-labelledby="contact-heading">
       <div className="layout-container relative z-10">
-        <div className="content-standard">
-          <div
-            className="section-heading"
-          >
-            <h2 className="section-title">Contact</h2>
-            <p className="section-subtitle mt-4">
-              Connect to discuss cybersecurity architecture, SOC operations, AI solutions, or specialized research initiatives
-            </p>
+        <div className="content-standard contact-layout">
+          <div className="contact-details">
+            <h2 id="contact-heading" className="section-title">Get in touch</h2>
+            <p className="section-subtitle">I'm open to cybersecurity and software development roles.</p>
+            <div className="contact-address">
+              <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
+              <button type="button" aria-label="Copy email address" onClick={() => void copyEmail()}>
+                {copyStatus === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+              </button>
+            </div>
+            <p className="contact-copy-status" role="status">{copyStatus === "copied" ? "Email address copied." : copyStatus === "failed" ? "Use the email link or select the address to copy it." : ""}</p>
+            <div className="contact-links">
+              {socialLinks.map(({ icon: Icon, label, href }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                  <Icon aria-hidden="true" /> {label} <ArrowUpRight aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
-
-          <div
-            className="contact-layout grid lg:grid-cols-2 gap-8"
-          >
-            {/* Form */}
-            <div className="contact-form-panel panel-interactive">
-              <div className="flex items-center gap-2.5 mb-5 pb-3 border-b border-border/60">
-                <div className="p-2 bg-primary/10 rounded-md">
-                  <Send className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="contact-primary">Send a Message</h3>
-              </div>
-
-              <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-3">
+          <div className="contact-form-panel">
+            <h3>Send a message</h3>
+            <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-3">
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
                     <label htmlFor="name" className="data-label block mb-1.5">Name</label>
                     <Input
                       id="name" name="name" type="text" autoComplete="name" required minLength={2} maxLength={100}
                       value={formData.name} onChange={handleInputChange} placeholder="Your name"
-                      className="bg-secondary/30 border-border focus:border-primary rounded-sm text-sm transition duration-200 h-9 focus:shadow-[0_0_0_2px_hsl(var(--primary)/0.1)]"
+                      className="bg-secondary/30 border-border focus:border-primary rounded-sm text-sm transition duration-200 h-11 focus:shadow-[0_0_0_2px_hsl(var(--primary)/0.1)]"
                     />
                   </div>
                   <div>
@@ -150,7 +158,7 @@ const Contact = () => {
                     <Input
                       id="email" name="email" type="email" autoComplete="email" spellCheck={false} maxLength={254} required
                       value={formData.email} onChange={handleInputChange} placeholder="your@email.com"
-                      className="bg-secondary/30 border-border focus:border-primary rounded-sm text-sm transition duration-200 h-9 focus:shadow-[0_0_0_2px_hsl(var(--primary)/0.1)]"
+                      className="bg-secondary/30 border-border focus:border-primary rounded-sm text-sm transition duration-200 h-11 focus:shadow-[0_0_0_2px_hsl(var(--primary)/0.1)]"
                     />
                   </div>
                 </div>
@@ -160,7 +168,7 @@ const Contact = () => {
                   <Input
                     id="subject" name="subject" type="text" required minLength={3} maxLength={200}
                     value={formData.subject} onChange={handleInputChange} placeholder="What's this about?"
-                    className="bg-secondary/30 border-border focus:border-primary rounded-sm text-sm transition duration-200 h-9 focus:shadow-[0_0_0_2px_hsl(var(--primary)/0.1)]"
+                    className="bg-secondary/30 border-border focus:border-primary rounded-sm text-sm transition duration-200 h-11 focus:shadow-[0_0_0_2px_hsl(var(--primary)/0.1)]"
                   />
                 </div>
 
@@ -175,7 +183,7 @@ const Contact = () => {
 
                 <Button
                   type="submit"
-                  className="contact-send panel-interactive w-full bg-primary hover:bg-primary/90 text-primary-foreground gap-2 rounded-sm text-sm h-10"
+                  className="contact-send panel-interactive w-full bg-primary hover:bg-primary/90 text-primary-foreground gap-2 rounded-sm text-sm h-11"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
@@ -184,70 +192,7 @@ const Contact = () => {
                     <><Send className="w-3.5 h-3.5" /> Send Message</>
                   )}
                 </Button>
-              </form>
-            </div>
-
-            {/* Info */}
-            <div className="contact-details space-y-4">
-              <div className="contact-info-panel relative panel-static overflow-hidden">
-                <div className="relative z-10">
-                  <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-border/60">
-                    <div className="p-2 bg-primary/10 rounded-md">
-                      <Shield className="w-5 h-5 text-primary" />
-                    </div>
-                    <h3 className="contact-primary">Connect</h3>
-                  </div>
-
-                <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
-                  Reach out to discuss SOC operations, DFIR engagements, secure development practices, or security research collaboration.
-                  I aim to respond within 24-48 hours.
-                </p>
-
-                <div className="space-y-1">
-                  {socialLinks.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="panel-interactive flex items-center gap-3 p-2.5 rounded-sm border border-transparent hover:border-primary/20 hover:bg-primary/5 transition duration-250 group"
-                    >
-                      <div className="p-2 bg-primary/10 rounded-md group-hover:bg-primary/20 transition duration-300 flex-shrink-0">
-                        <link.icon className="w-5 h-5 text-primary/70 group-hover:text-primary transition-colors duration-200" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-medium text-foreground group-hover:text-primary transition-colors duration-200">
-                          {link.label}
-                        </div>
-                        <div className="text-[11px] font-mono text-muted-foreground/60">
-                          {link.value}
-                        </div>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-              <div className="terminal-panel panel-static">
-                <div className="terminal-header">
-                  <div className="terminal-dot bg-muted-foreground/60" />
-                  <span className="text-[11px] text-muted-foreground ml-2 font-mono">
-                    contact.log
-                  </span>
-                </div>
-                <div className="p-3 font-mono text-[11px] space-y-0.5">
-                  <div className="flex gap-2 text-muted-foreground">
-                    <span className="text-foreground select-none">[ETA]</span>
-                    <span>Aim: respond within 24-48 hours</span>
-                  </div>
-                  <div className="flex gap-2 text-muted-foreground">
-                    <span className="text-foreground select-none">[STATUS]</span>
-                    <span>Security practitioner · Blue Team focus</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </form>
           </div>
         </div>
       </div>

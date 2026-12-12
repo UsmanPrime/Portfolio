@@ -15,6 +15,8 @@ export function useSurfaceTilt(angle = 7) {
       cancelAnimationFrame(frame); frame = 0;
       element.style.removeProperty("--tilt-x");
       element.style.removeProperty("--tilt-y");
+      element.style.removeProperty("--spot-x");
+      element.style.removeProperty("--spot-y");
       element.removeAttribute("data-tilting");
     };
     const move = (event: PointerEvent) => {
@@ -28,6 +30,8 @@ export function useSurfaceTilt(angle = 7) {
         frame = 0;
         element.style.setProperty("--tilt-x", `${-y * angle}deg`);
         element.style.setProperty("--tilt-y", `${x * angle}deg`);
+        element.style.setProperty("--spot-x", `${(x + 1) * 50}%`);
+        element.style.setProperty("--spot-y", `${(y + 1) * 50}%`);
         element.dataset.tilting = "true";
       });
     };

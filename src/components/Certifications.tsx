@@ -1,4 +1,4 @@
-import { CheckCircle, Clock, ExternalLink, FileText } from "lucide-react";
+import { Clock, ExternalLink, FileText } from "lucide-react";
 import { useCredentialCount } from "@/hooks/useCredentialCount";
 
 interface Certification {
@@ -102,23 +102,18 @@ const Certifications = () => {
   const { ref: countRef, count } = useCredentialCount(evidencedCredentials);
 
   return (
-    <section id="certifications" className="section-dense relative overflow-hidden">
-      <div className="layout-container relative z-10">
-        <div className="content-reading">
-          {/* Header */}
-          <div
-            className="section-heading"
-          >
-            <h2 className="section-title">Certifications</h2>
-            <p className="section-subtitle mt-4">
-              Industry certifications and continuous learning across defensive security, forensics, and networking
+    <section id="certifications" className="section-standard credentials-section" aria-labelledby="credentials-heading">
+      <div className="layout-container">
+        <div className="content-standard record-layout">
+          <header className="record-intro">
+            <h2 id="credentials-heading" className="section-title">Credentials</h2>
+            <p ref={countRef} className="section-subtitle credential-proof">
+              <strong aria-hidden="true">{count}</strong><span className="sr-only">{evidencedCredentials}</span> completed credentials with linked evidence.
             </p>
-          </div>
-
-          <p ref={countRef} className="credential-proof"><strong className="primary-fact" aria-hidden="true">{count}</strong><span className="sr-only">{evidencedCredentials}</span> completed credentials with linked evidence.</p>
-          <div className="credential-ledger panel-static relative">
+          </header>
+          <div className="credential-ledger">
             {certDomains.map(group => (
-              <section key={group.domain} className="cert-group panel-static" aria-label={group.domain}>
+              <section key={group.domain} className="cert-group" aria-label={group.domain}>
                 <h3 className="cert-domain-header">{group.domain}</h3>
                 {group.certs.map(cert => {
                   const url = cert.verifyUrl ?? cert.pdfPath;
@@ -127,12 +122,9 @@ const Certifications = () => {
                     <div key={cert.name} className="cert-row" data-status={cert.status}>
                       <div>
                         <p className="cert-name">{cert.name}</p>
-                        <p className="cert-meta">{cert.issuer}{cert.date && ` · ${fmtDate(cert.date)}`}</p>
+                        <p className="cert-meta">{cert.issuer}{cert.date && <> <span aria-hidden="true">/</span> <time dateTime={cert.date}>{fmtDate(cert.date)}</time></>}</p>
                       </div>
-                      <span className="cert-status" data-in-progress={inProgress}>
-                        {inProgress ? <Clock aria-hidden="true" /> : <CheckCircle aria-hidden="true" />}
-                        {inProgress ? "In progress" : "Completed"}
-                      </span>
+                      {inProgress && <span className="cert-status"><Clock aria-hidden="true" /> In progress</span>}
                       {url && (
                         <a className="cert-evidence" href={url} target="_blank" rel="noopener noreferrer" aria-label={`View certificate: ${cert.name}`}>
                           View certificate

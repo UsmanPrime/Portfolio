@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Maximize2 } from "lucide-react";
-import { additionalProjects, caseStudies, type CaseStudy, type Project, type ProjectImage } from "@/data/caseStudies";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Maximize2, Pause, Play, RotateCcw, X } from "lucide-react";
+import { additionalProjects, caseStudies, type CaseStudy, type Project } from "@/data/caseStudies";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
+import { useSurfaceTilt } from "@/hooks/useSurfaceTilt";
 
 const projects: Project[] = [
   ...additionalProjects,
@@ -113,62 +114,145 @@ const ProjectLinks = ({ project }: { project: Project }) => {
   );
 };
 
-const ProjectFlow = ({ steps }: { steps: readonly string[] }) => (
-  <ol className="project-flow" aria-label="System workflow">
-    {steps.map(step => <li key={step}>{step}</li>)}
-  </ol>
-);
+const ProjectFlow = ({ steps }: { steps: readonly string[] }) => {
+  const [activeStep, setActiveStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const lastStep = activeStep === steps.length - 1;
 
-const ProjectGallery = ({ images }: { images: readonly ProjectImage[] }) => {
-  const [selected, setSelected] = useState(0);
-  const image = images[selected];
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      if (lastStep) setPlaying(false);
+      else setActiveStep(step => step + 1);
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [activeStep, lastStep, playing]);
+
+  const togglePlayback = () => {
+    if (!playing && lastStep) setActiveStep(0);
+    setPlaying(value => !value);
+  };
+  const PlaybackIcon = playing ? Pause : lastStep ? RotateCcw : Play;
+
   return (
-    <figure className="case-gallery">
-      <a href={image.src} target="_blank" rel="noopener noreferrer" className="case-screenshot" data-tall={image.height > image.width} aria-label={`Open full screenshot: ${image.label}`}>
-        <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-        <Maximize2 size={16} aria-hidden="true" />
-      </a>
-      <figcaption aria-live="polite">{image.label}</figcaption>
-      {images.length > 1 && (
-        <div className="case-gallery-controls" role="group" aria-label="Choose screenshot">
-          {images.map((item, index) => (
-            <button key={item.src} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>{item.label}</button>
-          ))}
+    <section className="study-workflow" aria-labelledby="workflow-heading">
+      <header>
+        <h4 id="workflow-heading">How it works</h4>
+        {steps.length > 1 && (
+          <button type="button" className="workflow-play" onClick={togglePlayback}>
+            <PlaybackIcon aria-hidden="true" />
+            {playing ? "Pause workflow" : lastStep ? "Replay workflow" : "Play workflow"}
+          </button>
+        )}
+      </header>
+      <ol>
+        {steps.map((step, index) => (
+          <li key={step} data-reached={index <= activeStep}>
+            <button type="button" aria-current={index === activeStep ? "step" : undefined} onClick={() => {
+              setPlaying(false);
+              setActiveStep(index);
+            }}>
+              <span className="workflow-number" aria-hidden="true">{index + 1}</span>
+              <span>{step}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="sr-only" aria-live="polite">Step {activeStep + 1} of {steps.length}. {steps[activeStep]}</p>
+    </section>
+  );
+};
+
+const ProjectGallery = ({ images }: { images: CaseStudy["images"] }) => {
+  const [selected, setSelected] = useState(0);
+  const [preview, setPreview] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const surface = useSurfaceTilt(3.5);
+  const image = images[selected];
+
+  const move = (offset: number) => setSelected(index => (index + offset + images.length) % images.length);
+  const openPreview = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!dialog.current || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    setPreview(true);
+    dialog.current.showModal();
+  };
+
+  return (
+    <figure className="study-gallery">
+      <div className="study-media">
+        <div ref={surface} className="study-media-surface">
+          <a href={image.src} target="_blank" rel="noopener noreferrer" onClick={openPreview} className="study-screenshot" aria-label={`Enlarge screenshot: ${image.label}`}>
+            <img key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+            <span className="study-expand"><Maximize2 size={17} aria-hidden="true" /></span>
+          </a>
         </div>
-      )}
+      </div>
+      <figcaption className="study-gallery-bar">
+        <span aria-live="polite">{image.label}</span>
+        {images.length > 1 && (
+          <div className="study-gallery-controls" aria-label="Project screenshots" role="group">
+            <button type="button" aria-label="Previous screenshot" onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
+            <span aria-hidden="true">{selected + 1} / {images.length}</span>
+            <button type="button" aria-label="Next screenshot" onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
+          </div>
+        )}
+      </figcaption>
+      <dialog ref={dialog} className="screenshot-viewer" aria-label={image.label} onClose={() => setPreview(false)} onClick={event => {
+        if (event.target === event.currentTarget) dialog.current?.close();
+      }}>
+        {preview && (
+          <div className="screenshot-viewer-body">
+            <header>
+              <strong>{image.label}</strong>
+              <a href={image.src} target="_blank" rel="noopener noreferrer">Open original <ArrowUpRight aria-hidden="true" /></a>
+              <button type="button" autoFocus aria-label="Close screenshot" onClick={() => dialog.current?.close()}><X aria-hidden="true" /></button>
+            </header>
+            <div><img src={image.src} alt={image.alt} width={image.width} height={image.height} /></div>
+          </div>
+        )}
+      </dialog>
     </figure>
   );
 };
 
-const ProjectMeta = ({ project }: { project: Project }) => (
-  <p className="project-meta">{project.category} / {project.year}</p>
-);
+type CatalogProject = Project & { id: string; images?: CaseStudy["images"]; architecture?: CaseStudy["architecture"]; note?: string };
 
-const ProjectTools = ({ project }: { project: Project }) => (
-  <p className="project-tools"><span className="sr-only">Tools: </span>{project.tools.join(", ")}</p>
-);
+const catalog: readonly CatalogProject[] = [
+  ...caseStudies,
+  ...projects.map(project => ({ ...project, id: project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "") })),
+];
+const defaultProject = catalog[0];
 
-const ProjectCaseStudy = ({ project }: { project: CaseStudy }) => (
-  <article id={project.id} className="recent-case" aria-labelledby={`${project.id}-title`}>
-    <div className="recent-case-layout">
-      <ProjectGallery images={project.images} />
-      <div className="recent-case-copy">
-        <ProjectMeta project={project} />
-        <h3 id={`${project.id}-title`}>{project.title}</h3>
-        <p className="recent-case-result">{project.result}</p>
+const ProjectStudy = ({ project }: { project: CatalogProject }) => (
+  <article id={project.id} className="project-study" aria-labelledby={`${project.id}-title`}>
+    <header className="study-heading">
+      <p>{project.category} <span aria-hidden="true">/</span> {project.year}</p>
+      <h3 id={`${project.id}-title`}>{project.title}</h3>
+      <p className="study-result">{project.result}</p>
+    </header>
+    {project.images && <ProjectGallery images={project.images} />}
+    <div className="study-resources">
+      <ProjectLinks project={project} />
+      {project.note && <p className="study-note">{project.note}</p>}
+    </div>
+    <div className="study-description">
+      <div>
+        <h4>My contribution</h4>
         <p>{project.description}</p>
-        <ProjectLinks project={project} />
-        {project.note && <p className="project-note">{project.note}</p>}
-        <details className="project-row-details">
-          <summary>Engineering decisions</summary>
-          <div><ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul></div>
-        </details>
-        <ProjectTools project={project} />
+      </div>
+      <div>
+        <h4>Technology</h4>
+        <p>{project.tools.join(", ")}</p>
       </div>
     </div>
-    <ProjectFlow steps={project.flow} />
+    {project.flow && <ProjectFlow steps={project.flow} />}
+    <details className="study-decisions disclosure">
+      <summary>Engineering decisions</summary>
+      <ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+    </details>
     {project.architecture && (
-      <details className="project-row-details case-architecture">
+      <details className="study-decisions disclosure">
         <summary>Interactive architecture</summary>
         <ArchitectureDiagram system={project.architecture} />
       </details>
@@ -176,85 +260,121 @@ const ProjectCaseStudy = ({ project }: { project: CaseStudy }) => (
   </article>
 );
 
-const SupportingRow = ({ project }: { project: Project }) => (
-  <article className="project-row panel-interactive">
-    <div className="project-row-main">
-      <header><p className="project-domain-label">{project.domain}</p><h4>{project.title}</h4><ProjectMeta project={project} /></header>
-      <p className="project-row-result">{project.result}</p>
-      <ProjectLinks project={project} />
-    </div>
-    <details className="project-row-details">
-      <summary>Project details<span className="sr-only">: {project.title}</span></summary>
-      <div>
-        <p>{project.description}</p>
-        <ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>
-        {project.flow && <ProjectFlow steps={project.flow} />}
-        <ProjectTools project={project} />
-      </div>
-    </details>
-  </article>
-);
-
 const Projects = () => {
   const [filter, setFilter] = useState("All work");
+  const [selection, setSelection] = useState(defaultProject.id);
+  const section = useRef<HTMLElement>(null);
+  const workspace = useRef<HTMLDivElement>(null);
+  const archive = useRef<HTMLDetailsElement>(null);
+  const matched = catalog.filter(project => filter === "All work" || project.domain === filter);
+  const selected = matched.find(project => project.id === selection) ?? matched[0];
+  const featured = matched.filter(project => Boolean(project.images));
+  const additional = matched.filter(project => !project.images);
+  const hasFeatured = featured.length > 0;
+  const visibleIndex = hasFeatured ? featured : additional;
+  const selectedInArchive = !selected.images;
+
   useEffect(() => {
-    const revealLinkedCaseStudy = () => {
-      const project = caseStudies.find(item => location.hash === `#${item.id}`);
-      if (project && filter !== "All work" && filter !== project.domain) {
-        setFilter("All work");
-        requestAnimationFrame(() => document.getElementById(project.id)?.scrollIntoView());
-      }
+    let frame = 0;
+    const followHash = () => {
+      const project = catalog.find(item => location.hash === `#${item.id}`);
+      if (!project) return;
+      setFilter(value => value === project.domain ? value : "All work");
+      setSelection(project.id);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => section.current?.scrollIntoView());
     };
-    window.addEventListener("hashchange", revealLinkedCaseStudy);
-    return () => window.removeEventListener("hashchange", revealLinkedCaseStudy);
-  }, [filter]);
-  const selectFilter = (value: string) => {
-    const linkedProject = caseStudies.find(item => location.hash === `#${item.id}`);
-    if (linkedProject && value !== "All work" && value !== linkedProject.domain) {
-      history.replaceState(history.state, "", "#projects");
+    followHash();
+    window.addEventListener("hashchange", followHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", followHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (archive.current && selectedInArchive) archive.current.open = true;
+  }, [selected.id, selectedInArchive]);
+
+  const openProject = (project: CatalogProject) => {
+    setSelection(project.id);
+    const hash = `#${project.id}`;
+    if (location.hash !== hash) history.pushState(history.state, "", hash);
+    const stage = workspace.current;
+    if (stage && (stage.getBoundingClientRect().top < 104 || stage.getBoundingClientRect().top > window.innerHeight - 160)) {
+      stage.scrollIntoView();
     }
-    setFilter(value);
   };
-  const matchesFilter = (project: Project) => filter === "All work" || project.domain === filter;
-  const visibleCases = caseStudies.filter(matchesFilter);
-  const supporting = projects.filter(matchesFilter);
-  const leadCases = visibleCases.filter(project => project.lead);
-  const otherCases = visibleCases.filter(project => !project.lead);
-  const total = visibleCases.length + supporting.length;
+
+  const selectFilter = (value: string) => {
+    if (value === filter) return;
+    if (location.hash === `#${selected.id}`) history.replaceState(history.state, "", "#projects");
+    setFilter(value);
+    setSelection(catalog.find(project => value === "All work" || project.domain === value)?.id ?? defaultProject.id);
+  };
+
+  const renderIndex = (items: readonly CatalogProject[]) => items.map(project => (
+    <a key={project.id} href={`#${project.id}`} aria-current={selected.id === project.id ? "true" : undefined} onClick={event => {
+      if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      openProject(project);
+    }}>
+      <span><strong>{project.title}</strong><small>{project.category}</small></span>
+      <ArrowRight size={17} aria-hidden="true" />
+    </a>
+  ));
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="section-standard">
+    <section ref={section} id="projects" aria-labelledby="projects-heading" className="section-standard work-section">
       <div className="layout-container">
         <div className="content-standard">
           <header className="projects-introduction">
             <h2 id="projects-heading" className="section-title">Selected work</h2>
-            <p className="section-subtitle">Security tools, full-stack applications, and the systems behind them.</p>
+            <p className="section-subtitle">Explore the software, systems, and decisions behind each project.</p>
           </header>
           <div className="project-filters" role="group" aria-label="Filter projects">
             {["All work", ...domains].map(item => (
-              <button className="panel-interactive" key={item} onClick={() => selectFilter(item)} aria-pressed={filter === item}>{item}</button>
+              <button type="button" key={item} onClick={() => selectFilter(item)} aria-pressed={filter === item}>{item}</button>
             ))}
-            <span role="status">{total} {total === 1 ? "project" : "projects"}</span>
+            <span role="status">{matched.length} {matched.length === 1 ? "project" : "projects"}</span>
           </div>
-          {leadCases.length > 0 && (
-            <div className="recent-case-studies">
-              {leadCases.map(project => <ProjectCaseStudy key={project.id} project={project} />)}
-            </div>
-          )}
-          {otherCases.length > 0 && (
-            <div className="secondary-case-studies">
-              {otherCases.map(project => <ProjectCaseStudy key={project.id} project={project} />)}
-            </div>
-          )}
-          {supporting.length > 0 && (
-            <section className="project-supporting" aria-labelledby="supporting-heading">
-              <h3 id="supporting-heading">More projects and labs</h3>
-              <div className="project-supporting-grid">
-                {domains.flatMap(domain => supporting.filter(project => project.domain === domain))
-                  .map(project => <SupportingRow key={project.title} project={project} />)}
+          <div className="project-workspace">
+            <div className="project-picker">
+              <label htmlFor="project-picker">Project</label>
+              <div>
+                <select id="project-picker" value={selected.id} onChange={event => {
+                  const project = matched.find(item => item.id === event.target.value);
+                  if (project) openProject(project);
+                }}>
+                  {hasFeatured ? (
+                    <>
+                      <optgroup label="Case studies">
+                        {featured.map(project => <option key={project.id} value={project.id}>{project.title}</option>)}
+                      </optgroup>
+                      {additional.length > 0 && (
+                        <optgroup label="More projects">
+                          {additional.map(project => <option key={project.id} value={project.id}>{project.title}</option>)}
+                        </optgroup>
+                      )}
+                    </>
+                  ) : additional.map(project => <option key={project.id} value={project.id}>{project.title}</option>)}
+                </select>
+                <ChevronDown aria-hidden="true" />
               </div>
-            </section>
-          )}
+            </div>
+            <nav className="project-index" aria-label="Project index">
+              <div className="project-index-list">{renderIndex(visibleIndex)}</div>
+              {hasFeatured && additional.length > 0 && (
+                <details ref={archive} className="project-archive disclosure">
+                  <summary>More projects <span>{additional.length}</span></summary>
+                  <div className="project-index-list">{renderIndex(additional)}</div>
+                </details>
+              )}
+            </nav>
+            <div ref={workspace} className="project-stage">
+              <ProjectStudy key={selected.id} project={selected} />
+            </div>
+          </div>
         </div>
       </div>
     </section>

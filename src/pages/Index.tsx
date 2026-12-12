@@ -10,18 +10,12 @@ import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
 import LiveTerminal from "@/components/LiveTerminal";
 import Footer from "@/components/Footer";
-import SectionMesh from "@/components/SectionMesh";
-import { useMotionPreference } from "@/hooks/useMotionPreference";
 import { useSectionEntrances } from "@/hooks/useSectionEntrances";
-import { useAnchorNavigation } from "@/hooks/useAnchorNavigation";
 
 const Index = () => {
-  const reduced = useMotionPreference();
   const entranceRef = useSectionEntrances();
-  useAnchorNavigation();
   return (
-    <main ref={entranceRef} className="agency-page min-h-screen bg-background" data-mesh-motion={reduced ? "static" : "live"}>
-      <SectionMesh reduced={reduced} />
+    <main ref={entranceRef} className="agency-page min-h-screen bg-background">
       <a href="#projects" className="skip-link">Skip to portfolio content</a>
       <Navbar />
       <Hero />
@@ -30,7 +24,7 @@ const Index = () => {
       <Experience />
       <Skills />
       <Certifications />
-      <section id="lab" className="section-standard" aria-labelledby="lab-heading">
+      <section id="lab" className="section-standard theme-dark" aria-labelledby="lab-heading">
         <div className="layout-container">
           <div className="content-standard lab-layout">
             <header>
@@ -38,7 +32,7 @@ const Index = () => {
               <p className="section-subtitle">Follow a simulated alert from the first signal through evidence review and containment.</p>
             </header>
             <DefenseScene />
-            <div className="lab-terminal"><LiveTerminal /></div>
+            <details className="lab-terminal disclosure"><summary>Explore the portfolio terminal</summary><LiveTerminal /></details>
           </div>
         </div>
       </section>

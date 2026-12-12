@@ -11,288 +11,75 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ================================================================
-   DESIGN SYSTEM - Bespoke Cybersecurity Portfolio
-   Premium dark aesthetic with rich micro-interactions
-   ================================================================ */
-
 @layer base {
   :root {
-    /* The only palette definitions. Blue = action/primary.
-       Narrow editorial exception: one primary evidence group per section and
-       labeled architecture-flow layers may use blue, without hover affordances.
-       The interactive globe uses blue for its network surface and anchors.
-       Amber = attention/in-progress; green = completed/verified. */
-    --color-background: 220 43% 5%;
-    --color-surface: 218 36% 8%;
-    --color-surface-raised: 219 30% 11%;
-    --color-border: 215 27% 25%;
-    --color-text: 210 20% 95%;
-    --color-text-muted: 215 18% 68%;
-    --color-accent: 207 95% 68%;
-    --color-on-accent: 220 45% 8%;
-    --color-warning: 35 78% 68%;
-    --color-success: 161 61% 63%;
-    --color-danger: 0 84% 60%;
-    --color-shadow: 0 0% 0%;
-    --background: var(--color-background);
-    --foreground: var(--color-text);
-    --card: var(--color-surface);
-    --card-foreground: var(--color-text);
-    --popover: var(--color-surface);
-    --popover-foreground: var(--color-text);
-    --primary: var(--color-accent);
-    --primary-foreground: var(--color-on-accent);
-    --secondary: var(--color-surface-raised);
-    --secondary-foreground: var(--color-text);
-    --muted: var(--color-surface-raised);
-    --muted-foreground: var(--color-text-muted);
-    --accent: var(--color-accent);
-    --accent-foreground: var(--color-on-accent);
-    --destructive: var(--color-danger);
-    --destructive-foreground: var(--color-text);
-    --border: var(--color-border);
-    --input: var(--color-border);
-    --ring: var(--color-accent);
-    --terminal-bg: var(--color-surface);
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --width-wide: 80rem;
-    --width-standard: 72rem;
-    --width-reading: 60rem;
-    --gutter: clamp(1rem, 3vw, 2rem);
-    --reveal-distance: 5rem;
-    --reveal-heading-distance: 5.625rem;
-    --reveal-text-distance: 2.8125rem;
-    --hover-lift: -0.3125rem;
-    --portrait-size: clamp(8rem, 12vw, 12rem);
+    --background: 42 30% 96%;
+    --card: 42 37% 98%;
+    --secondary: 43 22% 92%;
+    --foreground: 156 19% 15%;
+    --muted-foreground: 154 10% 34%;
+    --primary: 153 36% 28%;
+    --primary-foreground: 45 35% 97%;
+    --border: 48 13% 81%;
+    --destructive: 3 63% 41%;
+    --destructive-foreground: 45 35% 97%;
+    --color-warning: 33 70% 32%;
+    --color-success: 152 44% 32%;
+    --color-shadow: 151 32% 8%;
+    --brand-lime: 79 88% 73%;
+    --brand-mint: 151 58% 62%;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--secondary);
+    --accent: var(--secondary);
+    --accent-foreground: var(--foreground);
+    --input: var(--border);
+    --ring: var(--primary);
+    --radius-sm: .48rem;
+    --radius-md: 1rem;
+    --width-wide: 81rem;
+    --width-standard: 75rem;
+    --width-reading: 45rem;
+    --gutter: clamp(1rem, 4vw, 3rem);
     --space-dense: clamp(2.5rem, 5vw, 4rem);
-    --space-standard: clamp(3.5rem, 7vw, 6rem);
-    --space-narrative: clamp(4.5rem, 9vw, 8rem);
-    /* Agency display scale: fluid typography, with a readable body measure. */
-    --type-hero: clamp(4rem, 13.8vw, 15rem);
-    --type-section: clamp(2.6rem, 6.5vw, 7rem);
-    --type-margin: clamp(5rem, 13vw, 13rem);
-    --type-statement: clamp(1.25rem, 2vw, 2rem);
+    --space-standard: clamp(3.5rem, 7vw, 6.5rem);
+    --space-narrative: clamp(4.5rem, 8vw, 7rem);
     --measure-copy: 64ch;
-    /* Section fields share one palette; green is limited to credential evidence. */
-    --mesh-secondary: var(--color-accent);
-    --mesh-tertiary: var(--color-accent);
-    --mesh-x: 85%;
-    --mesh-y: 20%;
-    --mesh-secondary-x: 10%;
-    --mesh-secondary-y: 85%;
-    /* Surface depth derives from the existing palette and spacing scale. */
-    --surface-soft: linear-gradient(145deg, hsl(var(--color-surface-raised) / 0.98), hsl(var(--color-surface) / 0.94) 72%);
-    --elevation-soft: 0 calc(var(--gutter) / 8) calc(var(--gutter) / 3) hsl(var(--color-shadow) / 0.18), 0 calc(var(--gutter) / 2) var(--gutter) hsl(var(--color-shadow) / 0.28);
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+    --ease-out: cubic-bezier(.22, .7, .24, 1);
+    --control-transition: 200ms ease;
+    --depth-transition: 320ms var(--ease-out);
   }
 
+  * { @apply border-border; }
+  html { scroll-padding-top: 6rem; scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'DM Sans', 'DM Fallback', system-ui, -apple-system, sans-serif;
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-family: "DM Sans", "DM Fallback", system-ui, sans-serif;
+    line-height: 1.6;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
-    font-family: 'Space Grotesk', 'Space Fallback', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.03em;
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", "Space Fallback", system-ui, sans-serif;
+    line-height: 1.12;
+    letter-spacing: -.045em;
     text-wrap: balance;
   }
-
-  code, .font-mono {
-    font-family: 'JetBrains Mono', 'Mono Fallback', 'Fira Code', monospace;
-  }
-
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
-    border-radius: var(--radius-sm);
-    transition: background 0.2s;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.5);
-  }
-
-  ::selection {
-    background: hsl(var(--primary) / 0.25);
-    color: hsl(var(--foreground));
-  }
+  code, .font-mono { font-family: "JetBrains Mono", "Mono Fallback", monospace; }
+  ::selection { background: hsl(var(--primary) / .24); color: hsl(var(--foreground)); }
 }
 
 @layer components {
-
-  /* Shared layout: all outer edges align with the navigation.
-     Narrower content spans share the same start edge, not a new centerline. */
-  .layout-container { width: 100%; max-width: var(--width-wide); margin-inline: auto; padding-inline: var(--gutter); }
-  .content-standard { width: 100%; max-width: var(--width-standard); }
-  .content-reading { width: 100%; max-width: var(--width-reading); }
+  .layout-container { width: 100%; max-width: min(var(--width-wide), calc(var(--width-standard) + var(--gutter) * 2)); margin-inline: auto; padding-inline: var(--gutter); }
+  .content-standard { width: 100%; max-width: var(--width-standard); margin-inline: auto; }
+  .content-reading { width: 100%; max-width: var(--width-reading); margin-inline: auto; }
   .section-dense { padding-block: var(--space-dense); }
   .section-standard { padding-block: var(--space-standard); }
-  .section-narrative { padding-block: var(--space-narrative); }
-  .section-heading { margin-bottom: var(--gutter); }
-
-  /* Static frames never imply clickability; feedback belongs to controls. */
-  .panel-static { @apply bg-card border border-border rounded-md; }
-  .panel-interactive { border-radius: var(--radius-md); transition: border-color 0.2s ease, background-color 0.2s ease; }
-  .panel-interactive:hover, .panel-interactive:focus-within { border-color: hsl(var(--primary) / 0.65); }
-  :is(a, button, input, textarea).panel-interactive { border-radius: var(--radius-sm); }
-  .terminal-panel {
-    @apply rounded-md border border-border overflow-hidden;
-    background: hsl(var(--terminal-bg));
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .terminal-header {
-    @apply flex items-center gap-2 px-4 py-2.5 border-b border-border;
-    background: hsl(var(--secondary));
-  }
-
-  .terminal-dot {
-    @apply w-2.5 h-2.5 rounded-sm;
-  }
-  .section-title {
-    @apply text-3xl md:text-4xl font-bold tracking-tight;
-    letter-spacing: -0.03em;
-  }
-
-  .section-subtitle {
-    @apply text-muted-foreground text-base;
-    line-height: 1.7;
-  }
-  .nav-link {
-    @apply text-muted-foreground hover:text-foreground transition duration-200 relative;
-  }
-
-  /* Informational skill labels */
-  .magnetic-btn {
-    @apply relative overflow-hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .magnetic-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px hsl(var(--primary) / 0.25);
-  }
-
-  .magnetic-btn:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 8px hsl(var(--primary) / 0.15);
-  }
-  .data-label {
-    @apply text-[10px] uppercase tracking-[0.12em] text-muted-foreground font-mono font-medium;
-  }
-
-  /* Security labels use neutral contrast, not action color. */
-  .timeline-rail {
-    position: relative;
-    padding-left: 2.5rem;
-  }
-  .timeline-rail::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 6px;
-    bottom: 0;
-    width: 2px;
-    /* Phase 1: visible cyan gradient rail */
-    background: linear-gradient(
-      to bottom,
-      hsl(var(--color-accent) / 0.65),
-      hsl(var(--color-accent) / 0.12)
-    );
-  }
-  .timeline-entry {
-    position: relative;
-    margin-bottom: 2.5rem;
-  }
-  .timeline-entry:last-child { margin-bottom: 0; }
-  /* Phase 1: circular dot marker wrapper */
-  .timeline-node {
-    position: absolute;
-    left: -2.7rem;
-    top: 0.3rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-  }
-  /* The visible dot */
-  .timeline-node-dot {
-    display: block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: hsl(var(--color-border));
-    border: 2px solid hsl(var(--color-border));
-    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  /* Active entry dot glows primary-blue */
-  .timeline-node-active .timeline-node-dot {
-    background: hsl(var(--color-accent));
-    border-color: hsl(var(--color-accent));
-    box-shadow:
-      0 0 0 3px hsl(var(--color-accent) / 0.2),
-      0 0 14px hsl(var(--color-accent) / 0.55);
-    width: 13px;
-    height: 13px;
-  }
-
-  .timeline-timestamp {
-    font-family: 'JetBrains Mono', 'Mono Fallback', monospace;
-    font-size: 0.68rem;
-    color: hsl(var(--muted-foreground) / 0.5);
-    letter-spacing: 0.04em;
-    margin-bottom: 0.25rem;
-    user-select: none;
-  }
-  .cert-domain-header {
-    font-family: 'JetBrains Mono', 'Mono Fallback', monospace;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: hsl(var(--muted-foreground) / 0.4);
-    padding-top: 1.5rem;
-    padding-bottom: 0.5rem;
-  }
-  .cert-group:first-of-type .cert-domain-header { padding-top: 0; }
-  .cert-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.625rem 0.5rem;
-    border-bottom: 1px solid hsl(var(--border) / 0.3);
-    transition: background-color 0.15s ease;
-    border-radius: var(--radius-md);
-  }
-  .cert-row:last-of-type { border-bottom: none; }
-  .section-divider {
-    @apply flex items-center gap-4 py-1;
-    opacity: 0.22;
-    transition: opacity 0.3s ease;
-  }
-
-  .section-divider::before, .section-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: hsl(var(--border));
-  }
-
-}
-
-@layer utilities {
-
-  /* Ambient section animations */
-
+  .section-tint { background: hsl(var(--secondary) / .54); border-block: 1px solid hsl(var(--border) / .6); }
+  .section-heading { margin-bottom: clamp(1.25rem, 3vw, 2.4rem); }
+  .section-title { font-weight: 600; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1; }
+  .section-subtitle { color: hsl(var(--muted-foreground)); margin-top: .85rem; max-width: 58ch; }
+  .panel-static { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius-md); }
+  .panel-interactive { border-radius: var(--radius-sm); }
+  .data-label { color: hsl(var(--muted-foreground)); font-size: .8rem; font-weight: 600; }
 }

@@ -1,5 +1,4 @@
-import { ArrowUpRight, Download } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Download, FileText } from "lucide-react";
 
 const resumes = [
   {
@@ -16,28 +15,28 @@ const resumes = [
 
 export default function Resume() {
   return (
-    <section id="resume" aria-labelledby="resume-heading" className="section-dense relative bg-secondary/30">
+    <section id="resume" aria-labelledby="resume-heading" className="section-standard resume-section">
       <div className="layout-container">
-        <div className="content-reading">
-          <header className="section-heading">
+        <div className="content-standard record-layout">
+          <header className="record-intro">
             <h2 id="resume-heading" className="section-title">Resume</h2>
+            <p className="section-subtitle">Two one-page PDFs tailored to security and software roles.</p>
           </header>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="resume-files">
             {resumes.map(({ title, focus, file }) => (
-              <article key={title} className="panel-static p-5 sm:p-6">
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{focus}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Button size="sm" asChild>
-                    <a href={file} download aria-label={`Download PDF for ${title}`}>
-                      <Download className="mr-2 size-4" aria-hidden="true" /> Download PDF
-                    </a>
-                  </Button>
-                  <Button size="sm" variant="outline" asChild>
-                    <a href={file} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} resume PDF`}>
-                      View <ArrowUpRight className="ml-1 size-4" aria-hidden="true" />
-                    </a>
-                  </Button>
+              <article key={title} className="resume-file">
+                <span className="resume-file-icon" aria-hidden="true"><FileText /></span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{focus}</p>
+                </div>
+                <div className="resume-file-actions">
+                  <a href={file} target="_blank" rel="noopener noreferrer" aria-label={`View PDF for ${title}`}>
+                    View PDF <ArrowUpRight aria-hidden="true" />
+                  </a>
+                  <a href={file} download aria-label={`Download ${title} resume PDF`}>
+                    Download <Download aria-hidden="true" />
+                  </a>
                 </div>
               </article>
             ))}

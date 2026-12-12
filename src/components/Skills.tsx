@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import SkillGraph from "./SkillGraph";
 
 const skillGroups = [
@@ -104,68 +105,55 @@ const skillGroups = [
   },
 ];
 
-// Evidence is drawn from the existing Experience and Projects content, not proficiency scores.
-const primaryExpertise = [
-  { name: "Splunk", evidence: "Triaged 30+ daily security alerts using Splunk and Wazuh at Tech Hierarchy." },
-  { name: "Wazuh", evidence: "Used alongside Splunk to classify indicators and escalate confirmed incidents under Tech Hierarchy's SOC runbooks." },
-  { name: "MITRE ATT&CK", evidence: "Correlated IOCs against ATT&CK TTPs during daily alert triage at Tech Hierarchy." },
-  { name: "Data Loss Prevention", evidence: "Built RootSentinel's transfer gateway around content fingerprints, policy-bound releases, and verifiable audit records." },
-  { name: "RBAC", evidence: "Engineered access controls across the PIMS client UI, edge middleware, and server APIs to prevent privilege escalation." },
-  { name: "Volatility 3", evidence: "Authored a hard-category memory forensics challenge requiring Volatility 3 analysis of MITRE T1003.001." },
+const evidence = [
+  { title: "Detect endpoint activity", tools: "Wazuh, Sysmon, Windows Defender", summary: "Collected endpoint telemetry and tested custom detections in a home lab.", href: "#wazuh", project: "Wazuh SOC Home Lab" },
+  { title: "Control source-code transfers", tools: "FastAPI, PostgreSQL, SHA-256", summary: "Built the gateway, content matching, and verifiable release records.", href: "#rootsentinel", project: "RootSentinel DLP" },
+  { title: "Isolate tenant data", tools: "Next.js, Supabase, PostgreSQL RLS", summary: "Enforced role permissions across the client, server, and database.", href: "#pims", project: "PIMS" },
 ];
 
-const Skills = () => (
-  <section id="skills" aria-labelledby="skills-heading" className="section-dense">
-    <div className="layout-container">
-      <div className="content-standard">
-        <header className="skills-introduction">
-          <h2 id="skills-heading" className="section-title">Technical Skills</h2>
-          <p className="section-subtitle">
-            Cross-domain expertise spanning defensive security, full-stack development, systems programming, and network architecture
-          </p>
-        </header>
-
-        <div className="skills-exploration">
-        <div className="skills-inventory">
-          {skillGroups.map((group) => (
-            <section key={group.title} className="skills-category" data-domain={group.domain} aria-labelledby={`skills-${group.title.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
-              <header>
-                <h3 id={`skills-${group.title.toLowerCase().replace(/[^a-z]+/g, "-")}`}>{group.title}</h3>
-                <p>{group.domain === "security" ? "Security / Defensive" : "Development / Systems"}</p>
-              </header>
-              <ul className="skills-tags" aria-label={`${group.title} skills`}>
-                {group.skills.map((skill) => (
-                  <li key={skill.name}><span className="skills-tag">{skill.name}</span></li>
-                ))}
-              </ul>
-            </section>
-          ))}
+export default function Skills() {
+  return (
+    <section id="skills" aria-labelledby="skills-heading" className="section-standard skills-section">
+      <div className="layout-container">
+        <div className="content-standard">
+          <header className="section-heading">
+            <h2 id="skills-heading" className="section-title">Technical skills</h2>
+          </header>
+          <div className="skills-reference">
+            <div className="skills-matrix">
+              {skillGroups.map(group => {
+                const id = `skills-${group.title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+                return (
+                  <section key={group.title} aria-labelledby={id} className="skills-row">
+                    <h3 id={id}>{group.title}</h3>
+                    <ul aria-label={`${group.title} skills`}>
+                      {group.skills.map((skill, index) => <li key={skill.name} className="skills-tag">{skill.name}{index < group.skills.length - 1 && <span aria-hidden="true">,</span>}</li>)}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          <aside className="skills-proof theme-dark" aria-labelledby="skills-proof-heading">
+              <h3 id="skills-proof-heading">Applied in projects</h3>
+              {evidence.map(example => (
+                <a key={example.href} href={example.href} className="skill-example">
+                  <div>
+                    <strong>{example.title}</strong>
+                    <span>{example.tools}</span>
+                    <p>{example.summary}</p>
+                    <span className="skill-example-project">{example.project}</span>
+                  </div>
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              ))}
+            </aside>
+          </div>
+          <details className="skills-map disclosure">
+            <summary>Explore the skill map</summary>
+            <SkillGraph groups={skillGroups} />
+          </details>
         </div>
-
-        <SkillGraph groups={skillGroups} />
-        </div>
-        <section className="skills-evidence" aria-labelledby="skills-evidence-heading">
-          <h3 id="skills-evidence-heading">Primary Expertise</h3>
-          <dl>
-            {primaryExpertise.map((skill) => (
-              <div key={skill.name}>
-                <dt>{skill.name}</dt>
-                <dd>{skill.evidence}</dd>
-              </div>
-            ))}
-          </dl>
-          <nav className="evidence-sources" aria-label="Skills evidence sources">
-            <a className="editorial-link" href="#experience">SOC &amp; forensics experience</a>
-            <a className="editorial-link" href="#projects">Applied development</a>
-            <a className="editorial-link" href="#certifications">Credentials</a>
-          </nav>
-        </section>
-        <p className="skills-note">
-          Continuously expanding through hands-on labs, certifications, and CTF competitions
-        </p>
       </div>
-    </div>
-  </section>
-);
-
-export default Skills;
+    </section>
+  );
+}
