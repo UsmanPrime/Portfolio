@@ -150,7 +150,7 @@
   object-fit: cover;
   object-position: var(--portrait-position);
   transform-origin: 50% 21%;
-  scale: var(--portrait-scale);
+  scale: var(--portrait-scale-compact);
   filter: brightness(var(--portrait-brightness));
 }
 .hero-portrait::before,
@@ -493,6 +493,7 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
 @media (min-width: 850px) {
   .hero-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
   .hero-media { justify-self: end; margin-inline-end: clamp(1.8rem, 6vw - 1.1rem, 4.75rem); }
+  .hero-portrait img { scale: var(--portrait-scale-wide); }
   .about-brief { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
   .about-facts { justify-self: end; width: min(100%, 27rem); }
   .about-copy { align-self: center; }

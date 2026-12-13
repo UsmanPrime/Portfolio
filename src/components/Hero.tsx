@@ -10,7 +10,8 @@ import { rootSentinelOverview } from "@/data/caseStudies";
 import { useSurfaceTilt } from "@/hooks/useSurfaceTilt";
 
 const PORTRAIT_POSITION = "50% 92%";
-const PORTRAIT_SCALE = 1.33;
+const PORTRAIT_SCALE_COMPACT = 1.37;
+const PORTRAIT_SCALE_WIDE = 1.42;
 const PORTRAIT_BRIGHTNESS = 1.11;
 const PORTRAIT_TINT = "151 29% 24%";
 const PORTRAIT_OVERLAY_OPACITY = 0.55;
@@ -22,7 +23,8 @@ const PORTRAIT_SIZES = "(max-width: 451px) 113vw, (max-width: 639px) 511px, (max
 
 const portraitStyle = {
   "--portrait-position": PORTRAIT_POSITION,
-  "--portrait-scale": PORTRAIT_SCALE,
+  "--portrait-scale-compact": PORTRAIT_SCALE_COMPACT,
+  "--portrait-scale-wide": PORTRAIT_SCALE_WIDE,
   "--portrait-brightness": PORTRAIT_BRIGHTNESS,
   "--portrait-tint": PORTRAIT_TINT,
   "--portrait-overlay-opacity": PORTRAIT_OVERLAY_OPACITY,
