@@ -1,6 +1,6 @@
-# Usman Ibrahim | Engineering Portfolio
+# Usman Ibrahim | SOC and Detection Engineering
 
-I build tools for security teams and applications that enforce security at the API and database layers. This portfolio documents the decisions, implementation, and validation behind that work.
+Cyber security student in Islamabad working in SOC operations and detection engineering. Try a live detector, and see work in Wazuh, Elastic, Go and Python.
 
 [Explore the portfolio](https://usmanprime-portfolio.vercel.app/) · [GitHub](https://github.com/UsmanPrime) · [LinkedIn](https://www.linkedin.com/in/usman-ibrahim-992253276/) · [Email](mailto:i242038@isb.nu.edu.pk)
 
@@ -15,15 +15,19 @@ Both PDFs are one page, with selectable text, standard section headings, and cli
 | **Cybersecurity** | Security research, SOC operations, detection engineering, incident response, digital forensics, and application security | [View PDF](https://usmanprime-portfolio.vercel.app/Usman_Ibrahim.pdf) · [Repository copy](public/Usman_Ibrahim.pdf) |
 | **Software development** | Go microservices, event pipelines, REST APIs, relational database design, and secure full-stack development | [View PDF](https://usmanprime-portfolio.vercel.app/Usman_Ibrahim_Software_Development.pdf) · [Repository copy](public/Usman_Ibrahim_Software_Development.pdf) |
 
-## Engineering case studies
+## Projects
 
-| Project | Design and validation |
+Security work first, then the software I've built. Each project shows what I did and how it works.
+
+| Project | Result and my part |
 | --- | --- |
-| [RootSentinel DLP](https://usmanprime-portfolio.vercel.app/#rootsentinel) | A FastAPI transfer gateway matches protected source code, binds releases to the scanned bytes and policy, and records decisions with signed Merkle proofs. |
-| [PIMS](https://usmanprime-portfolio.vercel.app/#pims) | A Next.js point-of-sale and inventory system layers role checks across the client, middleware, and server. PostgreSQL Row Level Security enforces tenant isolation. |
-| [Wazuh SOC Home Lab](https://usmanprime-portfolio.vercel.app/#wazuh) | Windows and Linux endpoints feed telemetry into Wazuh. Custom rules turn Sysmon, Defender, and file integrity events into alerts that can be checked in the dashboard. |
-| [SCMS Dealership MIS](https://usmanprime-portfolio.vercel.app/#scms) | A 50-table SQL Server system scopes access by role and branch. Two local tests with 50 clients booking the same vehicle each produced a single active reservation. |
-| [Routecast](https://usmanprime-portfolio.vercel.app/#routecast) | A Django API ranks truck routes using weather forecasts at estimated checkpoint arrival times. The React and MapLibre interface shows risk along each route. |
+| [RootSentinel DLP](https://usmanprime-portfolio.vercel.app/#rootsentinel) | Stops protected source code from leaving in file transfers. I led the team and built the gateway, staging agent, authentication, integrity checks and audit log. When a file is blocked, the analyst sees which protected bytes matched. |
+| [Wazuh SOC Home Lab](https://usmanprime-portfolio.vercel.app/#wazuh) | Windows and Linux telemetry with a custom detection rule. I deployed Wazuh on limited hardware, enrolled Windows and Linux endpoints, and published the whole setup as a guide. |
+| [Elastic Security Monitoring Lab](https://usmanprime-portfolio.vercel.app/#elastic) | Defender, Sysmon and YARA events in one place. I ran Elasticsearch, Kibana and Fleet Server on Windows, then enrolled a Linux agent. |
+| [PIMS](https://usmanprime-portfolio.vercel.app/#pims) | Keeps each tenant's data separate, from the screen to the database. I led a three-person team and built the access control for a point of sale and inventory system. |
+| [NextGen Residency](https://usmanprime-portfolio.vercel.app/#residency) | Three role-based portals on one MERN backend. Led backend architecture, API security, and deployment for the team-built resident, administrator, and vendor portals. |
+| [SCMS Dealership MIS](https://usmanprime-portfolio.vercel.app/#scms) | One SQL Server system for five dealership roles. Led a two-person coursework team and developed the database and backend integration for a multi-branch dealership console covering sales, inventory, workshops, finance and approvals. |
+| [Routecast](https://usmanprime-portfolio.vercel.app/#routecast) | Compare truck routes using weather at arrival. Built a route-planning prototype that compares heavy-vehicle routes by forecast exposure at road-distance checkpoints. The Django API keeps provider integrations separate from the rules that score and rank routes. |
 
 The [project index](https://usmanprime-portfolio.vercel.app/#projects) pairs screenshots with engineering decisions, workflow diagrams, and source or demo links where available. The [interactive investigation lab](https://usmanprime-portfolio.vercel.app/#lab) walks through alert detection, evidence review, and containment using simulated events.
 
