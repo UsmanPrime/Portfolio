@@ -44,6 +44,26 @@
     --piece: 60 16% 84%;
     --piece-hover: 68 12% 75%;
     --control-border: 81 10% 72%;
+    /* Network lab: 3D materials, machine states and log text. */
+    --lab-paper: 47 31% 94%;
+    --lab-keys: 131 9% 75%;
+    --lab-screen: 151 17% 36%;
+    --lab-slab: 153 21% 21%;
+    --lab-cable: 153 16% 29%;
+    --lab-cloud: 151 14% 36%;
+    --lab-wall: 26 43% 57%;
+    --lab-traffic: 150 10% 55%;
+    --lab-sky: 0 0% 100%;
+    --lab-sun: 39 100% 94%;
+    --lab-infected: 11 56% 36%;
+    --lab-infected-screen: 9 84% 12%;
+    --lab-alert: 10 76% 53%;
+    --lab-tag-infected: 10 71% 33%;
+    --lab-tag-alert: 10 85% 59%;
+    --lab-tag-alert-text: 13 66% 7%;
+    --lab-good: 155 49% 24%;
+    --lab-bad: 11 74% 40%;
+    --lab-log: 147 10% 60%;
     --card-foreground: var(--foreground);
     --popover: var(--card);
     --popover-foreground: var(--foreground);
