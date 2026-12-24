@@ -19,7 +19,6 @@ export default function Navbar() {
   const [overHero, setOverHero] = useState(true);
   const reduced = useMotionPreference();
   const bar = useRef<HTMLDivElement>(null);
-  const progress = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const desktopLinks = useRef<HTMLDivElement>(null);
   const underline = useRef<HTMLSpanElement>(null);
@@ -62,8 +61,6 @@ export default function Navbar() {
         barHeight = bar.current?.offsetHeight ?? 0;
         dirty = false;
       }
-      if (progress.current)
-        progress.current.style.transform = `scaleX(${height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0})`;
       const anchorLine = scrollY + barHeight;
       const inHero = anchorLine < tops[0] - 1;
       if (inHero !== previousHero) { previousHero = inHero; setOverHero(inHero); }
@@ -194,7 +191,6 @@ export default function Navbar() {
           ))}
         </div>
       </div>
-      <div ref={progress} className="nav-progress" aria-hidden="true" />
     </nav>
   );
 }

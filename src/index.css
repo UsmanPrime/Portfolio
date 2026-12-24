@@ -43,6 +43,7 @@
     --width-standard: 75rem;
     --width-reading: 45rem;
     --gutter: clamp(1rem, 4vw, 3rem);
+    --column-gap: clamp(1.5rem, 4vw, 3rem);
     --nav-height: 4.5rem;
     --space-dense: clamp(2.5rem, 5vw, 4rem);
     --space-standard: clamp(3.5rem, 7vw, 6.5rem);
@@ -91,7 +92,7 @@
   .section-standard { padding-block: var(--space-standard); }
   .section-tint { background: hsl(var(--secondary) / .54); border-block: 1px solid hsl(var(--border) / .6); }
   .section-heading { margin-bottom: clamp(1.25rem, 3vw, 2.4rem); }
-  .section-title { font-weight: 600; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1; }
+  .section-title { font-weight: 600; font-size: clamp(2.125rem, 3.6vw, 3rem); line-height: 1; }
   .section-subtitle { color: hsl(var(--muted-foreground)); margin-top: .85rem; max-width: 58ch; }
   .panel-static { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius-md); }
   .panel-interactive { border-radius: var(--radius-sm); }
