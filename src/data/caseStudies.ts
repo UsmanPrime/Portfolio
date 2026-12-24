@@ -1,29 +1,33 @@
 export interface ProjectImage {
   src: string;
   alt: string;
-  label: string;
   width: number;
   height: number;
 }
 
-const rootSentinelOverview: ProjectImage = {
-  src: "/projects/rootsentinel-overview.webp",
-  alt: "RootSentinel dashboard showing transfer verdicts, incidents, and audit activity",
-  label: "Security overview",
-  width: 1280,
-  height: 1564,
-};
+export interface TourStep {
+  image: ProjectImage;
+  /** The part to zoom into: x, y, width and height in image pixels. */
+  area: readonly [x: number, y: number, width: number, height: number];
+  title: string;
+  text: string;
+  proof?: string;
+}
 
 export const rootSentinelLinks = {
   source: "https://github.com/UsmanPrime/rootsentinel-dlp",
   live: "https://rootsentinel-dlp.onrender.com/",
 };
 
+const attackLab = { label: "Try the attack lab", url: "#lab" };
+
 export const domains = ["Detection and response", "Application security", "Software", "Networks", "Systems"] as const;
 
 export interface Project {
   /** The URL fragment, so changing it breaks shared links. */
   id: string;
+  /** An older URL fragment that still opens this project. */
+  formerId?: string;
   domain: (typeof domains)[number];
   title: string;
   result: string;
@@ -32,107 +36,225 @@ export interface Project {
   highlights: readonly string[];
   tools: readonly string[];
   year: string;
-  githubUrl?: string;
   liveUrl?: string;
+  liveLabel?: string;
+  githubUrl?: string;
+  sourceLabel?: string;
   links?: readonly { label: string; url: string }[];
+  note?: string;
+  tour?: readonly TourStep[];
+  image?: ProjectImage & { label: string };
   flow?: readonly string[];
+  architecture?: "pims" | "residency";
 }
 
-export interface CaseStudy extends Project {
-  images: readonly [ProjectImage, ...ProjectImage[]];
-  flow: readonly string[];
-  architecture?: "pims" | "residency";
-  note?: string;
-}
+const shot = (name: string, width: number, height: number, alt: string): ProjectImage =>
+  ({ src: `/projects/tour/${name}.webp`, width, height, alt });
+
+const pimsDashboard = shot("pm-dash", 1910, 916, "PIMS dashboard with a navigation sidebar, four summary cards and three charts, filled with test data");
+const mazeInPlay = shot("dw-play", 1327, 711, "Dizzy Walk window with the maze grid on the left and the player's coins, key, steps and mode on the right");
 
 /** The main list, in the order shown. */
-export const caseStudies: readonly CaseStudy[] = [
+export const caseStudies: readonly Project[] = [
   {
     id: "rootsentinel",
-    note: "After the demo starts, choose Explore as visitor. The host can take about a minute to wake up.",
     domain: "Detection and response",
     title: "RootSentinel DLP",
     result: "Stops protected source code from leaving in file transfers.",
     category: "Data loss prevention",
-    description: "I led the team and built the gateway, staging agent, authentication, integrity checks and audit log. When a file is blocked, the analyst sees which protected bytes matched.",
+    description: "I led the team and built the gateway, staging agent, authentication, integrity checks and audit log.",
     highlights: [
       "Exact and block matching with SHA-256. The team added content-defined chunks and Winnowing to catch moved and partly copied code.",
       "In a synthetic pilot, detection rose from 8 of 18 cases to 18 of 18, with no false alarms on 6 harmless files.",
       "An allowed file can be released once, to the user who asked, and only if its bytes and the policy have not changed.",
       "Decisions go into a tamper-evident log with signed Merkle proofs.",
     ],
-    tools: ["Python", "FastAPI", "React", "PostgreSQL", "SHA-256", "Merkle trees"],
+    tools: ["Python", "FastAPI", "React", "PostgreSQL"],
     year: "2026",
-    githubUrl: rootSentinelLinks.source,
     liveUrl: rootSentinelLinks.live,
+    liveLabel: "Live app",
+    githubUrl: rootSentinelLinks.source,
     links: [{ label: "Technical report", url: "https://github.com/UsmanPrime/rootsentinel-dlp/blob/main/docs/academic/RootSentinel_DLP_Technical_Report.pdf" }],
-    images: [
-      rootSentinelOverview,
-      { src: "/projects/rootsentinel-verdict.webp", label: "Transfer verdict", alt: "Blocked transfer with the matched asset, byte coverage, and policy evidence", width: 1280, height: 1831 },
+    note: "After the demo starts, choose Explore as visitor. The host can take about a minute to wake up.",
+    tour: [
+      {
+        image: shot("rs-gateway", 1440, 1100, "RootSentinel transfer gateway with a form for choosing a file and the active policy beside it"),
+        area: [270, 280, 690, 660],
+        title: "A file is sent",
+        text: "Every file leaves through one gateway. It freezes the bytes first, so nothing can change while they are checked.",
+      },
+      {
+        image: shot("rs-verdict", 1440, 1100, "RootSentinel transfer record marked Blocked, with the policy, the matched asset and 2.0 KiB of matched bytes"),
+        area: [270, 318, 1134, 510],
+        title: "It gets blocked",
+        text: "The analyst sees why: which protected asset matched, how many bytes, and which policy decided.",
+        proof: "2.0 KiB matched",
+      },
+      {
+        image: shot("rs-incident", 1440, 1545, "RootSentinel incident page with file hashes, the block reason and an investigation timeline"),
+        area: [270, 1012, 1134, 380],
+        title: "An incident opens",
+        text: "Every block starts an investigation, with its evidence and a timeline that analysts add to.",
+      },
+      {
+        image: shot("rs-merkle", 1440, 1500, "RootSentinel integrity explorer showing a Merkle tree with the path from chunk 2 to the root highlighted"),
+        area: [300, 835, 1076, 580],
+        title: "The proof holds",
+        text: "Each file is stored as a hash tree. The explorer proves that a chunk really belongs to the original.",
+      },
+      {
+        image: shot("rs-audit", 1440, 1500, "RootSentinel audit page showing a verified result through sequence 21 above the list of events"),
+        area: [270, 545, 1134, 265],
+        title: "The log checks itself",
+        text: "One click verifies the whole chain of audit events, so a changed record cannot hide.",
+        proof: "21 events intact",
+      },
+      {
+        image: shot("rs-eval", 1440, 1400, "RootSentinel evaluation page with bar charts of detection rate and latency for five policy versions"),
+        area: [270, 378, 1134, 462],
+        title: "It is measured",
+        text: "Five policy versions ran against 79 labelled cases. Detection rose each time, with no false alarms on the 9 harmless files.",
+        proof: "14% to 71%",
+      },
     ],
-    flow: ["Freeze the upload", "Match protected bytes", "Apply policy", "Quarantine or verify release"],
   },
   {
     id: "wazuh",
-    images: [
-      { src: "/projects/wazuh-alerts.webp", label: "Wazuh Discover", alt: "Wazuh Discover showing a histogram and Windows endpoint events", width: 1280, height: 580 },
-    ],
-    title: "Wazuh SOC Home Lab",
     domain: "Detection and response",
-    category: "SIEM & detection",
-    description: "I deployed Wazuh on limited hardware, enrolled Windows and Linux endpoints, and published the whole setup as a guide.",
-    result: "Windows and Linux telemetry with a custom detection rule.",
+    title: "Wazuh SOC Home Lab",
+    result: "My own SOC, with detection rules I wrote and tested.",
+    category: "SIEM and detection",
+    description: "I deployed Wazuh on limited hardware, enrolled Windows and Linux endpoints, wrote the rules and published the setup as a guide.",
     highlights: [
       "Collected Sysmon, Windows Defender and file integrity events.",
-      "Traced missing Sysmon events to Wazuh's default alert levels, then wrote a rule that raises process creation to level 8.",
-      "Confirmed the rule by launching PowerShell on the Windows endpoint.",
+      "Wrote four custom rules covering decoded PowerShell, repeated failed logins, a cleared event log and PowerShell launches.",
+      "Confirmed the PowerShell launch rule by launching PowerShell on the Windows endpoint.",
     ],
-    flow: ["Enroll agents", "Ingest events", "Evaluate detection rules", "Review dashboard alerts"],
     tools: ["Wazuh", "Sysmon", "Windows Defender", "Linux"],
     year: "2026",
     githubUrl: "https://github.com/UsmanPrime/Wazuh-Setup",
-    links: [{ label: "Alert evidence", url: "https://github.com/UsmanPrime/Wazuh-Setup/blob/HEAD/screenshots/custom_alert_dashboard.png" }],
+    sourceLabel: "Setup guide",
+    links: [{ label: "Alert evidence", url: "https://github.com/UsmanPrime/Wazuh-Setup/blob/HEAD/screenshots/custom_alert_dashboard.png" }, attackLab],
+    tour: [
+      {
+        image: shot("wz-agents", 1917, 779, "Wazuh endpoints page listing four agents: three Windows machines and one Kali Linux machine"),
+        area: [14, 380, 1100, 394],
+        title: "Machines report in",
+        text: "Windows and Kali Linux machines are enrolled and send their events to one place.",
+        proof: "4 agents",
+      },
+      {
+        image: shot("wz-fim", 1912, 874, "Wazuh file integrity monitoring table with six alerts for files added, modified and deleted"),
+        area: [10, 512, 1336, 346],
+        title: "A file changes",
+        text: "I added, changed and deleted test files. Each action raised an alert on the right machine.",
+        proof: "6 alerts",
+      },
+      {
+        image: shot("wz-defender", 1906, 861, "Wazuh Discover showing Windows Defender events for virus_test.txt with severity Severe"),
+        area: [730, 552, 1110, 154],
+        title: "Malware is found",
+        text: "A harmless test virus set off Windows Defender, and Wazuh raised it as severe.",
+        proof: "Severe",
+      },
+      {
+        image: shot("wz-rules", 1912, 870, "Wazuh rule editor with local_rules.xml open, showing the custom detection rules"),
+        area: [90, 190, 1110, 570],
+        title: "I write the rules",
+        text: "They watch for decoded PowerShell, repeated failed logins, a cleared event log and PowerShell launches.",
+        proof: "4 custom rules",
+      },
+      {
+        image: shot("wz-alerts", 1915, 867, "Wazuh Discover showing 448 events in 24 hours, with Sysmon process details for the latest two"),
+        area: [418, 180, 1462, 672],
+        title: "Events come in",
+        text: "After I launched programs on the Windows machine, their Sysmon events appeared in the dashboard.",
+        proof: "448 events",
+      },
+    ],
   },
   {
     id: "elastic",
-    images: [
-      { src: "/projects/elastic-sysmon.webp", label: "Sysmon events in Kibana", alt: "Kibana Discover showing indexed Sysmon events", width: 1280, height: 480 },
-    ],
-    title: "Elastic Security Monitoring Lab",
     domain: "Detection and response",
-    category: "Endpoint monitoring",
-    description: "I ran Elasticsearch, Kibana and Fleet Server on Windows, then enrolled a Linux agent.",
+    title: "Elastic Security Lab",
     result: "Defender, Sysmon and YARA events in one place.",
+    category: "Endpoint monitoring",
+    description: "I ran Elasticsearch, Kibana and Fleet Server on Windows, enrolled a Linux agent and wrote custom YARA rules.",
     highlights: [
       "Collected Windows Defender and Sysmon events, and wrote custom YARA rules.",
       "Confirmed that events and alerts showed up in Kibana.",
     ],
-    flow: ["Collect endpoint events", "Enroll via Fleet", "Index in Elasticsearch", "Inspect in Kibana"],
     tools: ["Elasticsearch", "Kibana", "Fleet", "YARA"],
     year: "2026",
     githubUrl: "https://github.com/UsmanPrime/ELK-Security-Monitoring-Setup",
+    links: [attackLab],
+    tour: [
+      {
+        image: shot("el-fleet", 1911, 718, "Elastic Fleet page listing two agents, both marked Healthy"),
+        area: [190, 370, 1155, 208],
+        title: "Agents are healthy",
+        text: "A Windows machine and an Ubuntu machine both report through Fleet.",
+        proof: "2 of 2 healthy",
+      },
+      {
+        image: shot("el-defender", 1910, 703, "Kibana Discover with a search for defender returning 139 Windows Defender events"),
+        area: [300, 225, 1115, 454],
+        title: "Defender events",
+        text: "Searching the logs brings up what Windows Defender detected and updated.",
+      },
+      {
+        image: shot("el-sysmon", 1902, 714, "Kibana Discover with a search for sysmon returning three Sysmon events"),
+        area: [292, 228, 1119, 412],
+        title: "Sysmon events",
+        text: "Process activity from Sysmon arrives in the same place, ready to search.",
+      },
+      {
+        image: shot("el-yara", 1917, 710, "Kibana Discover showing two YARA matches, for fake_malware.txt and fake_malware2.txt"),
+        area: [305, 386, 1091, 190],
+        title: "YARA matches",
+        text: "My rule caught both of the fake malware files I planted.",
+        proof: "2 of 2 caught",
+      },
+    ],
   },
   {
     id: "pims",
     domain: "Application security",
-    title: "PIMS: POS Inventory Management System",
-    result: "Keeps each tenant's data separate, from the screen to the database.",
+    title: "PIMS",
+    result: "Point of sale and inventory, with each tenant’s data kept apart.",
     category: "Application security",
-    description: "I led a three-person team and built the access control for a point of sale and inventory system.",
+    description: "I led a three-person team and built the access control in the client, middleware, server and database.",
     highlights: [
       "Enforced role-based access in the client, edge middleware, and server APIs.",
       "Scoped tenant data with PostgreSQL Row Level Security and reduced injection risk with Zod validation and parameterized queries.",
       "Hardened sessions and responses with JWT checks, CSP, HSTS, and framing controls.",
     ],
-    tools: ["Next.js", "Supabase", "PostgreSQL", "TypeScript", "Zod", "RBAC", "RLS"],
+    tools: ["Next.js", "Supabase", "PostgreSQL", "TypeScript", "Zod"],
     year: "2026",
     liveUrl: "https://pos-inventory-management-system-pims.vercel.app/login",
-    note: "Private repository. The live application requires an account.",
-    images: [
-      { src: "/projects/pims-frontend.jpg", label: "Administrator dashboard", alt: "PIMS dashboard showing inventory navigation, sales, and stock summaries", width: 1910, height: 916 },
-    ],
-    flow: ["Sign in", "Validate session", "Authorize role", "Enforce tenant scope in SQL"],
+    liveLabel: "Live app (needs an account)",
     architecture: "pims",
+    tour: [
+      {
+        image: pimsDashboard,
+        area: [345, 255, 1525, 205],
+        title: "The shop at a glance",
+        text: "Revenue, sales, balances and low stock, shown here with test data.",
+      },
+      {
+        image: pimsDashboard,
+        area: [4, 84, 310, 674],
+        title: "Access by role",
+        text: "What you can open depends on your role. The browser, middleware and server each check it.",
+        proof: "3 layers of checks",
+      },
+      {
+        image: pimsDashboard,
+        area: [345, 462, 1525, 445],
+        title: "Data stays separate",
+        text: "Row Level Security in PostgreSQL limits every query to one tenant, even if the app forgets to.",
+      },
+    ],
   },
   {
     id: "residency",
@@ -149,9 +271,7 @@ export const caseStudies: readonly CaseStudy[] = [
     year: "2025",
     githubUrl: "https://github.com/UsmanPrime/Smart-Housing-Society-Website",
     liveUrl: "https://nextgen-residency.vercel.app/",
-    images: [
-      { src: "/projects/nextgen-residency-frontend.jpg", label: "Residency homepage", alt: "NextGen Residency homepage introducing resident services and facilities", width: 1240, height: 696 },
-    ],
+    image: { src: "/projects/nextgen-residency-frontend.jpg", label: "Residency homepage", alt: "NextGen Residency homepage introducing resident services and facilities", width: 1240, height: 696 },
     flow: ["Authenticate", "Validate portal role", "Authorize API operation", "Record audit event"],
     architecture: "residency",
   },
@@ -161,29 +281,52 @@ export const caseStudies: readonly CaseStudy[] = [
     title: "SCMS Dealership MIS",
     result: "One SQL Server system for five dealership roles.",
     category: "Database systems",
-    description: "Led a two-person coursework team and developed the database and backend integration for a multi-branch dealership console covering sales, inventory, workshops, finance and approvals.",
+    description: "I led a two-person team and developed the database and its Node.js integration, with a 50-table schema.",
     highlights: [
       "Worked on requirements, schema design, transactions, triggers and indexes across a 50-table schema.",
       "Used short-lived, single-use capabilities and enforced role, branch and operation scope in SQL.",
       "Two recorded local runs with 50 clients racing to book the same vehicle each left one active booking.",
     ],
-    tools: ["SQL Server 2022", "T-SQL", "Node.js", "JavaScript", "ODBC"],
+    tools: ["SQL Server 2022", "T-SQL", "Node.js", "ODBC"],
     year: "2026",
     githubUrl: "https://github.com/UsmanPrime/scms-dealership-mis",
-    links: [{ label: "Architecture & workflows", url: "https://github.com/UsmanPrime/scms-dealership-mis/blob/main/docs/Architecture_and_Workflows.md" }],
-    images: [
-      { src: "/projects/scms-dashboard.webp", label: "Admin dashboard", alt: "SCMS administrator console showing branch performance and daily work", width: 1280, height: 800 },
-      { src: "/projects/scms-reconciliation.webp", label: "Reconciliation", alt: "SCMS decision support report showing financial reconciliation records", width: 1280, height: 800 },
+    links: [{ label: "Architecture", url: "https://github.com/UsmanPrime/scms-dealership-mis/blob/main/docs/Architecture_and_Workflows.md" }],
+    tour: [
+      {
+        image: shot("sc-sales", 1440, 900, "SCMS sales report with delivered and invoiced sales for the ISB-01 and LHR-01 branches"),
+        area: [288, 155, 1115, 670],
+        title: "Sales by branch",
+        text: "Managers see delivered sales and invoices for every branch.",
+      },
+      {
+        image: shot("sc-leads", 1440, 900, "SCMS open inquiries page for a sales consultant, with inquiry cards and a status chart"),
+        area: [288, 155, 1115, 500],
+        title: "Each role, its own work",
+        text: "This is a sales consultant’s view. Inventory, workshop, finance and admin staff get their own.",
+        proof: "5 roles",
+      },
+      {
+        image: shot("sc-recon", 1440, 900, "SCMS financial reconciliation table comparing expected and actual amounts, with each row marked Reconciled"),
+        area: [288, 155, 1115, 735],
+        title: "The money is checked",
+        text: "Payments, refunds and stock movements are matched to their records, and gaps are flagged.",
+      },
+      {
+        image: shot("sc-race", 1480, 960, "SQL Server query results for two vehicles, each with 1 committed booking, 49 rejected and 50 attempts"),
+        area: [2, 752, 880, 112],
+        title: "50 buyers, one car",
+        text: "I sent 50 booking requests for the same car, twice. Each time the database accepted one and refused the rest.",
+        proof: "1 booked, 49 refused",
+      },
     ],
-    flow: ["Staff request", "Issue scoped capability", "Run authorized SQL", "Return result or log exception"],
   },
   {
     id: "routecast",
     domain: "Software",
     title: "Routecast",
-    result: "Compare truck routes using weather at arrival.",
+    result: "Compares truck routes using the weather on arrival.",
     category: "Geospatial application",
-    description: "Built a route-planning prototype that compares heavy-vehicle routes by forecast exposure at road-distance checkpoints. The Django API keeps provider integrations separate from the rules that score and rank routes.",
+    description: "I built the route planner: a Django API that joins truck routes with hourly forecasts, and the React and MapLibre map.",
     highlights: [
       "Derived checkpoint arrival times from routing-provider travel times and matched them to hourly weather.",
       "Applied cargo-sensitive wind rules and kept missing forecast data visible in the recommendation.",
@@ -191,13 +334,68 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     tools: ["Django", "React", "TypeScript", "MapLibre", "OpenRouteService", "Open-Meteo"],
     year: "2026",
-    githubUrl: "https://github.com/UsmanPrime/Weather-Aware-Truck-Routing",
     liveUrl: "https://spotter-weather-routing-jm1n.onrender.com/",
+    liveLabel: "Live app",
+    githubUrl: "https://github.com/UsmanPrime/Weather-Aware-Truck-Routing",
     links: [{ label: "Video walkthrough", url: "https://www.loom.com/share/4a1e612e342d42c49437a2e5b26c9be0" }],
-    images: [
-      { src: "/projects/routecast-results.webp", label: "Route comparison · recorded forecast replay", alt: "Routecast comparing truck routes and checkpoint weather on a corridor map", width: 1280, height: 800 },
+    tour: [
+      {
+        image: shot("rt-plan", 1440, 900, "Routecast route planner with fields for origin, destination, departure time and cargo weight beside a map"),
+        area: [30, 100, 318, 760],
+        title: "Plan the trip",
+        text: "Enter the route, departure time and cargo weight. Heavier loads change what counts as safe wind.",
+      },
+      {
+        image: shot("rt-map", 1440, 900, "Routecast map of routes from Fort Worth to Dallas with wind, rain and snow at a checkpoint"),
+        area: [370, 142, 1040, 615],
+        title: "Weather on arrival",
+        text: "The forecast is for the hour the truck reaches each point, not for right now.",
+      },
+      {
+        image: shot("rt-rank", 1440, 900, "Routecast comparison of three routes by travel time, severe miles, high-risk miles and average risk"),
+        area: [365, 235, 1050, 395],
+        title: "A ranked answer",
+        text: "Routes are ranked by dangerous miles and average risk first, then by travel time.",
+        proof: "3 routes compared",
+      },
     ],
-    flow: ["Get truck routes", "Calculate checkpoint ETAs", "Join hourly forecasts", "Rank by exposure"],
+  },
+  {
+    id: "dizzy-walk",
+    formerId: "dizzy-walk-maze-adventure-game",
+    domain: "Systems",
+    title: "Dizzy Walk",
+    result: "A maze game written in assembly language.",
+    category: "x86 Assembly",
+    description: "I helped build it: 2,700+ lines of MASM32 with a real-time loop, collisions, file saving and graphics.",
+    highlights: [
+      "Designed 8 custom data structures, 6 reusable macros, and 35+ procedures using STDCALL calling convention",
+      "Proper stack frame management with Win32 API and GDI rendering",
+    ],
+    tools: ["x86 Assembly", "MASM32", "Win32 API", "GDI"],
+    year: "2026",
+    githubUrl: "https://github.com/UsmanPrime/Dizzy-Walk",
+    tour: [
+      {
+        image: mazeInPlay,
+        area: [0, 28, 902, 601],
+        title: "The maze",
+        text: "Every wall, lake and coin is drawn from assembly through the Windows graphics API.",
+        proof: "2,700+ lines",
+      },
+      {
+        image: mazeInPlay,
+        area: [905, 24, 418, 600],
+        title: "Live game state",
+        text: "Coins, key, steps and mode update as the game ticks every 180 ms.",
+      },
+      {
+        image: shot("dw-over", 1320, 707, "Dizzy Walk window with a message box that says: Fell into a pit! Adventure is over."),
+        area: [864, 486, 268, 178],
+        title: "One wrong step",
+        text: "Falling into a pit ends the game and shows a Windows message box.",
+      },
+    ],
   },
 ];
 
@@ -301,21 +499,6 @@ export const additionalProjects: readonly Project[] = [
     tools: ["C++11", "SFML", "CMake", "OOP", "Data Structures"],
     year: "2025",
     githubUrl: "https://github.com/UsmanPrime/Xonix-Game",
-  },
-  {
-    id: "dizzy-walk-maze-adventure-game",
-    domain: "Systems",
-    title: "Dizzy Walk: Maze Adventure Game",
-    result: "A graphical maze game in 2,700+ lines of assembly.",
-    category: "x86 Assembly Application",
-    description: "Developed a real-time graphical maze-adventure game entirely in x86 Assembly Language (2,700+ lines of MASM32), featuring a 20×30 obstacle grid rendered through the Windows GDI.",
-    highlights: [
-      "Designed 8 custom data structures, 6 reusable macros, and 35+ procedures using STDCALL calling convention",
-      "Proper stack frame management with Win32 API and GDI rendering",
-    ],
-    tools: ["x86 Assembly", "MASM32", "Win32 API", "GDI"],
-    year: "2026",
-    githubUrl: "https://github.com/UsmanPrime/Dizzy-Walk",
   },
   {
     id: "osim-organizational-simulation-system",
