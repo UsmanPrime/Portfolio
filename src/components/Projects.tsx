@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { ArrowUpRight, ChevronDown, Maximize2, Pause, Play, RotateCcw, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Pause, Play, RotateCcw } from "lucide-react";
 import { additionalProjects, caseStudies, domains, type Project } from "@/data/caseStudies";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 import ProjectTour from "@/components/ProjectTour";
@@ -73,46 +73,6 @@ const ProjectFlow = ({ steps }: { steps: readonly string[] }) => {
   );
 };
 
-const ProjectScreenshot = ({ image }: { image: NonNullable<Project["image"]> }) => {
-  const [preview, setPreview] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-
-  const openPreview = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!dialog.current || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    setPreview(true);
-    dialog.current.showModal();
-  };
-
-  return (
-    <figure className="study-gallery">
-      <div className="study-media">
-        <div className="study-media-surface">
-          <a href={image.src} target="_blank" rel="noopener noreferrer" onClick={openPreview} className="study-screenshot" aria-label={`Enlarge screenshot: ${image.label}`}>
-            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-            <span className="study-expand"><Maximize2 size={17} aria-hidden="true" /></span>
-          </a>
-        </div>
-      </div>
-      <figcaption className="study-gallery-bar">{image.label}</figcaption>
-      <dialog ref={dialog} className="screenshot-viewer" aria-label={image.label} onClose={() => setPreview(false)} onClick={event => {
-        if (event.target === event.currentTarget) dialog.current?.close();
-      }}>
-        {preview && (
-          <div className="screenshot-viewer-body">
-            <header>
-              <strong>{image.label}</strong>
-              <a href={image.src} target="_blank" rel="noopener noreferrer">Open original <ArrowUpRight aria-hidden="true" /></a>
-              <button type="button" autoFocus aria-label="Close screenshot" onClick={() => dialog.current?.close()}><X aria-hidden="true" /></button>
-            </header>
-            <div><img src={image.src} alt={image.alt} width={image.width} height={image.height} /></div>
-          </div>
-        )}
-      </dialog>
-    </figure>
-  );
-};
-
 const catalog: readonly Project[] = [...caseStudies, ...additionalProjects];
 const defaultProject = catalog[0];
 
@@ -160,7 +120,6 @@ const ProjectStudy = ({ project }: { project: Project }) => (
       <h3 id={`${project.id}-title`}>{project.title}</h3>
       <p className="study-result">{project.result}</p>
     </header>
-    {project.image && <ProjectScreenshot image={project.image} />}
     <div className="study-resources"><ProjectLinks project={project} /></div>
     <div className="study-description">
       <div>

@@ -33,7 +33,7 @@ Both PDFs are one page, with selectable text, standard section headings, and cli
 
 Real screens from the things I built. Take the tour, or drag any screen to look around.
 
-Each main project has a guided tour of its real screens, except NextGen Residency, which has a single screenshot.
+Each main project has a guided tour of its real screens. Names of other people are covered.
 
 | Project | Result and my part |
 | --- | --- |
@@ -41,7 +41,7 @@ Each main project has a guided tour of its real screens, except NextGen Residenc
 | [Wazuh SOC Home Lab](https://usmanprime-portfolio.vercel.app/#wazuh) | My own SOC, with detection rules I wrote and tested. I deployed Wazuh on limited hardware, enrolled Windows and Linux endpoints, wrote the rules and published the setup as a guide. |
 | [Elastic Security Lab](https://usmanprime-portfolio.vercel.app/#elastic) | Defender, Sysmon and YARA events in one place. I ran Elasticsearch, Kibana and Fleet Server on Windows, enrolled a Linux agent and wrote custom YARA rules. |
 | [PIMS](https://usmanprime-portfolio.vercel.app/#pims) | Point of sale and inventory, with each tenant’s data kept apart. I led a three-person team and built the access control in the client, middleware, server and database. |
-| [NextGen Residency](https://usmanprime-portfolio.vercel.app/#residency) | Three role-based portals on one MERN backend. Led backend architecture, API security, and deployment for the team-built resident, administrator, and vendor portals. |
+| [NextGen Residency](https://usmanprime-portfolio.vercel.app/#residency) | Three role-based portals on one MERN backend. I led the backend, API security and deployment for our team’s resident, admin and vendor portals. |
 | [SCMS Dealership MIS](https://usmanprime-portfolio.vercel.app/#scms) | One SQL Server system for five dealership roles. I led a two-person team and developed the database and its Node.js integration, with a 50-table schema. |
 | [Routecast](https://usmanprime-portfolio.vercel.app/#routecast) | Compares truck routes using the weather on arrival. I built the route planner: a Django API that joins truck routes with hourly forecasts, and the React and MapLibre map. |
 | [Dizzy Walk](https://usmanprime-portfolio.vercel.app/#dizzy-walk) | A maze game written in assembly language. I helped build it: 2,700+ lines of MASM32 with a real-time loop, collisions, file saving and graphics. |

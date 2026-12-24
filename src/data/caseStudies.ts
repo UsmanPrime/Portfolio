@@ -43,7 +43,6 @@ export interface Project {
   links?: readonly { label: string; url: string }[];
   note?: string;
   tour?: readonly TourStep[];
-  image?: ProjectImage & { label: string };
   flow?: readonly string[];
   architecture?: "pims" | "residency";
 }
@@ -51,7 +50,6 @@ export interface Project {
 const shot = (name: string, width: number, height: number, alt: string): ProjectImage =>
   ({ src: `/projects/tour/${name}.webp`, width, height, alt });
 
-const pimsDashboard = shot("pm-dash", 1910, 916, "PIMS dashboard with a navigation sidebar, four summary cards and three charts, filled with test data");
 const mazeInPlay = shot("dw-play", 1327, 711, "Dizzy Walk window with the maze grid on the left and the player's coins, key, steps and mode on the right");
 
 /** The main list, in the order shown. */
@@ -65,7 +63,7 @@ export const caseStudies: readonly Project[] = [
     description: "I led the team and built the gateway, staging agent, authentication, integrity checks and audit log.",
     highlights: [
       "Exact and block matching with SHA-256. The team added content-defined chunks and Winnowing to catch moved and partly copied code.",
-      "In a synthetic pilot, detection rose from 8 of 18 cases to 18 of 18, with no false alarms on 6 harmless files.",
+      "In a separate 24-case pilot of the newest policy, detection rose from 8 of 18 cases to 18 of 18, with no false alarms on 6 harmless files.",
       "An allowed file can be released once, to the user who asked, and only if its bytes and the policy have not changed.",
       "Decisions go into a tamper-evident log with signed Merkle proofs.",
     ],
@@ -113,7 +111,7 @@ export const caseStudies: readonly Project[] = [
         image: shot("rs-eval", 1440, 1400, "RootSentinel evaluation page with bar charts of detection rate and latency for five policy versions"),
         area: [270, 378, 1134, 462],
         title: "It is measured",
-        text: "Five policy versions ran against 79 labelled cases. Detection rose each time, with no false alarms on the 9 harmless files.",
+        text: "The first five policy versions ran against 79 labelled cases. Detection rose each time, with no false alarms on the 9 harmless files.",
         proof: "14% to 71%",
       },
     ],
@@ -141,7 +139,7 @@ export const caseStudies: readonly Project[] = [
         area: [14, 380, 1100, 394],
         title: "Machines report in",
         text: "Windows and Kali Linux machines are enrolled and send their events to one place.",
-        proof: "4 agents",
+        proof: "4 enrolled",
       },
       {
         image: shot("wz-fim", 1912, 874, "Wazuh file integrity monitoring table with six alerts for files added, modified and deleted"),
@@ -236,23 +234,36 @@ export const caseStudies: readonly Project[] = [
     architecture: "pims",
     tour: [
       {
-        image: pimsDashboard,
+        image: shot("pm-dash", 1910, 832, "PIMS dashboard with a navigation sidebar and four summary cards, filled with test data"),
         area: [345, 255, 1525, 205],
         title: "The shop at a glance",
         text: "Revenue, sales, balances and low stock, shown here with test data.",
       },
       {
-        image: pimsDashboard,
-        area: [4, 84, 310, 674],
-        title: "Access by role",
-        text: "What you can open depends on your role. The browser, middleware and server each check it.",
-        proof: "3 layers of checks",
+        image: shot("pm-users", 1464, 823, "PIMS admin list with the role and status of each account, and buttons to set permissions or switch an account off"),
+        area: [313, 310, 1063, 513],
+        title: "Who gets in",
+        text: "One super admin manages every other admin account and can switch any of them off.",
       },
       {
-        image: pimsDashboard,
-        area: [345, 462, 1525, 445],
-        title: "Data stays separate",
-        text: "Row Level Security in PostgreSQL limits every query to one tenant, even if the app forgets to.",
+        image: shot("pm-perms", 1464, 823, "PIMS permissions window for a test admin, with separate checkboxes for invoices, customers, products and reports"),
+        area: [545, 42, 374, 500],
+        title: "What each admin can do",
+        text: "Creating an invoice, voiding one and viewing reports are separate permissions, checked again on the server.",
+        proof: "19 permissions",
+      },
+      {
+        image: shot("pm-audit", 1464, 823, "PIMS audit log with filters above a table of logins and product changes, each with a time, user and record"),
+        area: [297, 290, 1096, 533],
+        title: "Who did what",
+        text: "Logins, sales and product changes are recorded with the time, the account and the record that changed.",
+        proof: "203 entries",
+      },
+      {
+        image: shot("pm-sales", 1464, 823, "PIMS invoices page with totals above a table of sales and returns, with customer names covered"),
+        area: [265, 195, 1159, 628],
+        title: "Sales and returns",
+        text: "Each invoice tracks what was paid and what is still owed. Customer names are hidden here.",
       },
     ],
   },
@@ -262,7 +273,7 @@ export const caseStudies: readonly Project[] = [
     title: "NextGen Residency: Smart Housing Society",
     result: "Three role-based portals on one MERN backend.",
     category: "Secure full-stack application",
-    description: "Led backend architecture, API security, and deployment for the team-built resident, administrator, and vendor portals.",
+    description: "I led the backend, API security and deployment for our team’s resident, admin and vendor portals.",
     highlights: [
       "Implemented TOTP two-factor authentication, JWT refresh tokens, and role-based portal access.",
       "Added CSRF protection, Helmet security headers, input validation, rate limits, and audit logging.",
@@ -271,9 +282,40 @@ export const caseStudies: readonly Project[] = [
     year: "2025",
     githubUrl: "https://github.com/UsmanPrime/Smart-Housing-Society-Website",
     liveUrl: "https://nextgen-residency.vercel.app/",
-    image: { src: "/projects/nextgen-residency-frontend.jpg", label: "Residency homepage", alt: "NextGen Residency homepage introducing resident services and facilities", width: 1240, height: 696 },
-    flow: ["Authenticate", "Validate portal role", "Authorize API operation", "Record audit event"],
     architecture: "residency",
+    tour: [
+      {
+        image: shot("ng-approve", 1908, 867, "NextGen Residency admin dashboard with one pending resident registration and buttons to approve or reject it"),
+        area: [183, 280, 725, 255],
+        title: "Approval comes first",
+        text: "A new resident registers, then waits until an admin approves or rejects the account.",
+      },
+      {
+        image: shot("ng-resident", 1908, 865, "NextGen Residency resident dashboard with cards for profile, complaints, payments, bookings and announcements"),
+        area: [153, 325, 1600, 540],
+        title: "The resident’s portal",
+        text: "Residents see only their own profile, complaints, payments and bookings.",
+        proof: "3 portals",
+      },
+      {
+        image: shot("ng-complaint", 1906, 865, "NextGen Residency complaints page with a request form beside a list of complaints and their status"),
+        area: [968, 286, 690, 512],
+        title: "Report a problem",
+        text: "Each complaint has a priority and a status, and shows when a vendor has been assigned.",
+      },
+      {
+        image: shot("ng-vendor", 1903, 590, "NextGen Residency vendor dashboard with two repair requests in progress beside a list of services"),
+        area: [151, 150, 785, 422],
+        title: "The vendor’s portal",
+        text: "Vendors get the jobs assigned to them, without the admin tools.",
+      },
+      {
+        image: shot("ng-audit", 1908, 864, "NextGen Residency audit log with date, user and action filters above a table of logins and registrations"),
+        area: [545, 459, 640, 405],
+        title: "Who did what",
+        text: "Logins and registrations are recorded with the user and the time. Admins can filter and export them.",
+      },
+    ],
   },
   {
     id: "scms",

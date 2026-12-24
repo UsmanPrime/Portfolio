@@ -383,25 +383,6 @@
   .tour-captions > div { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .tour-captions b { order: -1; text-align: left; }
 }
-.study-gallery { margin: 1.05rem 0 0; border: 1px solid hsl(var(--border)); border-radius: var(--radius-sm); }
-.study-media { padding: clamp(.35rem, 1.3vw, .9rem); background: hsl(var(--foreground)); border-radius: var(--radius-sm); }
-.study-media-surface { position: relative; border-radius: var(--radius-sm); }
-.study-screenshot { display: block; position: relative; overflow: hidden; background: hsl(var(--secondary)); border-radius: var(--radius-sm); }
-.study-screenshot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; }
-.study-screenshot:focus-visible { outline: 2px solid hsl(var(--brand-lime)); outline-offset: 2px; z-index: 1; }
-.study-expand { display: grid; place-items: center; position: absolute; inset: auto .55rem .55rem auto; width: 2.65rem; height: 2.65rem; color: hsl(var(--foreground)); background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius-sm); }
-.study-gallery-bar { display: flex; align-items: center; padding: .32rem .66rem; min-height: 3rem; color: hsl(var(--muted-foreground)); border-top: 1px solid hsl(var(--border)); font-size: .75rem; }
-.screenshot-viewer button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; color: hsl(var(--primary)); border-radius: var(--radius-sm); }
-.screenshot-viewer header svg { width: 1rem; height: 1rem; }
-.screenshot-viewer { width: min(calc(100% - 1.25rem), 76rem); max-height: 92dvh; max-width: none; position: fixed; margin: auto; border-radius: var(--radius-md); border: 1px solid hsl(var(--border)); color: hsl(var(--foreground)); background: hsl(var(--card)); padding: 0; overflow: hidden; }
-.screenshot-viewer::backdrop { background: hsl(var(--color-shadow) / .78); }
-html:has(.screenshot-viewer[open]) { overflow: hidden; }
-.screenshot-viewer-body { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: 91dvh; }
-.screenshot-viewer header { display: flex; align-items: center; flex-wrap: wrap; gap: .28rem .6rem; padding: .45rem .65rem .45rem .9rem; }
-.screenshot-viewer header strong { margin-right: auto; font-size: .93rem; }
-.screenshot-viewer header a { color: hsl(var(--primary)); display: inline-flex; align-items: center; gap: .24rem; min-height: 2.75rem; font-size: .82rem; }
-.screenshot-viewer-body > div { overflow: auto; background: hsl(var(--secondary)); }
-.screenshot-viewer-body img { width: 100%; display: block; height: auto; }
 .study-description { display: grid; gap: 1rem 1.65rem; margin-top: 1.2rem; }
 .study-description h4, .study-workflow h4 { font-size: .98rem; font-weight: 650; margin-bottom: .38rem; letter-spacing: -.024em; }
 .study-description p, .study-decisions li { color: hsl(var(--muted-foreground)); font-size: .89rem; }
@@ -717,14 +698,13 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
   .contact-field .contact-input { font-size: 1rem; }
   .project-filters { column-gap: .3rem; }
   .project-filters button { padding-inline: .48rem; }
-  .screenshot-viewer header strong { width: 100%; }
 }
 
 /* Interaction states. Pointer feedback is enabled only on devices that can hover. */
 :where(
   .contact-send, .resume-file-actions a, .contact-address button,
   .project-filters button, .motion-control, .nav-menu-toggle,
-  .screenshot-viewer button, .workflow-play,
+  .workflow-play,
   .study-workflow li button, .terminal-shortcuts button, .terminal-input-row button,
   .portfolio-footer a, .architecture-layer button
 ) {
@@ -855,29 +835,8 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
 @media (hover: hover) and (pointer: fine) {
   :is(.about-facts, .project-study):hover { --panel-highlight: 1; }
 }
-.study-screenshot {
-  --screenshot-highlight: 0;
-
-  &:focus-visible, &:is(:active, [data-touch-pressed]) { --screenshot-highlight: 1; }
-  @media (hover: hover) and (pointer: fine) {
-    &:hover { --screenshot-highlight: 1; }
-  }
-
-  & img {
-    transform: scale(calc(1 + var(--screenshot-highlight) * var(--motion-zoom) * var(--motion-enabled)));
-    transition: transform var(--depth-transition);
-  }
-
-  & .study-expand {
-    translate: calc(var(--screenshot-highlight) * var(--motion-nudge) * var(--motion-enabled))
-      calc(var(--screenshot-highlight) * var(--motion-lift) * var(--motion-enabled));
-    box-shadow: 0 0 0 calc(var(--screenshot-highlight) * 1px) hsl(var(--primary));
-    transition: translate var(--control-transition), box-shadow var(--control-transition);
-  }
-}
-
 /* Keep focus feedback available even when hover or movement is disabled. */
-:is(.record-link, .project-links a, .cert-evidence, .contact-links a, .contact-address a, .screenshot-viewer header a) {
+:is(.record-link, .project-links a, .cert-evidence, .contact-links a, .contact-address a) {
   --text-highlight: 0;
   position: relative;
   text-decoration-color: transparent;
@@ -952,7 +911,7 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
       animation: arrive var(--depth-transition);
     }
     & .file-slab { animation: slab-in 620ms var(--motion-ease) calc(var(--i) * 36ms) backwards; }
-    & :is(.project-study, .screenshot-viewer[open], #mobile-navigation:not([hidden])) {
+    & :is(.project-study, #mobile-navigation:not([hidden])) {
       animation: evidence-in var(--control-transition);
     }
   }

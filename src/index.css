@@ -95,7 +95,6 @@
     --motion-press: 1px;
     --motion-nudge: 3px;
     --motion-rise: 8px;
-    --motion-zoom: .02;
     --motion-glow: .16;
     --motion-enabled: 1;
     --control-transition: var(--motion-duration) var(--motion-ease);
