@@ -1,107 +1,21 @@
 import { ArrowRight } from "lucide-react";
-import SkillGraph from "./SkillGraph";
 
 const skillGroups = [
   {
-    title: "Security Operations",
-    domain: "security" as const,
-    skills: [
-      { name: "SOC Operations" },
-      { name: "Alert Triage" },
-      { name: "Incident Response" },
-      { name: "DFIR" },
-      { name: "Threat Hunting" },
-      { name: "IOC Analysis" },
-      { name: "Splunk" },
-      { name: "Wazuh" },
-      { name: "Elastic Stack (ELK)" },
-      { name: "Wireshark" },
-      { name: "Volatility 3" },
-      { name: "MITRE ATT&CK" },
-      { name: "n8n (SOAR)" },
-      { name: "CDB Threat-Intel Lists" },
-    ],
+    title: "Detection and SOC",
+    skills: ["Wazuh", "Splunk", "Elastic", "Sysmon", "YARA", "MITRE ATT&CK"],
   },
   {
-    title: "Application Security",
-    domain: "security" as const,
-    skills: [
-      { name: "RBAC" },
-      { name: "Data Loss Prevention" },
-      { name: "Cryptographic Audit Trails" },
-      { name: "Row Level Security (RLS)" },
-      { name: "Input Validation (Zod)" },
-      { name: "SQLi/XSS Prevention" },
-      { name: "JWT Session Hardening" },
-      { name: "CSP / HSTS" },
-      { name: "Rate Limiting" },
-      { name: "IAM / Secrets Management" },
-      { name: "gosec (SAST)" },
-    ],
+    title: "Forensics and response",
+    skills: ["Volatility 3", "Wireshark", "Incident response", "IOC enrichment"],
   },
   {
-    title: "Full-Stack Development",
-    domain: "dev" as const,
-    skills: [
-      { name: "React" },
-      { name: "FastAPI" },
-      { name: "Django" },
-      { name: "PostgreSQL" },
-      { name: "SQL Server" },
-      { name: "Node.js" },
-      { name: "Express.js" },
-      { name: "MongoDB" },
-      { name: "REST APIs" },
-      { name: "Tailwind CSS" },
-      { name: "Helmet.js" },
-      { name: "JWT Authentication" },
-      { name: "Next.js" },
-      { name: "Vercel" },
-    ],
+    title: "Secure development",
+    skills: ["Python", "Go", "TypeScript", "React", "FastAPI", "PostgreSQL", "Row Level Security", "JWT and access control"],
   },
   {
-    title: "Systems & Languages",
-    domain: "dev" as const,
-    skills: [
-      { name: "Python" },
-      { name: "Go (Golang)" },
-      { name: "C++" },
-      { name: "x86 Assembly (MASM32)" },
-      { name: "JavaScript" },
-      { name: "TypeScript" },
-      { name: "Bash" },
-      { name: "PowerShell" },
-    ],
-  },
-  {
-    title: "Network & Infrastructure",
-    domain: "security" as const,
-    skills: [
-      { name: "TCP/IP" },
-      { name: "DNSSEC / RPZ" },
-      { name: "OSPF" },
-      { name: "EIGRP" },
-      { name: "RIPv2" },
-      { name: "NAT" },
-      { name: "Extended ACLs" },
-      { name: "Cisco Packet Tracer" },
-      { name: "Docker" },
-      { name: "Linux" },
-    ],
-  },
-  {
-    title: "Software Engineering",
-    domain: "dev" as const,
-    skills: [
-      { name: "OOP" },
-      { name: "Data Structures & Algorithms" },
-      { name: "SOLID Principles" },
-      { name: "Design Patterns" },
-      { name: "Git" },
-      { name: "GitHub Actions" },
-      { name: "CMake" },
-      { name: "Agile" },
-    ],
+    title: "Infrastructure",
+    skills: ["Linux", "Windows", "Docker", "pfSense", "n8n", "GitHub Actions"],
   },
 ];
 
@@ -124,16 +38,16 @@ export default function Skills() {
               {skillGroups.map(group => {
                 const id = `skills-${group.title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
                 return (
-                  <section key={group.title} aria-labelledby={id} className="skills-row" tabIndex={-1}>
+                  <section key={group.title} aria-labelledby={id} className="skills-row">
                     <h3 id={id}>{group.title}</h3>
                     <ul aria-label={`${group.title} skills`}>
-                      {group.skills.map((skill, index) => <li key={skill.name} className="skills-tag">{skill.name}{index < group.skills.length - 1 && <span aria-hidden="true">,</span>}</li>)}
+                      {group.skills.map((skill, index) => <li key={skill} className="skills-tag">{skill}{index < group.skills.length - 1 && <span aria-hidden="true">,</span>}</li>)}
                     </ul>
                   </section>
                 );
               })}
             </div>
-          <aside className="skills-proof theme-dark" aria-labelledby="skills-proof-heading">
+            <aside className="skills-proof theme-dark" aria-labelledby="skills-proof-heading">
               <h3 id="skills-proof-heading">Applied in projects</h3>
               {evidence.map(example => (
                 <a key={example.href} href={example.href} className="skill-example">
@@ -148,10 +62,6 @@ export default function Skills() {
               ))}
             </aside>
           </div>
-          <details className="skills-map disclosure">
-            <summary>Explore the skill map</summary>
-            <SkillGraph groups={skillGroups} />
-          </details>
         </div>
       </div>
     </section>

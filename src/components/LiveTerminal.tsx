@@ -5,7 +5,7 @@ const commands: Record<string, string | (() => string)> = {
   help: () => `Available commands: ${Object.keys(commands).join(", ")}, clear. Use ↑ and ↓ for command history.`,
   whoami:
     "Usman Ibrahim. BS Cyber Security, FAST NUCES Islamabad ’28. Focus: Security Engineering, SOC/DFIR, and Detection Engineering.",
-  skills: () => Array.from(document.querySelectorAll('#skills .skills-tag'), item => item.textContent).join(', '),
+  skills: () => Array.from(document.querySelectorAll('#skills .skills-tag'), item => item.firstChild?.textContent).join(', '),
   certifications: () => Array.from(document.querySelectorAll('#certifications .cert-row'), row => {
     const name = row.querySelector('.cert-name')?.textContent?.trim();
     const status = row.getAttribute('data-status') === 'in-progress' ? 'in progress' : 'completed';

@@ -371,7 +371,6 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
 .skill-example p { margin-top: .25rem; }
 .skill-example .skill-example-project { color: hsl(var(--primary)); margin-top: .25rem; font-weight: 650; }
 .skill-example svg { width: 1rem; height: 1rem; color: hsl(var(--primary)); flex: none; }
-.skills-map { margin-top: .8rem; border-bottom: 1px solid hsl(var(--border)); }
 
 /* Evidence and downloadable documents */
 .credential-proof { display: flex; align-items: baseline; gap: .4rem; }
@@ -397,7 +396,7 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
 
 /* Interactive diagrams and investigation lab */
 .architecture-diagram { padding: .8rem; }
-.architecture-diagram figcaption, .skill-graph figcaption strong { font-size: .95rem; color: hsl(var(--foreground)); font-weight: 650; }
+.architecture-diagram figcaption { font-size: .95rem; color: hsl(var(--foreground)); font-weight: 650; }
 .architecture-instructions, .architecture-caption, .layer-detail { font-size: .77rem; color: hsl(var(--muted-foreground)); }
 .architecture-instructions { margin-bottom: .65rem; }
 .architecture-caption { margin-top: .65rem; }
@@ -415,17 +414,6 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
 .architecture-flow .flow-packet { opacity: 0; transform-box: view-box; }
 .architecture-portals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .28rem; }
 .layer-detail { padding: 0 .6rem .6rem; }
-.skill-graph { padding: .6rem 0; }
-.skill-graph figcaption span { display: block; font-size: .82rem; color: hsl(var(--muted-foreground)); }
-.skill-graph svg { width: 100%; max-width: 40rem; height: auto; margin-inline: auto; }
-.skill-graph line { stroke: hsl(var(--primary) / .35); }
-.skill-graph .skill-domain-link { stroke-dasharray: 3 6; }
-.skill-satellite { fill: hsl(var(--primary) / .66); }
-.skill-cluster-target { fill: hsl(var(--secondary)); stroke: hsl(var(--primary) / .65); }
-.skill-cluster-halo { fill: none; stroke: hsl(var(--primary) / .35); stroke-dasharray: 5 5; }
-.skill-cluster-hitarea { fill: transparent; }
-.skill-graph text { fill: hsl(var(--foreground)); font-size: .75rem; }
-
 .lab-layout { display: grid; align-items: start; gap: 1.15rem 2rem; }
 .lab-layout > header { min-width: 0; }
 .lab-terminal { grid-column: 1 / -1; border-top: 1px solid hsl(var(--border)); }
@@ -791,16 +779,8 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
   border-radius: var(--radius-sm);
   transition: box-shadow var(--control-transition), color var(--control-transition);
 }
-.skills-row:focus-visible .skills-tag {
-  color: hsl(var(--primary));
-  box-shadow: 0 0 0 .14rem hsl(var(--primary) / .09), inset 0 0 0 20px hsl(var(--primary) / .09);
-}
 @media (hover: hover) and (pointer: fine) {
   .skills-tag:hover { color: hsl(var(--primary)); box-shadow: 0 0 0 .14rem hsl(var(--primary) / .09), inset 0 0 0 20px hsl(var(--primary) / .09); }
-}
-.skill-graph a:focus-visible .skill-cluster-target { fill: hsl(var(--primary) / .17); stroke: hsl(var(--primary)); }
-@media (hover: hover) and (pointer: fine) {
-  .skill-graph a:hover .skill-cluster-target { fill: hsl(var(--primary) / .17); stroke: hsl(var(--primary)); }
 }
 .contact-field label { transition: color var(--control-transition); }
 .contact-field:focus-within label { color: hsl(var(--primary)); }
