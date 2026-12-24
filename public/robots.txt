@@ -1,67 +1,29 @@
-# =========================================
-# ALLOW SEARCH ENGINES & AI SEARCH AGENTS
-# Crawling permission does not guarantee indexing or search visibility.
-# =========================================
+# Search engines and answer engines
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
-# Allow OpenAI Search (SearchGPT) & ChatGPT Web Browsing
 User-agent: OAI-SearchBot
-Allow: /
 User-agent: ChatGPT-User
-Allow: /
-
-# Allow Perplexity AI Search
 User-agent: PerplexityBot
 Allow: /
 
-# Allow Social Media Previews
+# Link previews
 User-agent: Twitterbot
-Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-# =========================================
-# BLOCK AI MODEL TRAINING CRAWLERS
-# Requests opt-out from these crawlers; compliance depends on the operator.
-# =========================================
-
-# Block OpenAI Training Crawler
+# Dataset crawlers are asked to stay out
 User-agent: GPTBot
-Disallow: /
-
-# Block Google's AI Training Crawler (Gemini)
 User-agent: Google-Extended
-Disallow: /
-
-# Block Anthropic Training
 User-agent: Anthropic-ai
-Disallow: /
 User-agent: ClaudeBot
-Disallow: /
-
-# Block Common Crawl (Massive open dataset used by many AIs)
 User-agent: CCBot
-Disallow: /
-
-# Block Facebook/Meta AI Training
 User-agent: FacebookBot
-Disallow: /
-
-# Block Cohere Training
 User-agent: cohere-ai
-Disallow: /
-
-# Block Omgili (Training/Scraping bot)
 User-agent: Omgilibot
-Disallow: /
 User-agent: Omgili
 Disallow: /
 
-# Default fallback
+# Everyone else
 User-agent: *
 Allow: /
 

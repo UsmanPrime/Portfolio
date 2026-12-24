@@ -1,12 +1,12 @@
 # Usman Ibrahim | SOC and Detection Engineering
 
-Cyber security student in Islamabad working in SOC operations and detection engineering. Try a live detector, and see work in Wazuh, Elastic, Go and Python.
+My portfolio site. Try to get a file past a live detector, defend a simulated network, and take guided tours of the security tools and apps I've built.
 
-[Explore the portfolio](https://usmanprime-portfolio.vercel.app/) · [GitHub](https://github.com/UsmanPrime) · [LinkedIn](https://www.linkedin.com/in/usman-ibrahim-992253276/) · [Email](mailto:i242038@isb.nu.edu.pk)
+**[Open the site](https://usmanprime-portfolio.vercel.app/)** · [Resume (PDF)](https://usmanprime-portfolio.vercel.app/Usman_Ibrahim.pdf) · [LinkedIn](https://www.linkedin.com/in/usman-ibrahim-992253276/) · [Email](mailto:i242038@isb.nu.edu.pk)
 
 [![Portfolio homepage with Usman Ibrahim's portrait in front of red file slabs, above a live file detector that has blocked a renamed file](docs/portfolio-ui.webp)](https://usmanprime-portfolio.vercel.app/)
 
-## About
+## About me
 
 I'm a cyber security student at FAST NUCES Islamabad. In my internships I've deployed Wazuh and Elastic, written XML and YARA detection rules, triaged 30+ alerts a day and investigated a Lumma Stealer packet capture.
 
@@ -20,20 +20,19 @@ Next, I want to learn to secure the cloud systems these applications run on.
 - **Education:** BS Cyber Security, Class of 2028
 - **Based in:** Islamabad, Pakistan
 
-## Résumés
+There is also a [software development resume](https://usmanprime-portfolio.vercel.app/Usman_Ibrahim_Software_Development.pdf).
 
-Both PDFs are one page, with selectable text, standard section headings, and clickable links to project evidence.
+## What you can do on the site
 
-| Résumé | Focus | PDF |
-| --- | --- | --- |
-| **Cybersecurity** | Security research, SOC operations, detection engineering, incident response, digital forensics, and application security | [View PDF](https://usmanprime-portfolio.vercel.app/Usman_Ibrahim.pdf) · [Repository copy](public/Usman_Ibrahim.pdf) |
-| **Software development** | Go microservices, event pipelines, REST APIs, relational database design, and secure full-stack development | [View PDF](https://usmanprime-portfolio.vercel.app/Usman_Ibrahim_Software_Development.pdf) · [Repository copy](public/Usman_Ibrahim_Software_Development.pdf) |
+| Section | What happens |
+| --- | --- |
+| [Live detector](https://usmanprime-portfolio.vercel.app/#home) | Rename a protected file, add a line or hide half of it, and see if it still gets caught. It runs two real matching checks from RootSentinel in your browser. |
+| [Network lab](https://usmanprime-portfolio.vercel.app/#lab) | Pick an attack and two defences, launch it, and cut off machines before the attacker reaches the domain controller. |
+| [Project tours](https://usmanprime-portfolio.vercel.app/#projects) | Step through real screens of each main project, with a zoom to the part that matters. Other people's names are covered. |
+| [Experience](https://usmanprime-portfolio.vercel.app/#experience) | A timeline of my roles. Select one to see what I did. |
+| [Skills](https://usmanprime-portfolio.vercel.app/#skills) | Select a skill to see which internships and projects I used it in. |
 
-## Projects
-
-Real screens from the things I built. Take the tour, or drag any screen to look around.
-
-Each main project has a guided tour of its real screens. Names of other people are covered.
+## Main projects
 
 | Project | Result and my part |
 | --- | --- |
@@ -46,22 +45,35 @@ Each main project has a guided tour of its real screens. Names of other people a
 | [Routecast](https://usmanprime-portfolio.vercel.app/#routecast) | Compares truck routes using the weather on arrival. I built the route planner: a Django API that joins truck routes with hourly forecasts, and the React and MapLibre map. |
 | [Dizzy Walk](https://usmanprime-portfolio.vercel.app/#dizzy-walk) | A maze game written in assembly language. I helped build it: 2,700+ lines of MASM32 with a real-time loop, collisions, file saving and graphics. |
 
-The [project index](https://usmanprime-portfolio.vercel.app/#projects) lists all 16 projects with engineering decisions, and source or demo links where available. In the [network lab](https://usmanprime-portfolio.vercel.app/#lab), visitors choose an attack and two defences, watch it spread through a simulated 3D network, and isolate machines to stop it.
+The site lists [all 16 projects](https://usmanprime-portfolio.vercel.app/#projects).
 
-## How the portfolio works
+## How it's built
 
-- **Rendering.** React and TypeScript power the interface. A Vite build produces prerendered homepage HTML, then React hydrates it for filtering, navigation, and interactive demos. [Prerender script](scripts/prerender.mjs)
-- **Project evidence.** Projects have stable URL fragments and browser-history support. Each tour stacks its screens in 3D with CSS, and a camera zooms to the part each step describes. Visitors can drag the zoomed screen, see it in full, step with the keyboard or press play. Only the open project's images load, and with motion off each step shows its zoomed area directly. [Case study data](src/data/caseStudies.ts) · [Tour](src/components/ProjectTour.tsx) · [Project interface](src/components/Projects.tsx)
-- **Experience timeline.** Each role is a native disclosure row with a bar for its dates, so it works from the keyboard and before scripts load.
-- **Skills with evidence.** Selecting a skill lists the internships and projects where it was used, with a link to each one.
-- **Network lab.** Visitors pick one of two simulated attacks and two of five defences, then watch the attack move through a 3D network and isolate machines by clicking them or using the keyboard. The simulation has no rendering code: it takes time steps and emits events that drive the Three.js scene, the log and the result. Three.js loads when the lab is near the screen, and the loop stops when it is off screen. Without WebGL the machines appear as a labelled grid with the same controls. [Scenario](src/data/labScenario.ts) · [Simulation](src/lib/labSimulation.ts) · [Scene](src/lib/labScene.ts) · [Interface](src/components/NetworkLab.tsx)
-- **Detector demo.** The first screen runs two RootSentinel checks on a synthetic file in the browser: fixed SHA-256 blocks and content-defined chunks. The slabs, verdict and editor share one scan result. [Matching rules](src/lib/dlpScan.ts) · [Sample files](src/data/dlpSamples.ts) · [Editor](src/components/DlpEditor.tsx)
-- **Navigation and portrait.** The navbar is transparent over the hero and switches to cream below it. Section jumps share an offset based on the navbar height. The original portrait uses responsive WebP sources and a matching image preload. [Navigation](src/components/Navbar.tsx) · [Hero](src/components/Hero.tsx)
-- **Contact.** The form pairs inline validation with a live delivery status and keeps drafts when requests fail. A Vercel function validates submissions, applies per-instance rate limiting, and sends mail through Resend. [Contact interface](src/components/Contact.tsx) · [Contact handler](api/contact.ts)
-- **Sharing.** Open Graph and Twitter metadata use a 1200 × 630 image with the portfolio headline and portrait. [Share image](public/share/portfolio.jpg) · [Metadata](index.html)
+React, TypeScript, Tailwind CSS and Three.js, built with Vite and hosted on Vercel.
 
-## Interaction and accessibility
+- **Fast first load.** The homepage is prerendered to HTML. Three.js loads only when the network lab is close to the screen, and only the open project's images load. ([prerender](scripts/prerender.mjs))
+- **Real detection logic.** The detector compares SHA-256 blocks and content-defined chunks, so text that moves inside a file still matches. ([matching](src/lib/dlpScan.ts))
+- **A simulation separate from its graphics.** The lab's rules take time steps and emit events, which drive the 3D scene, the log and the result. Without WebGL the machines appear as a labelled grid with the same controls. ([simulation](src/lib/labSimulation.ts), [scene](src/lib/labScene.ts))
+- **Accessible.** Everything works from the keyboard, and motion can be turned off on the page or through the system setting.
+- **Secure.** The site sends a Content Security Policy, HSTS and other security headers. The contact form is checked on the server and rate limited. ([headers](vercel.json), [contact handler](api/contact.ts))
 
-The portfolio uses the same feedback for pointer hover and visible keyboard focus. Touch devices get a brief press state. Section content fades in once as it enters the viewport, and both the Motion toggle and the system reduced-motion preference suppress movement while preserving visual feedback. [Interaction styles](src/cyber.css) · [Section reveals](src/hooks/useSectionEntrances.ts) · [Touch feedback](src/hooks/useTouchPress.ts)
+## Run it locally
 
-The shared `--motion-*` tokens set the timing, easing, lift, zoom, and glow. Feedback defaults to 220 ms, slower effects to 280 ms, and presses to 180 ms. [Motion tokens](src/index.css)
+You need Node.js 24.
+
+```bash
+git clone https://github.com/UsmanPrime/Portfolio.git
+cd Portfolio
+npm ci
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds the site and prerenders the homepage |
+| `npm run preview` | Serves the finished build |
+| `npm run typecheck` | Checks the types |
+| `npm run lint` | Checks the code style |
+| `npm run check:design` | Checks that colours, corners and spacing use the shared values |
+
+The contact form needs Vercel's server, so it doesn't send from a local copy.

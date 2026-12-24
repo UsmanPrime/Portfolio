@@ -77,14 +77,11 @@
     --radius-md: 1rem;
     --width-wide: 81rem;
     --width-standard: 75rem;
-    --width-reading: 45rem;
     --gutter: clamp(1rem, 4vw, 3rem);
     --column-gap: clamp(1.5rem, 4vw, 3rem);
     --nav-height: 4.5rem;
     --space-dense: clamp(2.5rem, 5vw, 4rem);
     --space-standard: clamp(3.5rem, 7vw, 6.5rem);
-    --space-narrative: clamp(4.5rem, 8vw, 7rem);
-    --measure-copy: 64ch;
     /* Shared interaction and reveal settings. */
     --motion-duration: 220ms;
     --motion-duration-slow: 280ms;
@@ -122,11 +119,8 @@
 @layer components {
   .layout-container { width: 100%; max-width: min(var(--width-wide), calc(var(--width-standard) + var(--gutter) * 2)); margin-inline: auto; padding-inline: var(--gutter); }
   .content-standard { width: 100%; max-width: var(--width-standard); margin-inline: auto; }
-  .content-reading { width: 100%; max-width: var(--width-reading); margin-inline: auto; }
   .section-dense { padding-block: var(--space-dense); }
   .section-standard { padding-block: var(--space-standard); }
-  .section-tint { background: hsl(var(--secondary) / .54); border-block: 1px solid hsl(var(--border) / .6); }
-  .section-heading { margin-bottom: clamp(1.25rem, 3vw, 2.4rem); }
   .section-title { font-weight: 600; font-size: clamp(2.125rem, 3.6vw, 3rem); line-height: 1; }
   .section-subtitle { color: hsl(var(--muted-foreground)); margin-top: .85rem; max-width: 58ch; }
   .panel-static { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius-md); }

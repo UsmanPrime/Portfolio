@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import DlpEditor from "@/components/DlpEditor";
 import FileSlabs from "@/components/FileSlabs";
 import { dlpPresets } from "@/data/dlpSamples";
@@ -53,8 +54,8 @@ export default function Hero() {
               <a href="/Usman_Ibrahim.pdf">Resume (PDF)</a>
             </div>
             <div className="hero-profiles">
-              <a href="https://github.com/UsmanPrime" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="https://www.linkedin.com/in/usman-ibrahim-992253276/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/UsmanPrime" target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" /> GitHub <ArrowUpRight aria-hidden="true" /></a>
+              <a href="https://www.linkedin.com/in/usman-ibrahim-992253276/" target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" /> LinkedIn <ArrowUpRight aria-hidden="true" /></a>
             </div>
           </div>
         </div>

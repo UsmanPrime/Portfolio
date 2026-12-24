@@ -22,7 +22,7 @@ for (const path of files) {
 }
 const tokens = readFileSync('src/index.css', 'utf8');
 assert.equal((tokens.match(/--radius-(?:sm|md):/g) || []).length, 2);
-assert.equal((tokens.match(/--width-(?:wide|standard|reading):/g) || []).length, 3);
-assert.equal((tokens.match(/--space-(?:dense|standard|narrative):/g) || []).length, 3);
+assert.equal((tokens.match(/--width-(?:wide|standard):/g) || []).length, 2);
+assert.equal((tokens.match(/--space-(?:dense|standard):/g) || []).length, 2);
 assert.equal(failures.length, 0, failures.join('\n'));
 console.log(`Design-system checks passed across ${files.length} source files.`);
