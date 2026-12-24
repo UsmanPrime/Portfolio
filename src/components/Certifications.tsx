@@ -127,7 +127,7 @@ const Certifications = () => {
                       {inProgress && <span className="cert-status"><Clock aria-hidden="true" /> In progress</span>}
                       {url && (
                         <a className="cert-evidence" href={url} target="_blank" rel="noopener noreferrer" aria-label={`View certificate: ${cert.name}`}>
-                          View certificate
+                          View<span>certificate</span>
                           {cert.pdfPath ? <FileText aria-hidden="true" /> : <ExternalLink aria-hidden="true" />}
                         </a>
                       )}

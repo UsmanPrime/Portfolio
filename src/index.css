@@ -111,9 +111,10 @@
   h1, h2, h3, h4 {
     font-family: "Space Grotesk", "Space Fallback", system-ui, sans-serif;
     line-height: 1.12;
-    letter-spacing: -.045em;
+    letter-spacing: -.03em;
     text-wrap: balance;
   }
+  h3, h4 { letter-spacing: -.015em; }
   code, .font-mono { font-family: "JetBrains Mono", "Mono Fallback", monospace; }
   ::selection { background: hsl(var(--primary) / .24); color: hsl(var(--foreground)); }
 }

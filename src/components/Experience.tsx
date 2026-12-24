@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { netraLinkPeriod, netraLinkTitle } from "@/data/profile";
 
 type Track = "security" | "other";
@@ -146,7 +146,7 @@ const achievements = [
   },
   {
     title: "Star of CyberFest '25",
-    mark: "Star",
+    mark: <Star aria-hidden="true" />,
     detail: "Individual recognition",
     description: "Recognized for performance and team coordination.",
   },

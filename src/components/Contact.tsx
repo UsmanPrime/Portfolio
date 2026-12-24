@@ -30,7 +30,7 @@ function validate(draft: ContactDraft) {
   const errors: FieldErrors = {};
   for (const { name, label, min, max } of fields) {
     const value = draft[name].trim();
-    if (!value) errors[name] = "Enter your " + label.toLowerCase() + ".";
+    if (!value) errors[name] = (name === "subject" ? "Enter a " : "Enter your ") + label.toLowerCase() + ".";
     else if (name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) errors[name] = "Enter a valid email address.";
     else if (value.length < min) errors[name] = label + " must be at least " + min + " characters.";
     else if (value.length > max) errors[name] = label + " must be " + max + " characters or fewer.";
@@ -221,7 +221,7 @@ const Contact = () => {
               <div className="contact-field-pair">{fields.slice(0, 2).map(renderField)}</div>
               {fields.slice(2).map(renderField)}
               <button type="submit" className="contact-send panel-interactive inline-flex w-full items-center justify-center gap-2 rounded-sm bg-primary text-primary-foreground text-sm font-medium h-11 disabled:opacity-50" disabled={isSubmitting}>
-                {isSubmitting ? <><LoaderCircle className="contact-spinner" aria-hidden="true" /> Sending…</> : <><Send aria-hidden="true" /> Send Message</>}
+                {isSubmitting ? <><LoaderCircle className="contact-spinner" aria-hidden="true" /> Sending…</> : <><Send aria-hidden="true" /> Send message</>}
               </button>
             </form>
             <p ref={feedbackRegion} className="contact-feedback" data-kind={feedback?.kind} role="status" aria-atomic="true" tabIndex={-1}>
