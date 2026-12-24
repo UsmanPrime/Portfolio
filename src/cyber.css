@@ -400,23 +400,44 @@
 .study-workflow button[aria-current="step"] .workflow-number { background: hsl(var(--work-highlight)); }
 .study-decisions { border-top: 1px solid hsl(var(--border)); }
 .study-description + .study-decisions { margin-top: .85rem; }
-.study-decisions ul, .experience-evidence ul { list-style: disc; padding: 0 0 .8rem 1.1rem; }
-.study-decisions li + li, .experience-evidence li + li { margin-top: .28rem; }
+.study-decisions ul { list-style: disc; padding: 0 0 .8rem 1.1rem; }
+.study-decisions li + li { margin-top: .28rem; }
 
 /* Experience and applied skills */
 .experience-section, .resume-section { border-bottom: 1px solid hsl(var(--border)); }
-.experience-record, .credential-ledger, .resume-files { border-top: 1px solid hsl(var(--border)); }
-.experience-entry { display: grid; gap: .45rem 1.4rem; padding: 1.15rem 0;border-bottom: 1px solid hsl(var(--border)); }
-.experience-group > h3 { padding-top: 1.35rem; font-size: 1rem; font-weight: 650; letter-spacing: -.02em; color: hsl(var(--muted-foreground)); }
-.experience-identity :is(strong, span) { display: block; }
-.experience-identity strong { font-weight: 650; font-size: .87rem; color: hsl(var(--primary)); }
-.experience-identity span { font-size: .75rem; color: hsl(var(--muted-foreground)); }
-.experience-work h4 { font-size: clamp(1.15rem, 2vw, 1.58rem); font-weight: 650; }
-.experience-work p, .experience-evidence li { font-size: .89rem; color: hsl(var(--muted-foreground)); margin-top: .37rem; }
-.experience-work .experience-highlight { color: hsl(var(--foreground)); }
-.experience-evidence > summary { max-width: 9rem; min-height: 44px; font-size: .82rem; }
-
-.competition-record { padding-top: 1.6rem; }
+.credential-ledger, .resume-files { border-top: 1px solid hsl(var(--border)); }
+.timeline { --bar: var(--primary); margin-top: 2.25rem; }
+.timeline-axis, .timeline-role > summary, .timeline-detail { display: grid; column-gap: var(--column-gap); }
+.timeline-axis { padding-bottom: .5rem; font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+.timeline-axis p i { display: inline-block; width: .75rem; height: .75rem; margin-right: .375rem; vertical-align: -.0625rem; background: hsl(var(--bar)); border-radius: 50%; }
+.timeline-axis p i + i, .timeline-axis p i:last-of-type { margin-left: .75rem; }
+.timeline [data-track="other"] { --bar: var(--slab-side); }
+.timeline-axis div { position: relative; display: none; justify-content: space-between; }
+.timeline-axis span[style] { position: absolute; translate: -50%; }
+.timeline-role { border-top: 1px solid hsl(var(--border)); scroll-margin-top: 1rem; }
+.timeline-role:last-child { border-bottom: 1px solid hsl(var(--border)); }
+.timeline-role > summary { position: relative; row-gap: .125rem; padding: .875rem 0; cursor: pointer; list-style: none; transition: background-color var(--control-transition); }
+.timeline-role > summary::-webkit-details-marker { display: none; }
+.timeline-role h3 { font-size: 1.1875rem; font-weight: 600; letter-spacing: -.025em; padding-right: 2rem; }
+.timeline-meta { font-size: .875rem; color: hsl(var(--muted-foreground)); }
+.timeline-meta b { font-weight: 600; margin-right: .375rem; color: hsl(var(--primary)); }
+.timeline-meta span { display: inline-block; }
+.timeline-lane { position: relative; height: 1rem; margin-top: .5rem; }
+.timeline-lane::before { content: ""; position: absolute; inset: calc(50% - .5px) 0 auto; height: 1px; background: hsl(var(--border)); }
+.timeline-lane i { position: absolute; inset-block: 0; width: 1px; background: hsl(var(--border)); }
+.timeline-lane span { position: absolute; inset-block: 0; border-radius: var(--radius-sm); background: hsl(var(--bar)); transform-origin: left; }
+/* A plus that turns into a minus when the role is open. */
+.timeline-role > summary::after, .timeline-role > summary::before { content: ""; position: absolute; top: 1.5rem; right: .25rem; width: .75rem; height: 2px; background: hsl(var(--primary)); transition: rotate var(--control-transition); }
+.timeline-role:not([open]) > summary::after { rotate: 90deg; }
+.timeline-detail { row-gap: .5rem; padding: .25rem 0 1.5rem; }
+.timeline-detail ul { list-style: disc; padding-left: 1.125rem; max-width: 68ch; }
+.timeline-detail li { font-size: .9375rem; line-height: 1.6; color: hsl(var(--foreground)); }
+.timeline-detail li + li { margin-top: .375rem; }
+.timeline-detail .record-link { align-self: start; justify-self: start; min-height: 44px; font-size: .875rem; }
+@media (hover: hover) and (pointer: fine) {
+  .timeline-role > summary:hover { background-color: hsl(var(--secondary)); }
+}
+.competition-record { padding-top: 2.5rem; }
 .competition-record > h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: .8rem; }
 .competition-results { display: grid; gap: 1rem; }
 .competition-results article { border-top: 1px solid hsl(var(--border)); padding-top: .65rem; }
@@ -426,9 +447,11 @@
 .skills-section { background: hsl(var(--secondary) / .55); border-bottom: 1px solid hsl(var(--border)); }
 .skills-reference { display: grid; gap: 1.25rem clamp(1rem, 4vw, 3rem); }
 .skills-matrix { border-top: 1px solid hsl(var(--border)); }
-.skills-row { display: grid; gap: .4rem .75rem; border-bottom: 1px solid hsl(var(--border)); padding: .8rem 0; }
-.skills-row h3 { font-size: .94rem; font-weight: 650; }
-.skills-row ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: .03rem .34rem; color: hsl(var(--muted-foreground)); font-size: .81rem; line-height: 1.6; }
+.skills-row { display: grid; gap: .625rem .75rem; border-bottom: 1px solid hsl(var(--border)); padding: 1rem 0; }
+.skills-row h3 { font-size: 1rem; font-weight: 600; letter-spacing: -.02em; }
+.skills-row ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.skills-tag { min-height: 44px; padding: .5rem .75rem; border: 1px solid hsl(var(--control-border)); border-radius: var(--radius-sm); background: hsl(var(--card)); font-size: .9375rem; line-height: 1.4; }
+.skills-tag[aria-pressed="true"] { border-color: hsl(var(--foreground)); background: hsl(var(--foreground)); color: hsl(var(--primary-foreground)); }
 .skills-proof {
   align-self: start;
   color: hsl(var(--foreground));
@@ -438,14 +461,13 @@
   background: hsl(var(--background));
   box-shadow: var(--surface-shadow);
 }
-.skills-proof h3 { padding-block: .8rem .5rem; font-size: 1.16rem; font-weight: 650; }
-.skill-example { display: flex; justify-content: space-between; gap: .6rem; border-bottom: 1px solid hsl(var(--border)); padding: .75rem 0; }
-.skill-example strong, .skill-example span { display: block; }
-.skill-example strong { font-size: .92rem; }
-.skill-example span, .skill-example p { font-size: .78rem; color: hsl(var(--muted-foreground)); }
-.skill-example p { margin-top: .25rem; }
-.skill-example .skill-example-project { color: hsl(var(--primary)); margin-top: .25rem; font-weight: 650; }
-.skill-example svg { width: 1rem; height: 1rem; color: hsl(var(--primary)); flex: none; }
+.skills-proof h3 { font-size: 1.625rem; font-weight: 500; letter-spacing: -.03em; }
+.skills-proof > p { margin: .25rem 0 .75rem; font-size: .9375rem; color: hsl(var(--muted-foreground)); }
+.skill-example { display: flex; justify-content: space-between; gap: .75rem; border-top: 1px solid hsl(var(--border)); padding: .875rem 0; }
+.skill-example strong { margin-right: .5rem; font-size: 1rem; font-weight: 600; }
+.skill-example span { font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+.skill-example p { margin-top: .125rem; font-size: .9375rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+.skill-example svg { width: 1.125rem; height: 1.125rem; margin-top: .25rem; color: hsl(var(--primary)); flex: none; }
 
 /* Evidence and downloadable documents */
 .credential-proof { display: flex; align-items: baseline; gap: .4rem; }
@@ -665,7 +687,7 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
 .portfolio-footer a { color: hsl(var(--primary)); }
 
 @media (min-width: 640px) {
-  .study-description, .experience-entry, .skills-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+  .study-description, .skills-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
   .study-description { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .competition-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -677,6 +699,14 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
   .project-index { position: sticky; top: 5.45rem; max-height: calc(100dvh - 6.45rem); overflow: auto; }
   .record-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--column-gap); }
   .record-intro { position: sticky; top: calc(var(--nav-height) + 1.65rem); }
+  .timeline-axis, .timeline-role > summary, .timeline-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .timeline-axis div { display: flex; }
+  .timeline-axis div, .timeline-lane { margin-right: 2.5rem; }
+  .timeline-lane { grid-area: 1 / 2 / span 2; align-self: center; margin-top: 0; }
+  .timeline-role h3 { padding-right: 0; }
+  .timeline-role > summary::after, .timeline-role > summary::before { top: calc(50% - 1px); }
+  .timeline-detail ul { grid-area: 1 / 2; }
+  .skills-proof { position: sticky; top: calc(var(--nav-height) + 1.5rem); }
   .skills-reference { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--column-gap); }
   .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--column-gap); }
 }
@@ -685,6 +715,10 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
   .resume-file-actions { grid-column: 3; }
 }
 @media (max-width: 849px) {
+  /* The skill details sit under the group they belong to. */
+  .skills-reference { display: flex; flex-direction: column; gap: 0; }
+  .skills-matrix { display: contents; }
+  .skills-proof { align-self: stretch; margin-block: 1rem; }
   .project-index { display: none; }
   .project-picker { display: grid; gap: .35rem; }
   .project-picker label { color: hsl(var(--muted-foreground)); font-size: .78rem; font-weight: 650; }
@@ -776,7 +810,7 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
 }
 
 /* Rows reveal a tint and a green accent without changing their dimensions. */
-:is(.experience-entry, .cert-row, .skill-example, .resume-file) {
+:is(.cert-row, .skill-example, .resume-file) {
   --row-highlight: 0;
   position: relative;
   isolation: isolate;
@@ -800,7 +834,7 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
     transition: scale var(--control-transition), background-color var(--control-transition);
   }
 }
-.skill-example::after, .experience-entry::after { inset-inline-start: -.35rem; }
+.skill-example::after { inset-inline-start: -.35rem; }
 .project-index-list a:focus-visible { outline-offset: -2px; }
 .project-index-list a[aria-current]:focus-visible { outline-color: hsl(var(--brand-lime)); outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) {
@@ -878,12 +912,9 @@ button.lab-tag:focus-visible span { background-color: hsl(var(--foreground)); co
     &:hover { text-decoration: underline; text-underline-offset: .22em; }
   }
 }
-.skills-tag {
-  border-radius: var(--radius-sm);
-  transition: box-shadow var(--control-transition), color var(--control-transition);
-}
+.skills-tag { transition: background-color var(--control-transition), border-color var(--control-transition), color var(--control-transition); }
 @media (hover: hover) and (pointer: fine) {
-  .skills-tag:hover { color: hsl(var(--primary)); box-shadow: 0 0 0 .14rem hsl(var(--primary) / .09), inset 0 0 0 20px hsl(var(--primary) / .09); }
+  .skills-tag:not([aria-pressed="true"]):hover { border-color: hsl(var(--primary)); color: hsl(var(--primary)); }
 }
 .contact-field label { transition: color var(--control-transition); }
 .contact-field:focus-within label { color: hsl(var(--primary)); }
@@ -934,3 +965,10 @@ html[data-motion="paused"] .contact-spinner { animation: none; }
   }
   .contact-spinner { animation: none; }
 }
+/* Timeline bars draw themselves as they scroll into view, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="paused"]) .timeline-lane > span { animation: draw-bar linear both; animation-timeline: view(); animation-range: entry 0% cover 12%; }
+  }
+}
+@keyframes draw-bar { from { scale: 0 1; } to { scale: 1 1; } }

@@ -4,7 +4,7 @@ Cyber security student in Islamabad working in SOC operations and detection engi
 
 [Explore the portfolio](https://usmanprime-portfolio.vercel.app/) · [GitHub](https://github.com/UsmanPrime) · [LinkedIn](https://www.linkedin.com/in/usman-ibrahim-992253276/) · [Email](mailto:i242038@isb.nu.edu.pk)
 
-[![Portfolio homepage with the dark green navigation, Usman Ibrahim's portrait, and the featured RootSentinel case study](docs/portfolio-ui.webp)](https://usmanprime-portfolio.vercel.app/)
+[![Portfolio homepage with Usman Ibrahim's portrait in front of red file slabs, above a live file detector that has blocked a renamed file](docs/portfolio-ui.webp)](https://usmanprime-portfolio.vercel.app/)
 
 ## About
 
@@ -52,6 +52,8 @@ The [project index](https://usmanprime-portfolio.vercel.app/#projects) lists all
 
 - **Rendering.** React and TypeScript power the interface. A Vite build produces prerendered homepage HTML, then React hydrates it for filtering, navigation, and interactive demos. [Prerender script](scripts/prerender.mjs)
 - **Project evidence.** Projects have stable URL fragments and browser-history support. Each tour stacks its screens in 3D with CSS, and a camera zooms to the part each step describes. Visitors can drag the zoomed screen, see it in full, step with the keyboard or press play. Only the open project's images load, and with motion off each step shows its zoomed area directly. [Case study data](src/data/caseStudies.ts) · [Tour](src/components/ProjectTour.tsx) · [Project interface](src/components/Projects.tsx)
+- **Experience timeline.** Each role is a native disclosure row with a bar for its dates, so it works from the keyboard and before scripts load.
+- **Skills with evidence.** Selecting a skill lists the internships and projects where it was used, with a link to each one.
 - **Network lab.** Visitors pick one of two simulated attacks and two of five defences, then watch the attack move through a 3D network and isolate machines by clicking them or using the keyboard. The simulation has no rendering code: it takes time steps and emits events that drive the Three.js scene, the log and the result. Three.js loads when the lab is near the screen, and the loop stops when it is off screen. Without WebGL the machines appear as a labelled grid with the same controls. [Scenario](src/data/labScenario.ts) · [Simulation](src/lib/labSimulation.ts) · [Scene](src/lib/labScene.ts) · [Interface](src/components/NetworkLab.tsx)
 - **Detector demo.** The first screen runs two RootSentinel checks on a synthetic file in the browser: fixed SHA-256 blocks and content-defined chunks. The slabs, verdict and editor share one scan result. [Matching rules](src/lib/dlpScan.ts) · [Sample files](src/data/dlpSamples.ts) · [Editor](src/components/DlpEditor.tsx)
 - **Navigation and portrait.** The navbar is transparent over the hero and switches to cream below it. Section jumps share an offset based on the navbar height. The original portrait uses responsive WebP sources and a matching image preload. [Navigation](src/components/Navbar.tsx) · [Hero](src/components/Hero.tsx)

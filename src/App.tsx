@@ -1,15 +1,10 @@
 import { Toaster } from "@/components/ui/toaster";
-import { Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
 
 const App = () => (
   <>
     <Toaster />
-    <Routes>
-      <Route path="/" element={<Index />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <Index />
   </>
 );
 
