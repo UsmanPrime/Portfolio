@@ -1,99 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Maximize2, Pause, Play, RotateCcw, X } from "lucide-react";
-import { additionalProjects, caseStudies, type CaseStudy, type Project } from "@/data/caseStudies";
+import { additionalProjects, caseStudies, domains, type CaseStudy, type Project } from "@/data/caseStudies";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
-
-const projects: Project[] = [
-  ...additionalProjects,
-  {
-    domain: "Applications",
-    title: "Cybersecurity Portfolio",
-    result: "Prerendered content with an interactive security lab",
-    category: "Frontend Portfolio",
-    description: "Designed and deployed a cybersecurity portfolio with responsive UI and type-safe React components.",
-    highlights: [
-      "Configured HTTP security headers (CSP, HSTS, X-Frame-Options) and CORS scoped to the production domain.",
-      "Built a serverless contact API with server-side input validation and IP-based rate limiting on each warm instance.",
-      "Prerendered the homepage and added an interactive incident simulation with an SVG fallback and reduced-motion support.",
-    ],
-    tools: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-    year: "2025",
-    liveUrl: "https://usmanprime-portfolio.vercel.app/",
-    githubUrl: "https://github.com/UsmanPrime/Portfolio",
-  },
-  {
-    domain: "Systems",
-    title: "Xonix Game: Professional Edition",
-    result: "10+ custom data structures powering multiplayer gameplay.",
-    category: "Multiplayer Arcade Game",
-    description: "Engineered a multiplayer arcade game in C++11 utilizing SFML for graphics, audio, and physics, supporting single-player AI and local competitive gameplay.",
-    highlights: [
-      "Designed and integrated 10+ custom data structures including Hash Tables for average-case constant-time account lookup, AVL Trees for leaderboards, and Min-Heaps for rankings",
-      "Single-player AI and local competitive gameplay modes",
-    ],
-    tools: ["C++11", "SFML", "CMake", "OOP", "Data Structures"],
-    year: "2025",
-    githubUrl: "https://github.com/UsmanPrime/Xonix-Game",
-  },
-  {
-    domain: "Networks",
-    title: "Enterprise Multi-Area Network Architecture",
-    result: "11 LANs and 22 WAN links across 19 routers.",
-    category: "Network Engineering",
-    description: "Engineered a complex enterprise-grade multi-area network topology supporting 11 LANs and 22 WAN links across 19 routers and 11 switches.",
-    highlights: [
-      "Engineered a multi-area network topology across 19 routers and 11 switches with mutual route redistribution, Static NAT, and Extended ACLs for host and subnet-level security policies.",
-    ],
-    tools: ["Cisco Packet Tracer", "OSPF", "EIGRP", "RIPv2", "NAT", "ACLs"],
-    year: "2026",
-    githubUrl: "https://github.com/UsmanPrime/Multi-Area-Network-Design-Implementation",
-  },
-  {
-    domain: "Systems",
-    title: "Dizzy Walk: Maze Adventure Game",
-    result: "A graphical maze game in 2,700+ lines of assembly.",
-    category: "x86 Assembly Application",
-    description: "Developed a real-time graphical maze-adventure game entirely in x86 Assembly Language (2,700+ lines of MASM32), featuring a 20×30 obstacle grid rendered through the Windows GDI.",
-    highlights: [
-      "Designed 8 custom data structures, 6 reusable macros, and 35+ procedures using STDCALL calling convention",
-      "Proper stack frame management with Win32 API and GDI rendering",
-    ],
-    tools: ["x86 Assembly", "MASM32", "Win32 API", "GDI"],
-    year: "2026",
-    githubUrl: "https://github.com/UsmanPrime/Dizzy-Walk",
-  },
-  {
-    domain: "Systems",
-    title: "OSIM: Organizational Simulation System",
-    result: "1,000+ records persisted across 12+ class hierarchies.",
-    category: "Enterprise Simulation",
-    description: "Architected an enterprise-style simulation with 12+ class hierarchies following SOLID principles; implemented file-based persistence for 1,000+ records.",
-    highlights: [
-      "Modeled 5 distinct business entity types with complex inter-class relationships",
-      "File-based persistence with modular architecture",
-    ],
-    tools: ["C++", "OOP", "SOLID", "File I/O"],
-    year: "2025",
-    githubUrl: "https://github.com/UsmanPrime/OSIM---Organizational-Simulation",
-  },
-  {
-    domain: "Applications",
-    title: "SecureShop",
-    result: "Multi-factor authentication and injection-resistant input handling.",
-    category: "Secure Shopping Platform",
-    description: "Constructed a secure shopping platform with multi-factor authentication and input-sanitization routines blocking injection-style attacks.",
-    highlights: [
-      "Multi-factor authentication with input validation",
-      "Modular architecture with O(log n) search",
-    ],
-    tools: ["C++", "File I/O", "Authentication"],
-    year: "2024",
-    githubUrl: "https://github.com/UsmanPrime/SecureShop",
-  },
-];
-
-
-const domains = ["Security engineering", "Applications", "Networks", "Systems"] as const;
 
 const ProjectLinks = ({ project }: { project: Project }) => {
   const links = [
@@ -214,12 +122,9 @@ const ProjectGallery = ({ images }: { images: CaseStudy["images"] }) => {
   );
 };
 
-type CatalogProject = Project & { id: string; images?: CaseStudy["images"]; architecture?: CaseStudy["architecture"]; note?: string };
+type CatalogProject = Project & { images?: CaseStudy["images"]; architecture?: CaseStudy["architecture"]; note?: string };
 
-const catalog: readonly CatalogProject[] = [
-  ...caseStudies,
-  ...projects.map(project => ({ ...project, id: project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "") })),
-];
+const catalog: readonly CatalogProject[] = [...caseStudies, ...additionalProjects];
 const defaultProject = catalog[0];
 
 const ProjectStudy = ({ project }: { project: CatalogProject }) => (
@@ -328,7 +233,7 @@ const Projects = () => {
         <div className="content-standard">
           <header className="projects-introduction">
             <h2 id="projects-heading" className="section-title">Selected work</h2>
-            <p className="section-subtitle">Explore the software, systems, and decisions behind each project.</p>
+            <p className="section-subtitle">Security work first, then the software I've built. Each project shows what I did and how it works.</p>
           </header>
           <div className="project-filters" role="group" aria-label="Filter projects">
             {["All work", ...domains].map(item => (
