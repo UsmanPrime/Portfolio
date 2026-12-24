@@ -6,12 +6,17 @@ export interface ProjectImage {
   height: number;
 }
 
-export const rootSentinelOverview: ProjectImage = {
+const rootSentinelOverview: ProjectImage = {
   src: "/projects/rootsentinel-overview.webp",
   alt: "RootSentinel dashboard showing transfer verdicts, incidents, and audit activity",
   label: "Security overview",
   width: 1280,
   height: 1564,
+};
+
+export const rootSentinelLinks = {
+  source: "https://github.com/UsmanPrime/rootsentinel-dlp",
+  live: "https://rootsentinel-dlp.onrender.com/",
 };
 
 export interface Project {
@@ -53,8 +58,8 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     tools: ["Python", "FastAPI", "React", "PostgreSQL", "SHA-256", "Merkle trees"],
     year: "2026",
-    githubUrl: "https://github.com/UsmanPrime/rootsentinel-dlp",
-    liveUrl: "https://rootsentinel-dlp.onrender.com/",
+    githubUrl: rootSentinelLinks.source,
+    liveUrl: rootSentinelLinks.live,
     links: [{ label: "Technical report", url: "https://github.com/UsmanPrime/rootsentinel-dlp/blob/main/docs/academic/RootSentinel_DLP_Technical_Report.pdf" }],
     images: [
       rootSentinelOverview,

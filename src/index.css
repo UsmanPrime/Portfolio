@@ -28,6 +28,22 @@
     --color-shadow: 151 32% 8%;
     --brand-lime: 79 88% 73%;
     --brand-mint: 151 58% 62%;
+    --brand-lime-hover: 79 92% 80%;
+    /* Hero stage, file slabs and detector states. */
+    --hero-sage: 134 17% 76%;
+    --slab-front: 47 36% 95%;
+    --slab-side: 141 11% 61%;
+    --slab-top: 0 0% 100%;
+    --match-front: 9 66% 49%;
+    --match-side: 9 76% 31%;
+    --match-top: 10 77% 61%;
+    --match-selection: 13 74% 80%;
+    --verdict-allowed: 137 35% 86%;
+    --verdict-blocked: 10 73% 44%;
+    --verdict-blocked-hover: 10 78% 35%;
+    --piece: 60 16% 84%;
+    --piece-hover: 68 12% 75%;
+    --control-border: 81 10% 72%;
     --card-foreground: var(--foreground);
     --popover: var(--card);
     --popover-foreground: var(--foreground);
@@ -60,7 +76,6 @@
     --motion-nudge: 3px;
     --motion-rise: 8px;
     --motion-zoom: .02;
-    --motion-tilt: 3.5deg;
     --motion-glow: .16;
     --motion-enabled: 1;
     --control-transition: var(--motion-duration) var(--motion-ease);
