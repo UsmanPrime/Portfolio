@@ -266,7 +266,7 @@ export const additionalProjects: readonly Project[] = [
     highlights: [
       "Configured HTTP security headers (CSP, HSTS, X-Frame-Options) and CORS scoped to the production domain.",
       "Built a serverless contact API with server-side input validation and IP-based rate limiting on each warm instance.",
-      "Prerendered the homepage and added an interactive incident simulation with an SVG fallback and reduced-motion support.",
+      "Prerendered the homepage and added an interactive 3D network simulation that also works without WebGL and with motion turned off.",
     ],
     tools: ["React", "TypeScript", "Tailwind CSS", "Vite"],
     year: "2025",
