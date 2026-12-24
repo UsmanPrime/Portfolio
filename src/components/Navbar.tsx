@@ -13,6 +13,8 @@ const links = [
   ["resume", "Resume"],
   ["contact", "Contact"],
 ];
+const desktopLinkIds = ["projects", "experience", "lab", "certifications", "contact"];
+const desktopSections = desktopLinkIds.map(id => links.find(link => link[0] === id)!);
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -30,7 +32,7 @@ export default function Navbar() {
       if (!parent || !line) return;
       // Read geometry before writing styles; the underline scales instead of
       // animating width (which caused layout on active-section changes).
-      const inset = 10;
+      const inset = 8;
       const width = link ? link.offsetWidth - inset * 2 : 0;
       const left = link ? link.offsetLeft + inset : 0;
       line.style.opacity = link ? "1" : "0";
@@ -50,6 +52,7 @@ export default function Navbar() {
     let height = 0;
     let barHeight = 0;
     let previousHero = true;
+    let heroEnd = 0;
     let tops: number[] = [];
     let previous = "";
     const update = () => {
@@ -58,11 +61,12 @@ export default function Navbar() {
       if (dirty) {
         height = document.documentElement.scrollHeight - window.innerHeight;
         tops = links.map(([id]) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) + scrollY);
+        heroEnd = (document.getElementById("home")?.getBoundingClientRect().bottom ?? 0) + scrollY;
         barHeight = bar.current?.offsetHeight ?? 0;
         dirty = false;
       }
       const anchorLine = scrollY + barHeight;
-      const inHero = anchorLine < tops[0] - 1;
+      const inHero = anchorLine < heroEnd - 1;
       if (inHero !== previousHero) { previousHero = inHero; setOverHero(inHero); }
       let current = "";
       links.forEach(([id], index) => {
@@ -115,51 +119,42 @@ export default function Navbar() {
   };
   return (
     <nav
-      className="portfolio-nav fixed top-0 inset-x-0 z-50"
+      className="portfolio-nav top-0 inset-x-0 z-50"
       aria-label="Main navigation"
       data-at-hero={overHero}
+      data-menu-open={open}
     >
       <div className="layout-container">
         <div ref={bar} className="nav-bar flex items-center justify-between gap-4">
           <a
             href="#home"
-            className="nav-brand panel-interactive flex items-center gap-2.5 shrink-0"
+            className="nav-brand panel-interactive"
             aria-label="Usman Ibrahim home"
           >
-            <img src="/brand/portfolio-tab.svg" width={34} height={34} alt="" />
-            <span className="font-semibold text-sm">
-              usman<span className="text-primary">.ibrahim</span>
-            </span>
+            Usman Ibrahim
           </a>
-          <div ref={desktopLinks} className="desktop-nav-links hidden lg:flex">
-            <span ref={underline} className="active-section-underline" aria-hidden="true" />
-            {links.map(([id, label]) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={event => { if (event.detail === 0) activateSectionLink(event, id); }}
-                aria-current={active === id ? "location" : undefined}
-                className="nav-section-link"
-              >
-                <span>{label}</span>
-              </a>
-            ))}
-          </div>
-          <div className="flex items-center gap-3">
+          <div className="nav-tools">
+            <div ref={desktopLinks} className="desktop-nav-links hidden lg:flex">
+              <span ref={underline} className="active-section-underline" aria-hidden="true" />
+              {desktopSections.map(([id, label]) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  onClick={event => { if (event.detail === 0) activateSectionLink(event, id); }}
+                  aria-current={active === id ? "location" : undefined}
+                  className="nav-section-link"
+                >
+                  <span>{label}</span>
+                </a>
+              ))}
+            </div>
             <button
               className="panel-interactive motion-control"
               onClick={toggleMotion}
-              aria-pressed={reduced}
-              aria-label={
-                reduced
-                  ? "Motion off. Resume animations"
-                  : "Motion on. Pause animations"
-              }
+              aria-label={reduced ? "Turn motion on" : "Turn motion off"}
+              title={reduced ? "Turn motion on" : "Turn motion off"}
             >
-              {reduced ? <Play size={12} /> : <Pause size={12} />}
-              <span className="hidden sm:inline">
-                {reduced ? "Motion off" : "Motion on"}
-              </span>
+              {reduced ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
             </button>
             <button
               ref={menuButton}

@@ -24,34 +24,38 @@
   --surface-shadow: 0 2px 4px hsl(var(--color-shadow) / .05), 0 14px 34px hsl(var(--color-shadow) / .08);
 }
 .portfolio-nav {
+  position: fixed;
   color: hsl(var(--foreground));
   background-color: hsl(var(--background));
   border-bottom: 1px solid hsl(var(--border));
   box-shadow: 0 4px 18px hsl(var(--color-shadow) / .05);
   transition: background-color var(--control-transition), border-color var(--control-transition), color var(--control-transition);
 }
-.portfolio-nav[data-at-hero="true"] {
-  background-color: hsl(var(--background) / .94);
-  backdrop-filter: blur(12px);
+/* Over the hero the bar scrolls away with the page. Below it, the cream bar stays put. */
+.portfolio-nav[data-at-hero="true"] { position: absolute; border-color: transparent; box-shadow: none; }
+.portfolio-nav[data-at-hero="true"]:not([data-menu-open="true"]) { background-color: transparent; }
+@media (min-width: 901px) {
+  .portfolio-nav[data-at-hero="true"]:not([data-menu-open="true"]) .nav-tools {
+    --foreground: 156 29% 12%;
+    --muted-foreground: var(--foreground);
+    --primary: var(--foreground);
+    --border: var(--foreground);
+  }
 }
 .nav-bar { height: var(--nav-height); }
-.nav-brand { min-height: 44px; }
-.nav-brand img {
-  flex: none;
-  border-radius: var(--radius-sm);
-}
-.desktop-nav-links { position: relative; align-items: center; gap: clamp(.1rem, .35vw, .35rem); }
+.nav-brand { min-height: 44px; display: inline-flex; align-items: center; flex: none; font: 500 1.125rem/1.5 "Space Grotesk", "Space Fallback", sans-serif; letter-spacing: -.02em; }
+.nav-tools { display: flex; align-items: center; gap: clamp(0rem, 4vw - 2.56rem, 1rem); }
+.desktop-nav-links { position: relative; align-items: center; gap: inherit; }
 .nav-section-link {
   display: inline-flex;
   position: relative;
   align-items: center;
   min-height: 44px;
-  padding: .4rem .55rem;
+  padding: .4rem .5rem;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   color: hsl(var(--muted-foreground));
-  font-size: .84rem;
-  font-weight: 580;
+  font-size: .9375rem;
   white-space: nowrap;
   transition: color var(--control-transition), background-color var(--control-transition),
     border-color var(--control-transition), box-shadow var(--control-transition);
@@ -69,7 +73,11 @@
   pointer-events: none;
   transition: transform var(--depth-transition), opacity var(--control-transition);
 }
-.motion-control { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding-inline: .72rem; color: hsl(var(--muted-foreground)); font-size: .73rem; border: 1px solid hsl(var(--border)); }
+.motion-control { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; color: hsl(var(--muted-foreground)); }
+@media (min-width: 1024px) {
+  /* Line the icon, not its hit area, up with the page edge. */
+  .motion-control { margin-inline-end: -.875rem; }
+}
 .nav-menu-toggle { min-height: 44px; min-width: 44px; border: 1px solid hsl(var(--border)); }
 .nav-menu-toggle[aria-expanded="true"] { background: hsl(var(--primary) / .09); color: hsl(var(--primary)); }
 #mobile-navigation .nav-section-link { padding-inline: .75rem; }
@@ -611,7 +619,7 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
   &:not([aria-current])::after {
     content: "";
     position: absolute;
-    inset: auto .56rem .3rem;
+    inset: auto .5rem .3rem;
     height: 1px;
     pointer-events: none;
     background: hsl(var(--primary));
