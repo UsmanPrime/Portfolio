@@ -332,10 +332,11 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
 .experience-section, .resume-section { border-bottom: 1px solid hsl(var(--border)); }
 .experience-record, .credential-ledger, .resume-files { border-top: 1px solid hsl(var(--border)); }
 .experience-entry { display: grid; gap: .45rem 1.4rem; padding: 1.15rem 0;border-bottom: 1px solid hsl(var(--border)); }
+.experience-group > h3 { padding-top: 1.35rem; font-size: 1rem; font-weight: 650; letter-spacing: -.02em; color: hsl(var(--muted-foreground)); }
 .experience-identity :is(strong, span) { display: block; }
 .experience-identity strong { font-weight: 650; font-size: .87rem; color: hsl(var(--primary)); }
 .experience-identity span { font-size: .75rem; color: hsl(var(--muted-foreground)); }
-.experience-work h3 { font-size: clamp(1.15rem, 2vw, 1.58rem); font-weight: 650; }
+.experience-work h4 { font-size: clamp(1.15rem, 2vw, 1.58rem); font-weight: 650; }
 .experience-work p, .experience-evidence li { font-size: .89rem; color: hsl(var(--muted-foreground)); margin-top: .37rem; }
 .experience-work .experience-highlight { color: hsl(var(--foreground)); }
 .experience-evidence > summary { max-width: 9rem; min-height: 44px; font-size: .82rem; }
