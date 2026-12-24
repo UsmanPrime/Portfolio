@@ -4,7 +4,7 @@ import { useMotionPreference } from "./useMotionPreference";
 const revealTargets = [
   ".about-copy", ".projects-introduction", ".record-intro",
   ".experience-entry", ".skills-section .section-heading", ".skills-row", ".skills-proof",
-  ".about-facts", ".cert-row", ".lab-layout > header", ".defense-console",
+  ".about-facts", ".cert-row", ".lab-controls",
   ".resume-file", ".contact-details", ".contact-form-panel",
 ].join(",");
 

@@ -1,7 +1,7 @@
-import DefenseScene from "@/components/DefenseScene";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import NetworkLab from "@/components/NetworkLab";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
@@ -22,22 +22,16 @@ const Index = () => {
       <Navbar />
       <Hero />
       <About />
+      <section id="lab" className="lab-section theme-dark" aria-labelledby="lab-heading">
+        <NetworkLab />
+        <div className="layout-container">
+          <details className="lab-terminal disclosure"><summary>Explore the portfolio terminal</summary><LiveTerminal /></details>
+        </div>
+      </section>
       <Projects />
       <Experience />
       <Skills />
       <Certifications />
-      <section id="lab" className="section-standard theme-dark" aria-labelledby="lab-heading">
-        <div className="layout-container">
-          <div className="content-standard lab-layout">
-            <header>
-              <h2 id="lab-heading" className="section-title">Incident investigation lab</h2>
-              <p className="section-subtitle">Follow a simulated alert from the first signal through evidence review and containment.</p>
-            </header>
-            <DefenseScene />
-            <details className="lab-terminal disclosure"><summary>Explore the portfolio terminal</summary><LiveTerminal /></details>
-          </div>
-        </div>
-      </section>
       <Resume />
       <Contact />
       <Footer />

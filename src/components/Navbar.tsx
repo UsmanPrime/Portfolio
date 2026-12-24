@@ -5,15 +5,15 @@ import { toggleMotion, useMotionPreference } from "@/hooks/useMotionPreference";
 
 const links = [
   ["about", "About"],
+  ["lab", "Lab"],
   ["projects", "Work"],
   ["experience", "Experience"],
   ["skills", "Skills"],
   ["certifications", "Certifications"],
-  ["lab", "Lab"],
   ["resume", "Resume"],
   ["contact", "Contact"],
 ];
-const desktopLinkIds = ["projects", "experience", "lab", "certifications", "contact"];
+const desktopLinkIds = ["lab", "projects", "experience", "certifications", "contact"];
 const desktopSections = desktopLinkIds.map(id => links.find(link => link[0] === id)!);
 export default function Navbar() {
   const [open, setOpen] = useState(false);
