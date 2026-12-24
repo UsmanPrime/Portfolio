@@ -106,7 +106,7 @@ const Certifications = () => {
       <div className="layout-container">
         <div className="content-standard record-layout">
           <header className="record-intro">
-            <h2 id="credentials-heading" className="section-title">Credentials</h2>
+            <h2 id="credentials-heading" className="section-title">Certifications</h2>
             <p ref={countRef} className="section-subtitle credential-proof">
               <strong aria-hidden="true">{count}</strong><span className="sr-only">{evidencedCredentials}</span> completed credentials with linked evidence.
             </p>

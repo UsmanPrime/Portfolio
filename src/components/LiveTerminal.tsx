@@ -4,7 +4,7 @@ import { CornerDownLeft, Terminal } from "lucide-react";
 const commands: Record<string, string | (() => string)> = {
   help: () => `Available commands: ${Object.keys(commands).join(", ")}, clear. Use ↑ and ↓ for command history.`,
   whoami:
-    "Usman Ibrahim. BS Cyber Security, FAST NUCES Islamabad ’28. Focus: Security Engineering, SOC/DFIR, and Detection Engineering.",
+    "Usman Ibrahim. Cyber security student at FAST NUCES Islamabad. SOC and detection engineering.",
   skills: () => Array.from(document.querySelectorAll('#skills .skills-tag'), item => item.firstChild?.textContent).join(', '),
   certifications: () => Array.from(document.querySelectorAll('#certifications .cert-row'), row => {
     const name = row.querySelector('.cert-name')?.textContent?.trim();

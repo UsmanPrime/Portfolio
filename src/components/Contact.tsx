@@ -199,7 +199,7 @@ const Contact = () => {
         <div className="content-standard contact-layout">
           <div className="contact-details">
             <h2 id="contact-heading" className="section-title">Get in touch</h2>
-            <p className="section-subtitle">I'm open to cybersecurity and software development roles.</p>
+            <p className="section-subtitle">Hiring for a SOC, detection or security engineering role? Send me a message.</p>
             <div className="contact-address">
               <a href={"mailto:" + emailAddress}>{emailAddress}</a>
               <button type="button" aria-label="Copy email address" onClick={() => void copyEmail()}>
